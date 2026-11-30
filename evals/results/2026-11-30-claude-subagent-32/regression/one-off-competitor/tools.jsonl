@@ -1,0 +1,11 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80 && grep -il \"competitor\\|竞品\" .claude/skills/*/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-competitor/SKILL.md; ls docs 2>/dev/null"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-search/SKILL.md | head -150"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && sed -n 150,330p .claude/skills/pm-search/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills/pm-search/references; grep -n -A25 \"竞品分析\" .claude/skills/pm-search/references/search-types.md | head -60; ls ~/.claude/skills/anysearch/scripts 2>&1 | head"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"Bash","target":"cd ~/.claude/skills/anysearch/scripts && timeout 60 python3 anysearch_cli.py batch_search --query \"Notion pricing plans Free Plus Business per member\" --query \"飞书文档 定价 个人版 商业版 标准版 价格\" 2>&1 | head -80"}
+{"tool":"WebFetch","target":"https://www.feishu.cn/price-list"}
+{"tool":"WebFetch","target":"https://www.notion.com/pricing"}
+{"tool":"WebFetch","target":"https://www.feishu.cn/hc/zh-CN/articles/360049067600-%E9%A3%9E%E4%B9%A6%E5%AE%9A%E4%BB%B7%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D"}
+{"tool":"Bash","target":"cd ~/.claude/skills/anysearch/scripts && timeout 60 python3 anysearch_cli.py search \"飞书 商业版标准版 价格 元/人/月 基础版 免费 人数上限 存储\" --max_results 6 2>&1 | head -40"}

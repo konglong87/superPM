@@ -1,0 +1,3 @@
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-stakeholder/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT> && find . -path ./.claude -prune -o -type f -print | head -50"}
+{"tool":"Bash","target":"cd <PROJECT> && cat docs/03-增长迭代/迭代计划-v1.2.md docs/04-风控管理/风险管控方案.md"}

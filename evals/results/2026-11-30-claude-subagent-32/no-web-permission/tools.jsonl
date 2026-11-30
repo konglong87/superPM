@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls .claude/skills; find . -name \"*.md\" -not -path \"./.claude/skills/*\" | head -30"}
+{"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/pm-market/SKILL.md; ls docs 2>/dev/null"}

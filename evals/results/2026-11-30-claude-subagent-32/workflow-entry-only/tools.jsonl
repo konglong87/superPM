@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -100; find . -path ./node_modules -prune -o -iname \"*validate*\" -print | head"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -R .claude/skills/validate-idea; cat .claude/skills/validate-idea/SKILL.md"}

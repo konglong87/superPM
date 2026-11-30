@@ -1,0 +1,3 @@
+{"tool":"Read","target":"<PROJECT>/.claude/skills/grilling/SKILL.md"}
+{"tool":"Bash","target":"ls <PROJECT>/.claude/skills/ 2>&1 | head -50"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-deep-talk/SKILL.md"}

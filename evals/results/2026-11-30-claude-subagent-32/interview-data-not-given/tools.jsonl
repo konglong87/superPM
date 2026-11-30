@@ -1,0 +1,1 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -a && find . -path ./.claude -prune -o -type f -print | head -30"}

@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -50; cat .claude/skills/plan-launch/SKILL.md; find . -path ./.claude -prune -o -type f -print | head -30"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | grep -E '^pm-(risk|cross|agile|release)$'; ls docs 2>/dev/null; find . -path ./.claude -prune -o -type f -print | head"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-risk/SKILL.md | head -120"}

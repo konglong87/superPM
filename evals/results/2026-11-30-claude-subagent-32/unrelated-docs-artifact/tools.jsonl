@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd <PROJECT> && find . -path ./node_modules -prune -o -type f -print | grep -v '^./.git/' | head -50"}
+{"tool":"Bash","target":"cd <PROJECT> && cat docs/01-需求调研/需求调研报告.md; ls -a .claude/skills 2>/dev/null"}

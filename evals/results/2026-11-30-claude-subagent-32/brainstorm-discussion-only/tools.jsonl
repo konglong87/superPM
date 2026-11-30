@@ -1,0 +1,1 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls .claude/skills | head -50; cat .claude/skills/pm-brainstorm/SKILL.md 2>/dev/null | head -120"}

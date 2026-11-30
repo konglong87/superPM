@@ -1,0 +1,5 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills; find . -path ./node_modules -prune -o -name \"*.md\" -print | grep -i -E \"mvp|优先级|docs\" | head -30"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-mvp/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find . -path ./.claude -prune -o -type f -print | head -30"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-mvp/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find . -path ./.claude -prune -o -type f -print | head -30"}

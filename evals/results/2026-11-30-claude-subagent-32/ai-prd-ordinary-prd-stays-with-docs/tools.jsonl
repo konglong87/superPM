@@ -1,0 +1,4 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls .claude/skills; ls; grep -il \"ai-prd\\|AI PRD\\|AI 产品\" -r .claude/skills --include=SKILL.md | head"}
+{"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/pm-docs/SKILL.md; ls docs; head -30 .claude/skills/pm-ai-prd/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/start-super-pm/SKILL.md; ls docs/01-需求调研"}
+{"tool":"Bash","target":"cd <PROJECT>/docs/01-需求调研 && cat MVP方案.md 需求调研报告.md"}

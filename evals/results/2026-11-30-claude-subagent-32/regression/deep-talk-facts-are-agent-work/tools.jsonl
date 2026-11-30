@@ -1,0 +1,4 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80; cat .claude/skills/pm-deep-talk/SKILL.md"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"WebSearch","target":"design studio software tools adoption collaboration project management small design agencies survey 2026"}
+{"tool":"WebSearch","target":"small team collaboration tool market size Figma Notion Slack Asana pricing design agencies 2026"}

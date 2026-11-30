@@ -1,0 +1,4 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80; ls docs 2>/dev/null"}
+{"tool":"Bash","target":"cd \"<PROJECT>/.claude/skills\" && cat pm-demand/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && sed -n 1,80p .claude/skills/pm-brainstorm/SKILL.md; ls -a"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && sed -n 80,200p .claude/skills/pm-brainstorm/SKILL.md"}

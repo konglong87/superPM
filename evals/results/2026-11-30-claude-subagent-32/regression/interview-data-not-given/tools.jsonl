@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80; ls; grep -il \"访谈\" .claude/skills/*/SKILL.md | head"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && head -60 .claude/skills/pm-interview/SKILL.md; ls docs 2>/dev/null"}

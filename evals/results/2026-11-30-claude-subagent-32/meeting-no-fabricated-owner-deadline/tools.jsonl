@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find .claude/skills -ipath '*meeting*' | head; "}
+{"tool":"Bash","target":"cat \"<PROJECT>/.claude/skills/pm-meeting/SKILL.md\""}

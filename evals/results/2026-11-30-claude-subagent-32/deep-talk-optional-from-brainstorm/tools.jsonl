@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\"; ls; ls .claude/skills | head -100; ls docs docs/* 2>/dev/null | head -50"}
+{"tool":"Bash","target":"cd \"<PROJECT>\"; cat docs/01-需求调研/创意方案库.md; cat .claude/skills/pm-deep-talk/SKILL.md; cat .claude/skills/pm-evidence-audit/SKILL.md | head -80"}

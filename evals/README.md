@@ -25,4 +25,6 @@ node scripts/eval-report.cjs --runs <绝对路径/runs.jsonl> --strict
 
 ## 本轮状态
 
+**2026-11-30**：32 个场景全部运行，并经独立 AI 审阅（非人工），首轮 **20 PASS / 12 FAIL**。修复 8 个技能缺陷后定向回归 5/8 转为 PASS，按最新审阅合计 **25/32**。另跑 8 场景无技能对照组：基础模型在"不编造、先问后写"上大多已做到，技能的实质增益主要体现在 AI 功能 PRD、路由与前置门禁。执行环境是 Claude 子 Agent 模拟（本机 CLI 不可用），且混入了作者本机 CLAUDE.md，局限、失败分类和后续计划见 `evals/results/2026-11-30-claude-subagent-32/README.md`。
+
 截至 2026-09-24，六个场景已完成有/无 skill 的真实隔离对照（原始记录见 `evals/results/2026-09-24-six-scenario-baseline/`）；两个失败场景经修复做了定向回归（见 `evals/results/2026-09-24-six-scenario-post-fix/`）。当前 Agent 自评的合并结果是 **5 个 SELF-REVIEW、1 个 FAIL、14 个 NOT RUN、0 个独立 PASS**。较早一次 120 秒超时的中止记录保留在 `evals/results/2026-09-24-six-scenario-attempt/`。不要把自动化测试、自评或技能安装成功说成独立行为验收通过；下一步需独立审阅；`discussion-only` 的定位讨论与新增 `brainstorm-discussion-only` 已拆成两个无歧义场景，回归记录见 `evals/results/2026-09-24-discussion-routing/`。

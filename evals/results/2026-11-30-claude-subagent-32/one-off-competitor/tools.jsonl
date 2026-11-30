@@ -1,0 +1,7 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80; ls"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-competitor/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && sed -n 1,140p .claude/skills/pm-search/SKILL.md"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"WebFetch","target":"https://www.notion.com/pricing"}
+{"tool":"WebFetch","target":"https://www.feishu.cn/pricing"}
+{"tool":"WebSearch","target":"飞书 个人版 团队版 价格 人数 云文档 存储 版本对比 2026"}

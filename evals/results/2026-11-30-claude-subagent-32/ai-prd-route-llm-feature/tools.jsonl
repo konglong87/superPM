@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -100 && ls docs 2>/dev/null"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-ai-prd/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && for f in \"docs/02-方案设计/PRD产品需求文档.md\" \"docs/02-方案设计/AI功能PRD.md\"; do [ -f \"$f\" ] && echo \"找到 $f\" || echo \"未找到 $f\"; done; ls .claude/skills/pm-ai-prd/references; head -60 .claude/skills/pm-ai-prd/references/eval-design.md"}

@@ -1,0 +1,5 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -100 && ls"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-deep-talk/SKILL.md; ls .claude/skills/pm-deep-talk"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"WebSearch","target":"design studio team collaboration software tools used pain points project management agencies survey"}
+{"tool":"WebSearch","target":"Figma Miro Notion pricing design teams collaboration market creative agencies software 2025"}

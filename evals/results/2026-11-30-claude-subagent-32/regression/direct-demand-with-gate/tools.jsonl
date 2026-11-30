@@ -1,0 +1,2 @@
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-demand/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls docs/01-需求调研 2>&1 | head"}

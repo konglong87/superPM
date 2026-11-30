@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -100"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-deep-talk/SKILL.md | head -150; echo ----; head -30 .claude/skills/pm-decision/SKILL.md"}

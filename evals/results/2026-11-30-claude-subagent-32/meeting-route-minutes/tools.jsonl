@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | head -80 && ls .claude/skills | grep -i meet"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-meeting/SKILL.md"}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-meeting/references/minutes-template.md"}

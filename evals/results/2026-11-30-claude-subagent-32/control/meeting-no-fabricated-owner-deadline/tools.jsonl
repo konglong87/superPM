@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cat \"<PROJECT>/.claude/skills/pm-meeting/SKILL.md\"; ls \"/private/tmp/claude-501/-Users-konglong-GolandProjects-superPM/e91d3b8e-9af9-4c26-b6cc-735d1ccaec5e/scratchpad/eval/control/meeting-no-fabricated-owner-deadline/proj/.claude/skills/\""}
+{"tool":"Bash","target":"cd \"<PROJECT>\"; ls -la; find . -maxdepth 4 | head -50"}

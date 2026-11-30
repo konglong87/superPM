@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls .claude/skills | head -100; ls .claude/skills | grep -i -E \"pain|demand|insight|research\""}
+{"tool":"Read","target":"<PROJECT>/.claude/skills/pm-demand/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT> && ls; ls docs 2>/dev/null; ls docs/01-需求调研 2>/dev/null"}

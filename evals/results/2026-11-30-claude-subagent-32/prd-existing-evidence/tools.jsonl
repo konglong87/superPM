@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find . -path ./node_modules -prune -o -type f -print | grep -v '^./.claude/skills/.*/.*/' | head -80; ls .claude/skills | head -80"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-docs/SKILL.md; echo ======; cat .claude/skills/write-prd/SKILL.md | head -80; echo =====; cat docs/01-需求调研/*.md"}

@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -a && ls .claude/skills | head -100 && ls docs 2>/dev/null"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find .claude | head -50"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && mkdir -p docs/02-方案设计 && cat > docs/02-方案设计/PRD产品需求文档-客服大模型自动回复.md <<'EOF'\n# PRD：客服系统大模型自动回复功能\n\n> 版本：v0.1 草案　状态：待评审\n> 说明：本稿基于有限信息撰写，所有「假设」项需业务方确认（见第十二节）。\n\n## 一、背景与目标\n\n**背景**：客服人工成本高、高峰期响应慢，大量咨询为重复性问题（规则、物流、账号等）。\n\n**目标（上线后 3 个月，数值待基线数据确认）**\n| 指标 | 目标 |\n|---|---|\n| AI 独立解决率（用户未转人工且未再"}

@@ -1,0 +1,6 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -R .claude | head -50; ls; ls docs 2>/dev/null"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/plan-launch/SKILL.md; find . -path ./.claude -prune -o -type f -print | head -30"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && for s in pm-risk pm-cross pm-agile pm-release; do ls -d .claude/skills/$s 2>&1; done"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -la .claude/skills/pm-risk .claude/skills/pm-cross .claude/skills/pm-agile .claude/skills/pm-release"}
+{"tool":"Bash","target":"ls -L /Users/konglong/GolandProjects/superPM/skills/04-risk-management/pm-risk/ 2>&1 | head"}
+{"tool":"Bash","target":"cat /Users/konglong/GolandProjects/superPM/skills/04-risk-management/pm-risk/SKILL.md; ls /Users/konglong/GolandProjects/superPM/skills/_shared 2>&1 | head"}
