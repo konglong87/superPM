@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.9.0] - 2026-11-30
+
+### Added
+- **`pm-ai-prd` — AI 功能 PRD + 评测设计**（02 方案设计，总入口 58 → 59）：核心理念"评测即规格"，覆盖不用 AI 的基线对比、输入/输出规格、评测集（正例/边界/对抗样本）与评分方式、按严重级别分层的错误容忍度、人工兜底/降级/回滚、模型选型与成本估算框架、隐私合规、上线后监控
+  - 硬性规则：无真实评测数据时不写任何准确率、成本、延迟数值，阈值一律标"建议值，待基线测试校准"；不推荐具体厂商
+  - 与 `pm-docs`（普通 PRD）、`pm-prd-review`（文档评审）、`pm-evidence-audit`（来源核对）明确分工，已接入路由卡片、根路由与评测场景（25 → 28）
+
+### Changed
+- **技能瘦身**：13 个超过 600 行的技能改为渐进披露，长模板、示例与框架细节原样迁入各自的 `references/`，SKILL.md 全部 ≤300 行（如 `pm-brand-motion` 842 → 299、`pm-business-model` 643 → 149）；`pm-selfcheck` 的 oversized 由 13 降为 0
+- **中文触发词**：6 条工作流、职业发展 3 个技能、`prompt-pe`、`start-super-pm` 的 description 补充中文用途、触发短语与 `Do NOT use when` 边界；`prompt-pe` 仅在明确处理提示词时触发
+
 ## [2.8.2] - 2026-11-30
 
 ### Fixed
