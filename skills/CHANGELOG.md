@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.8.1] - 2026-11-30
+
+### Fixed
+- **SessionStart hook 恢复输出**：此前清理注释代码时误删了注入与 JSON 输出逻辑，插件安装用户的会话拿不到路由卡片、`PM-CLAUDE.md` 配置与进度提示。现已恢复，并改为真实换行、单次转义
+- `PM-CLAUDE.md` 中的控制字符（如终端粘贴的 ANSI 转义）不再导致 hook 输出非法 JSON
+- `PM-CLAUDE.md` 读取上限 20000 字节并提示截断，避免超大文件卡住会话启动
+- 进度提示改为"已有产物目录"，不再把目录存在当作阶段完成
+
+### Changed
+- `routing-card.md` 补充 `pm-competitor`、`pm-interview`、`pm-geo`、`pm-okr`、职业发展三技能与 `steve-jobs-perspective` 路由
+- 根路由新增「场景7：专项任务直达」，竞品监控、用户访谈、GEO、OKR、PRD 评审、职业发展请求不再被归入新产品规划
+- 修正 `README.en.md` 技能数、`skills/README.md` 技能清单、`llms.txt` 依赖说明
+
+### Tests
+- 新增 `tests/session-hook.test.cjs`：覆盖 Claude Code / Cursor 输出格式、配置注入、控制字符与超大配置
+
+## [2.8.0] - 2026-10-24
+
+### Added
+- `pm-deep-talk` — 深度决策对话（01 需求洞察）：针对已有具体方案梳理目标、证据、限制与取舍；与 `pm-brainstorm` 区分，按需组合
+- `prompt-pe` — 提示词具象化增强（辅助工具）：澄清模糊需求、补全实体术语并生成结构化提示词；独立使用，不接入默认路由
+
+### Changed
+- README 补充 Codex App 支持说明，明确 brainstorm 与 deep-talk 的使用路径
+
+## [2.7.0] - 2026-09-27
+
+### Added
+- 六个可独立安装的工作流入口，带完整依赖安装命令的预检
+- `pm-evidence-audit` — 证据审计，区分有来源、无来源与待验证的主张
+- Agent 行为评测场景，区分自评与独立审阅
+
+### Fixed
+- 新产品需求路由尊重头脑风暴门禁；只讨论时不自动写文件，Preamble 不再创建目录
+- 无 Reach/Effort 数据时不再为占位需求生成精确 RICE 分数
+- 文档预览改用本地渲染与净化依赖，补上路径和静态资源安全回归
+- 版本同步覆盖根包、Claude/Cursor 插件、marketplace 全部条目与六个模块插件
+
+> 详见 `releases/v2.7.0.md`。
+
 ## [2.6.2] - 2026-07-30
 
 ### Added
