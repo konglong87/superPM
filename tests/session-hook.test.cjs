@@ -45,3 +45,19 @@ test('project PM config and existing artifacts are injected without claiming com
   assert.match(context, /01-需求调研/);
   assert.doesNotMatch(context, /✅/);
 });
+
+test('control characters pasted into PM-CLAUDE.md cannot break the JSON', () => {
+  const out = runHook({ CLAUDE_PLUGIN_ROOT: root }, cwd => {
+    fs.writeFileSync(path.join(cwd, 'PM-CLAUDE.md'), '红色\x1b[0m文本\x01结束\x00');
+  });
+  assert.match(out.hookSpecificOutput.additionalContext, /红色\[0m文本结束/);
+});
+
+test('an oversized PM-CLAUDE.md is truncated instead of stalling session start', () => {
+  const out = runHook({ CLAUDE_PLUGIN_ROOT: root }, cwd => {
+    fs.writeFileSync(path.join(cwd, 'PM-CLAUDE.md'), 'x'.repeat(500000));
+  });
+  const context = out.hookSpecificOutput.additionalContext;
+  assert.ok(context.length < 30000, `context length ${context.length}`);
+  assert.match(context, /truncated/);
+});

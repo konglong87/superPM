@@ -138,7 +138,9 @@ allowed-tools:
 | GEO优化、AI搜索优化、AI搜索曝光 | `/pm-geo` |
 | OKR、目标管理、目标拆解 | `/pm-okr` |
 | 评审PRD | `/pm-prd-review` |
-| PM职业规划、PM面试、PM简历 | `/pm-career-coach`、`/pm-interview-prep`、`/pm-resume` |
+| PM职业规划、晋升、转型 | `/pm-career-coach` |
+| PM面试准备 | `/pm-interview-prep` |
+| PM简历优化 | `/pm-resume` |
 
 ---
 

@@ -11,8 +11,14 @@ NL=$'\n'
 
 # Check for project-specific PM configuration
 project_config_message=""
+MAX_CONFIG_BYTES=20000
 if [ -f "PM-CLAUDE.md" ]; then
-    project_config=$(cat "PM-CLAUDE.md" 2>/dev/null || true)
+    # 限制大小（bash 字符串替换在大文件上极慢），并去掉 JSON 不允许的控制字符（保留 \t \n \r）
+    project_config=$(head -c "$MAX_CONFIG_BYTES" "PM-CLAUDE.md" 2>/dev/null | LC_ALL=C tr -d '\000-\010\013\014\016-\037' || true)
+    config_size=$(wc -c < "PM-CLAUDE.md" 2>/dev/null | tr -d ' ' || echo 0)
+    if [ "${config_size:-0}" -gt "$MAX_CONFIG_BYTES" ]; then
+        project_config="${project_config}${NL}${NL}[PM-CLAUDE.md truncated at ${MAX_CONFIG_BYTES} bytes; read the file directly for the rest]"
+    fi
     if [ -n "$project_config" ]; then
         project_config_message="${NL}${NL}<project-pm-context>${NL}**Project-specific PM Configuration:**${NL}\`\`\`markdown${NL}${project_config}${NL}\`\`\`${NL}</project-pm-context>"
     fi
