@@ -2,7 +2,10 @@
 name: prompt-pe
 description: |
   Use when the user explicitly invokes /prompt-pe or explicitly asks to clarify, enhance, or rewrite a vague prompt
+  中文：提示词具象化增强器，把模糊的提示词澄清并改写成结构化、可复用的提示词。
+  触发词（仅限明确要处理“提示词”本身）：/prompt-pe、帮我优化这个提示词、增强提示词、把这个 prompt 写得更具体、改写提示词、提示词太模糊帮我补全。
   Do NOT use for ordinary product-management requests; leave existing super-pm/start-super-pm routing unchanged
+  Do NOT use when: 用户没有提到“提示词/prompt”，只是提出普通产品经理需求（如写 PRD、做竞品分析、定优先级），这些请求按各自 PM 技能处理
 allowed-tools:
   - Read
   - AskUserQuestion

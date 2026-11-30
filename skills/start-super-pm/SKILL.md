@@ -1,6 +1,10 @@
 ---
 name: start-super-pm
-description: Use when starting any product management task - automatically detects task type and invokes appropriate PM skill using intelligent routing
+description: |
+  Use when starting any product management task - automatically detects task type and invokes appropriate PM skill using intelligent routing
+  中文：产品经理任务入口，识别任务类型并推荐合适的 PM 技能；用户明确的范围（只讨论、不写文件、跳过环节）优先。
+  触发词：开始一个产品任务、我想做产品但不知道从哪开始、帮我看看该用哪个 PM 技能、/start-super-pm。
+  Do NOT use when: 用户已明确指定某个 PM 技能或命令（直接用它）；只想闲聊或问与产品管理无关的问题
 allowed-tools:
   - Skill
   - AskUserQuestion

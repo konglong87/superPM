@@ -2,7 +2,10 @@
 name: analyze-growth
 description: |
   Growth analysis workflow — chain AARRR analysis, data reporting, growth strategy, and iteration planning
+  中文：增长分析工作流，一条命令串联 AARRR 分析 → 数据报告 → 增长方案 → 迭代计划。
+  触发词：从数据到增长方案走一遍、增长分析全流程、增长复盘一条龙、从 AARRR 到迭代计划串起来做。
   Use when: Analyzing growth metrics, planning growth initiatives, or optimizing product performance
+  Do NOT use when: 只需单个环节（如只做 AARRR 用 pm-aarrr、只出增长方案用 pm-growth）；还没有上线数据（先用 discover / validate-idea）；只想讨论思路不跑完整流程
 allowed-tools:
   - Skill
   - AskUserQuestion

@@ -2,7 +2,10 @@
 name: pm-career-coach
 description: |
   PM Career Coach — guides product managers through career transitions, skill development, and growth planning
+  中文：产品经理职业发展教练，辅导转岗/晋升/能力提升与成长规划。
+  触发词：产品经理职业规划、我该怎么晋升、转岗做产品怎么准备、产品经理能力提升路径、职业发展困惑、想转 PM。
   Use when: Planning your PM career path, preparing for promotion, navigating role transitions, or seeking career advice
+  Do NOT use when: 改简历（用 pm-resume）；准备面试（用 pm-interview-prep）；产品本身的策略/路线图问题（用 05-product-strategy 下的技能）
 allowed-tools:
   - AskUserQuestion
   - Read

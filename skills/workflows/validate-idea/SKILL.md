@@ -2,7 +2,10 @@
 name: validate-idea
 description: |
   Idea validation workflow — chain demand validation, market research, prioritization, and MVP scoping
+  中文：想法验证工作流，一条命令串联 需求验证 → 市场调研 → 优先级排序 → MVP 范围。
+  触发词：帮我验证这个想法、这个点子值不值得做、验证产品想法并定 MVP、从想法到 MVP 走一遍、做一轮想法可行性验证。
   Use when: Validating a new product idea, testing assumptions, or exploring viability
+  Do NOT use when: 只需单个环节（如只做市场调研用 pm-market）；方向还很模糊、需要发散（先用 pm-brainstorm）；要直接产出 PRD（用 write-prd）；只想讨论想法不跑完整流程
 allowed-tools:
   - Skill
   - AskUserQuestion

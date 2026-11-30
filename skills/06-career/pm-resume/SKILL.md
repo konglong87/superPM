@@ -2,7 +2,10 @@
 name: pm-resume
 description: |
   PM Resume Optimization — analyze, improve, and tailor your PM resume for specific roles
+  中文：产品经理简历优化，分析、改写并针对目标岗位定制简历。
+  触发词：帮我改产品经理简历、优化 PM 简历、产品经理简历针对这个岗位怎么改、PM 简历项目经历怎么写、帮我看看我的产品经理简历。
   Use when: Updating your PM resume, tailoring for a specific role, or getting feedback on your resume
+  Do NOT use when: 准备面试答题（用 pm-interview-prep）；职业路径规划（用 pm-career-coach）
 allowed-tools:
   - AskUserQuestion
   - Read

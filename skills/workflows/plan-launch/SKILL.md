@@ -2,7 +2,10 @@
 name: plan-launch
 description: |
   Launch planning workflow — chain risk assessment, cross-team coordination, agile delivery, and release planning
+  中文：上线规划工作流，一条命令串联 风险评估 → 跨部门协作 → 敏捷交付 → 上线方案。
+  触发词：规划产品上线全流程、准备发布全流程、上线筹备一条龙、从风险到发布方案走一遍、做一份完整的上线筹备计划。
   Use when: Preparing for a product launch, release, or go-live
+  Do NOT use when: 只需单个环节（如只出发布方案用 pm-release、只做风险评估用 pm-risk）；产品还在需求阶段（用 discover / write-prd）；只想讨论上线思路不跑完整流程
 allowed-tools:
   - Skill
   - AskUserQuestion

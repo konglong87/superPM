@@ -2,7 +2,10 @@
 name: discover
 description: |
   Product discovery workflow — chain market analysis, competitor research, demand validation, and prioritization
+  中文：产品探索工作流，一条命令串联 市场分析 → 竞品调研 → 需求验证 → 优先级排序。
+  触发词：帮我做产品探索、从市场到优先级走一遍、新市场机会分析全流程、市场+竞品+需求一起调研、做一轮新市场探索。
   Use when: Exploring a new product idea, entering a new market, or validating an opportunity
+  Do NOT use when: 只需单个环节（如只看竞品用 pm-market / pm-search）；想法已清晰、要直接验证并确定 MVP（用 validate-idea）；要直接写 PRD（用 write-prd）；只想讨论思路不跑完整流程
 allowed-tools:
   - Skill
   - AskUserQuestion

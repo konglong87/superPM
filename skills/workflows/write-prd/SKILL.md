@@ -2,7 +2,10 @@
 name: write-prd
 description: |
   PRD writing workflow — chain demand validation, clarification, prioritization, MVP scoping, and document generation
+  中文：PRD 撰写工作流，一条命令串联 需求验证 → 需求澄清 → 优先级 → MVP → 生成 PRD/BRD/MRD。
+  触发词：从想法到 PRD 走一遍、写需求文档全流程、PRD 一条龙、从需求验证一路走到 PRD/BRD/MRD。
   Use when: Writing a PRD, BRD, or MRD, or need to produce product requirement documents
+  Do NOT use when: 已有明确需求、只需生成单份文档（用 pm-docs）；AI/LLM 功能的 PRD 与评测设计（用 pm-ai-prd）；评审已有 PRD（用 pm-prd-review）；只想讨论需求不写文件
 allowed-tools:
   - Skill
   - AskUserQuestion

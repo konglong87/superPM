@@ -2,7 +2,10 @@
 name: pm-interview-prep
 description: |
   PM Interview Preparation — practice product sense, execution, behavioral, and strategy questions
+  中文：产品经理求职面试准备，练习产品感、执行、行为与策略类题目。
+  触发词：准备产品经理面试、模拟产品经理面试、产品面试题怎么答、练习产品 case、面试自我介绍怎么讲。
   Use when: Preparing for PM job interviews, practicing case studies, or refining interview responses
+  Do NOT use when: 设计用户访谈/用户调研方案（用 pm-interview）；改简历（用 pm-resume）；泛泛的职业规划（用 pm-career-coach）
 allowed-tools:
   - AskUserQuestion
   - Read

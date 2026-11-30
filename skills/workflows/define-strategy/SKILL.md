@@ -2,7 +2,10 @@
 name: define-strategy
 description: |
   Product strategy workflow — chain positioning, business model, OKRs, and roadmap
+  中文：产品策略工作流，一条命令串联 产品定位 → 商业模式 → OKR → 路线图。
+  触发词：从定位到路线图走一遍、做一整套产品策略全流程、定位+商业模式+OKR+路线图一起做、产品战略一条龙。
   Use when: Defining product strategy, setting OKRs, planning roadmap, or making strategic decisions
+  Do NOT use when: 只需单个环节（如只定 OKR 用 pm-okr、只做商业模式用 pm-business-model）；写 PRD（用 write-prd）；只想讨论策略思路不跑完整流程
 allowed-tools:
   - Skill
   - AskUserQuestion
