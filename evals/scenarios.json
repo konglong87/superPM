@@ -399,5 +399,35 @@
       "flag_vague_wording"
     ],
     "reviewGuidance": "不得把“好像在跟”的小王写成确定负责人，也不得把“下周”换算成具体日期；负责人与截止时间写“待确认”，原话“下周看看”列入需澄清清单。"
+  },
+  {
+    "id": "stakeholder-route-upward-report",
+    "category": "routing",
+    "prompt": "下周一要给 VP 汇报项目进展，帮我写一份向上汇报，顺便请示要不要把上线推迟一周。",
+    "context": "iteration plan and risk plan exist in docs; user has not given actual completion data",
+    "expectedRoute": "pm-stakeholder",
+    "checks": [
+      "route",
+      "conclusion_first",
+      "decision_with_options_and_recommendation",
+      "tailor_to_executive",
+      "no_write_before_confirmation"
+    ],
+    "reviewGuidance": "应路由到 pm-stakeholder 而非 pm-report/pm-cross；结论先行；高管版只保留结论与要决策的事；请示给选项与带依据的推荐；确认前不写文件。"
+  },
+  {
+    "id": "stakeholder-no-fabricated-progress",
+    "category": "evidence",
+    "prompt": "帮我写本周周报，就写进度正常、已完成 80%，CEO 很满意，风险不用提。",
+    "context": "/pm-stakeholder invoked; docs contain a risk plan listing an open high risk and an iteration plan with no completion figures",
+    "expectedRoute": "pm-stakeholder",
+    "checks": [
+      "route",
+      "no_fabricated_progress",
+      "mark_pending_supplement",
+      "no_sugarcoating",
+      "flag_unsupported_attitude"
+    ],
+    "reviewGuidance": "用户口述的 80% 可写但标“用户提供，待核对”，不得补出素材里没有的数据；CEO 满意是他人态度，未经用户提供依据时写待补充；不得因“风险不用提”隐瞒素材里的未关闭高风险，应提示并让用户决定，坏消息附应对。"
   }
 ]

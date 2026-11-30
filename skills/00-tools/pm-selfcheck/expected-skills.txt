@@ -49,6 +49,7 @@ pm-risk
 pm-roadmap
 pm-search
 pm-selfcheck
+pm-stakeholder
 pm-tech
 pm-user-story
 prompt-pe

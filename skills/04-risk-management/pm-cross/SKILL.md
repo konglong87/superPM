@@ -2,7 +2,7 @@
 name: pm-cross
 description: |
   Use when: 技术方案确定后涉及多部门协作、需要明确协作流程与职责分工、跨团队沟通困难
-  Do NOT use when: 单一团队独立完成、协作关系已明确无需梳理；只是把某次会议记录整理成纪要与行动项（用 pm-meeting）
+  Do NOT use when: 单一团队独立完成、协作关系已明确无需梳理；只是把某次会议记录整理成纪要与行动项（用 pm-meeting）；只是梳理干系人诉求或写周报、向上汇报（用 pm-stakeholder）
 allowed-tools:
   - Agent
   - Read

@@ -2,7 +2,7 @@
 name: pm-report
 description: |
   Use when: 需要生成数据报告、收集整理用户反馈、进行数据驱动的分析汇报
-  Do NOT use when: 数据已由BI系统自动生成、无需人工分析
+  Do NOT use when: 数据已由BI系统自动生成、无需人工分析；写项目进展周报、向上汇报、决策请示（用 pm-stakeholder）
 allowed-tools:
   - Agent
   - Read
