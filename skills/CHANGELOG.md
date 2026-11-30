@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.8.2] - 2026-11-30
+
+### Fixed
+- **发布流水线恢复**：`bump-version.sh` 使用的 macOS 专用 `sed -i ''` 在 GitHub Actions（Ubuntu）上失败，导致自 2026-09-27 起 CI 全部失败、v2.7.0 / v2.8.0 / v2.8.1 推送 tag 后未自动生成 Release。改用 `-i.bak` 并清理备份，补充静态回归测试
+- 本版本内容与 2.8.1 相同（hook 修复与路由补全），按"历史 tag 不得覆盖"规则以新版本号发布，以获得带 zip 资产的 GitHub Release
+
 ## [2.8.1] - 2026-11-30
 
 ### Fixed
