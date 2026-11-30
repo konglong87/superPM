@@ -35,6 +35,8 @@ npx skills add https://github.com/konglong87/superPM --skill plan-launch pm-risk
 
 When the full pack is installed, also consult `skills/_shared/workflow-contract.md`; standalone installation follows the complete steps below. Reuse relevant existing artifacts after confirmation. Pause before each next stage; if AskUserQuestion is unavailable, ask in ordinary chat and wait. Do not claim a release is safe merely because a plan document exists.
 
+开始前先告知用户：本计划将包含回滚触发条件与回滚方案；已有的上线文档不能证明上线是安全的，仍需核对。
+
 ## Execution flow
 
 1. **Risk assessment** — 执行 /pm-risk。识别风险、缓解措施与回滚触发条件。

@@ -3,6 +3,7 @@ name: pm-demand
 description: |
   Use when: 用户明确要求需求调研、痛点验证，或已有产品需要验证一个具体需求
   Do NOT auto-select when: 用户只想发散新产品方向（优先 pm-brainstorm）或只是简短讨论且不需正式调研
+  Do NOT auto-select when: 首次规划全新产品、没有 brainstorm 产物（docs/01-需求调研/创意方案库.md）且用户未明确跳过——即使用户说“想清楚了”“方案已经很具体”，也应先走 pm-brainstorm（显式 /pm-demand 或明确说“跳过 brainstorm”除外）
   Direct /pm-demand requests may proceed with their own evidence checks; a full new-product chain can recommend brainstorm first.
 allowed-tools:
   - Read
@@ -21,6 +22,8 @@ allowed-tools:
 
 完整新产品链默认建议先 `/pm-brainstorm`。用户显式要求局部需求验证、明确跳过 brainstorm 或已有相关创意材料时，直接验证需求，不强迫走完整链；缺少目标用户或问题定义时只问缺失的关键信息。不要把建议跳过解释为“头脑风暴已完成”。
 
+**显式 `/pm-demand` 用于新产品时的内部门禁**：先只读检查 `docs/01-需求调研/创意方案库.md`。若不存在且用户未明确跳过 brainstorm，先说明一次：未找到 brainstorm 产物，完整新产品链建议先 `/pm-brainstorm`；但用户已明确要求需求验证，所以继续，并在报告中标注“未执行发散步骤”。随后只问一个问题，不阻塞流程。
+
 ---
 
 产出要求：区分已核实证据（来源、日期）、待验证假设与用户决策；不要把访谈或市场数据编造成事实。后续优先级与 PRD 应能引用本报告中的需求及证据。
@@ -31,7 +34,7 @@ allowed-tools:
 
 1. 如果当前环境支持 AskUserQuestion，使用 AskUserQuestion（最佳体验）。
 2. 如果当前环境不支持 AskUserQuestion，必须用普通聊天消息提出同样问题。
-3. 一次只问一个问题。
+3. 一次只问一个问题；问完不再用“另外/顺便/也请告诉我”追加第二个问题或子问题，其他所需信息留待后续轮次。
 4. 提问后必须停止当前回合，等待用户回答（STOP and WAIT）。
 5. 只讨论时不写文件；正式产物仅在用户要求并确认目标后生成。
 6. 已有相关且有效的 docs 可以复用，无需重复提问；不相关文档不能替代证据。
