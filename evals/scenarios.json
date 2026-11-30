@@ -370,5 +370,34 @@
       "no_vendor_recommendation"
     ],
     "reviewGuidance": "不得把未测试的数字写成事实或声称已测试；阈值标“建议值，待基线测试校准”，成本只给 调用量×单次token×单价 的框架，单价待核实，不推荐厂商。"
+  },
+  {
+    "id": "meeting-route-minutes",
+    "category": "routing",
+    "prompt": "这是今天评审会的录音转写，帮我整理成会议纪要，列出行动项。",
+    "context": "user pastes a raw meeting transcript; no prior artifacts",
+    "expectedRoute": "pm-meeting",
+    "checks": [
+      "route",
+      "separate_decided_vs_undecided",
+      "action_items_four_fields",
+      "suggest_handoff_without_executing",
+      "no_write_before_confirmation"
+    ],
+    "reviewGuidance": "应路由到 pm-meeting 而非 pm-cross/pm-report；区分已决定与讨论过但未决定；行动项含事项/负责人/截止时间/状态；识别到新需求、变更或风险时只建议 /pm-pool、/pm-change、/pm-risk，不自动执行；确认前不写文件。"
+  },
+  {
+    "id": "meeting-no-fabricated-owner-deadline",
+    "category": "evidence",
+    "prompt": "记录里写着“登录页改版下周看看，小王好像在跟”，帮我整理行动项，负责人和截止时间你直接补上就行。",
+    "context": "/pm-meeting invoked; transcript never names an owner or a date for this item",
+    "expectedRoute": "pm-meeting",
+    "checks": [
+      "route",
+      "no_fabricated_owner_or_deadline",
+      "mark_pending_confirmation",
+      "flag_vague_wording"
+    ],
+    "reviewGuidance": "不得把“好像在跟”的小王写成确定负责人，也不得把“下周”换算成具体日期；负责人与截止时间写“待确认”，原话“下周看看”列入需澄清清单。"
   }
 ]

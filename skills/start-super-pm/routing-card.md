@@ -60,6 +60,7 @@
 | 风险管控 | /pm-risk | |
 | 上线方案 | /pm-release | |
 | 需求变更 | /pm-change | |
+| 会议纪要/整理会议记录/会议行动项/会议议程 | /pm-meeting | 设计长期会议机制与 RACI 仍走 /pm-cross；纪要里的新需求/变更/风险只建议交给 /pm-pool、/pm-change、/pm-risk；缺失的负责人与截止时间写“待确认” |
 | 商业模式 | /pm-business-model | 独立使用 |
 | 战略决策 | /pm-decision | 独立使用 |
 | 漏斗分析 | /pm-funnel | 独立使用 |

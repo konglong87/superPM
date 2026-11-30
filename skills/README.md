@@ -9,7 +9,7 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 
 ## 核心特性
 
-- ✅ 59个可发现入口（46核心 + 7工具 + 6工作流），简洁高效
+- ✅ 60个可发现入口（47核心 + 7工具 + 6工作流），简洁高效
 - ✅ Markdown文件存储，人机可读
 - ✅ 强制入口引导 + 流程推荐
 - ✅ 风险前置，早期验证需求真伪
@@ -65,12 +65,13 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-geo` - GEO / AI 搜索优化
 - `/pm-okr` - OKR 目标管理
 
-### 风控管理模块（5个）
+### 风控管理模块（6个）
 - `/pm-agile` - 敏捷管理
 - `/pm-cross` - 跨部门协作
 - `/pm-risk` - 风险管控
 - `/pm-release` - 上线方案
 - `/pm-change` - 需求变更
+- `/pm-meeting` - 会议议程与纪要
 
 ### 产品策略模块（5个）
 - `/pm-business-model` - 商业模式画布

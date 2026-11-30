@@ -30,6 +30,7 @@ pm-interview-prep
 pm-iteration
 pm-journey
 pm-market
+pm-meeting
 pm-mvp
 pm-okr
 pm-pool

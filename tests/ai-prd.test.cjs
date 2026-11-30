@@ -112,9 +112,8 @@ test('routing surfaces expose pm-ai-prd and keep it apart from ordinary PRDs', (
   assert.match(read('skills/start-super-pm/SKILL.md') + read(skillFile), /未提 AI 的按 `pm-docs`/);
 });
 
-test('catalogs, counts and plugin manifests agree on 59 entries', () => {
+test('catalogs and plugin manifests list pm-ai-prd (counts are checked in catalog-counts.test.cjs)', () => {
   const manifest = JSON.parse(read('package.json'));
-  assert.equal(manifest.skills.total, 59);
   assert.equal(manifest.skills.modules['solution-design'], 10);
   assert.match(read('skills/00-tools/pm-selfcheck/expected-skills.txt'), /^pm-ai-prd$/m);
   assert.match(read('skills/INDEX.md'), /pm-ai-prd/);
@@ -122,19 +121,8 @@ test('catalogs, counts and plugin manifests agree on 59 entries', () => {
   assert.match(read('README.md'), /pm-ai-prd/);
   assert.match(read('README.en.md'), /pm-ai-prd/);
   assert.match(read('llms.txt'), /pm-ai-prd/);
-  const scenarioCount = JSON.parse(read('evals/scenarios.json')).length;
-  for (const file of ['README.md', 'README.en.md', 'llms.txt', 'skills/INDEX.md', 'skills/README.md']) {
-    const text = read(file);
-    assert.doesNotMatch(text, /\b58\b/, `${file} still says 58`);
-    assert.doesNotMatch(text, /45 ?核心|52 (?:core|functional|skills)|52个|\(9个\)|（9个）|Solution Design \(9 skills\)/, `${file} has a stale count`);
-  }
-  assert.match(read('README.md'), new RegExp(`${scenarioCount} 个 Agent 场景`));
-  assert.match(read('skills/INDEX.md'), /59 \(46核心\+7工具\+6工作流\)/);
   assert.match(read('plugins/pm-solution-design/plugin.json'), /10 skills.*ai-prd/);
   assert.match(read('.claude-plugin/marketplace.json'), /10 skills.*ai-prd/);
-  assert.match(read('.claude-plugin/marketplace.json'), /53 core\/tool skills/);
-  assert.match(read('.claude-plugin/plugin.json'), /53 core\/tool skills/);
-  assert.match(read('.cursor-plugin/plugin.json'), /53 core\/tool skills/);
 });
 
 test('ai-prd evaluation scenarios cover routing, boundary and no-fabrication', () => {
