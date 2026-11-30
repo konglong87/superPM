@@ -58,7 +58,7 @@
     ]
   },
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
+    "test": "node --test --test-timeout=120000 tests/*.test.cjs",
     "sync:workflow-deps": "node scripts/sync-workflow-deps.cjs --write",
     "sync:skill-index": "node scripts/sync-skill-index.cjs --write",
     "eval:report": "node scripts/eval-report.cjs"
