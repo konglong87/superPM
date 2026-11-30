@@ -36,6 +36,7 @@
 | 需求池管理 | /pm-pool | |
 | 用户旅程地图 | /pm-journey | |
 | 写PRD/需求文档 | /pm-docs | 需前置：头脑风暴方案或需求调研报告 |
+| AI/大模型功能的 PRD、评测集、幻觉与上线门槛 | /pm-ai-prd | 仅限 AI/LLM 功能；普通（非 AI）功能 PRD 仍走 /pm-docs；无真实评测数据时阈值只写“建议值，待基线测试校准” |
 | 写BRD/商业需求文档 | /pm-docs | 需前置：需求调研报告或市场分析报告 |
 | 原型设计 | /pm-proto | 需前置：PRD |
 | 品牌动效/动画/logo动画/splash/loading动画/hover动效/微交互 | /pm-brand-motion | |

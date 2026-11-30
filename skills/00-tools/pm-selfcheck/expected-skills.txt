@@ -5,6 +5,7 @@ plan-launch
 pm-aarrr
 pm-abtest
 pm-agile
+pm-ai-prd
 pm-brainstorm
 pm-brand-motion
 pm-business-model

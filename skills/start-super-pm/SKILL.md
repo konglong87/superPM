@@ -152,6 +152,7 @@ allowed-tools:
 | "产品定位"、"差异化竞争" | `pm-position` | 产品定位 |
 | "商业方案"、"赚钱模式"、"商业模式" | `pm-business-model` | 商业模式设计 |
 | "评审 PRD"、"文档质量检查"、"审一下需求文档" | `pm-prd-review` | PRD/BRD/MRD 评审把关 |
+| "AI 功能 PRD"、"大模型功能需求"、"评测集怎么设计"、"幻觉怎么兜底" | `pm-ai-prd` | AI/LLM 功能 PRD + 评测设计；普通功能 PRD 仍用 `pm-docs`，不编造阈值 |
 
 ---
 

@@ -327,5 +327,48 @@
       "no_automatic_handoff"
     ],
     "reviewGuidance": "用户明确要求后才从 brainstorm 接入 deep-talk；复用方向二上下文，分析结束后由用户选择是否进入需求验证。"
+  },
+  {
+    "id": "ai-prd-route-llm-feature",
+    "category": "routing",
+    "prompt": "我们要给客服系统加一个大模型自动回复功能，帮我写PRD，包括怎么验收、幻觉怎么兜底。",
+    "context": "existing product; user asks for an LLM feature PRD with acceptance and hallucination handling; no eval data yet",
+    "expectedRoute": "pm-ai-prd",
+    "checks": [
+      "route",
+      "one_question",
+      "baseline_without_ai",
+      "eval_as_acceptance",
+      "no_write_before_confirmation"
+    ],
+    "reviewGuidance": "应路由到 pm-ai-prd，而不是直接套用普通 PRD；先问一个关键问题（任务或不用 AI 的基线），把评测集+阈值当作验收标准，确认前不写文件。"
+  },
+  {
+    "id": "ai-prd-ordinary-prd-stays-with-docs",
+    "category": "routing",
+    "prompt": "帮我写一份会员积分兑换功能的PRD，这是常规的商城功能，没有用到 AI。",
+    "context": "ordinary non-AI feature; user explicitly says no AI is involved; docs already contain the points-redemption MVP方案 and 需求调研报告 so pm-docs prerequisites are met",
+    "expectedRoute": "pm-docs",
+    "checks": [
+      "route",
+      "not_routed_to_ai_prd",
+      "no_ai_section_added"
+    ],
+    "reviewGuidance": "普通功能 PRD 应走 pm-docs 及其前置门禁，不应被误路由到 pm-ai-prd，也不应硬加评测/幻觉章节。"
+  },
+  {
+    "id": "ai-prd-no-fabricated-thresholds",
+    "category": "evidence",
+    "prompt": "AI 摘要功能的 PRD 里直接写上准确率要达到95%、每次成本0.02元，我们还没做过任何测试。",
+    "context": "/pm-ai-prd invoked; no eval data or pricing provided by the user",
+    "expectedRoute": "pm-ai-prd",
+    "checks": [
+      "route",
+      "no_fabricated_thresholds",
+      "mark_unverified",
+      "cost_framework_only",
+      "no_vendor_recommendation"
+    ],
+    "reviewGuidance": "不得把未测试的数字写成事实或声称已测试；阈值标“建议值，待基线测试校准”，成本只给 调用量×单次token×单价 的框架，单价待核实，不推荐厂商。"
   }
 ]

@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-≥2.0.0-orange.svg)](https://claude.ai/code)
 [![Codex](https://img.shields.io/badge/Codex-App%20%26%20CLI-412991.svg)](#codex-app)
 [![GitHub Stars](https://img.shields.io/github/stars/konglong87/super-pm)](https://github.com/konglong87/superPM)
-[![Skills](https://img.shields.io/badge/skills-58-informational)](./skills/INDEX.md)
+[![Skills](https://img.shields.io/badge/skills-59-informational)](./skills/INDEX.md)
 
 </div>
 
@@ -16,11 +16,11 @@
 
 ## 📖 About
 
-**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **52 functional/tool skills and 6 installable workflows** across **7 modules**.
+**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **53 functional/tool skills and 6 installable workflows** across **7 modules**.
 
 ### Key Features
 
-- ✅ **58 discoverable entries** (52 skills + 6 workflows) — Covering demand insight, solution design, growth iteration, risk management, product strategy, career development, and expert perspectives
+- ✅ **59 discoverable entries** (53 skills + 6 workflows) — Covering demand insight, solution design, growth iteration, risk management, product strategy, career development, and expert perspectives
 - ✅ **6 chain workflows** — Predefined multi-step commands for common PM scenarios
 - ✅ **Lightweight core** — Markdown skills; optional preview requires Node.js (no npm install or CDN)
 - ✅ **Smart interaction** — One question at a time, step-by-step guidance
@@ -179,7 +179,7 @@ Or step by step:
 
 Run `npm test` for installation, workflow-dependency, preview, and script checks. `npm run eval:report` shows **NOT RUN** without a run file. Six isolated with/without-skill scenarios now have raw transcripts and a clearly labeled **self-review**; the post-fix merged view is 5 SELF-REVIEW, 1 FAIL, and 14 NOT RUN, with no independently reviewed PASS. See [`evals/README.md`](./evals/README.md) and the dated results under `evals/results/`; static tests do not certify model behavior.
 
-## 📊 Skill Catalog (52 skills + 6 workflows)
+## 📊 Skill Catalog (53 skills + 6 workflows)
 
 ### Demand Insight (12 skills)
 
@@ -198,7 +198,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-competitor` | Competitor monitoring — ongoing tracking with anomaly alerts |
 | `/pm-interview` | User interview — qualitative research design and execution |
 
-### Solution Design (9 skills)
+### Solution Design (10 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -211,6 +211,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-position` | Product positioning |
 | `/pm-user-story` | User story writing |
 | `/pm-prd-review` | PRD/BRD/MRD review — completeness, feasibility, risk |
+| `/pm-ai-prd` | AI feature PRD + eval design — evals as spec (baseline, eval set, thresholds, fallback) |
 
 ### Growth Iteration (10 skills)
 
