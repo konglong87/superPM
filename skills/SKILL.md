@@ -127,6 +127,19 @@ allowed-tools:
 > A) 进入乔布斯思维顾问（推荐）- 执行 /steve-jobs-perspective
 > B) 不需要，我有其他问题
 
+#### 场景7：专项任务直达（不走新产品流程）
+
+**识别信号**：用户明确提出以下专项任务时，直接推荐对应技能，不要归入"新产品规划"或默认推荐 `/pm-brainstorm`：
+
+| 用户说 | 技能 |
+|--------|------|
+| 竞品监控、竞品月报、竞品情报 | `/pm-competitor` |
+| 用户访谈、访谈提纲 | `/pm-interview` |
+| GEO优化、AI搜索优化、AI搜索曝光 | `/pm-geo` |
+| OKR、目标管理、目标拆解 | `/pm-okr` |
+| 评审PRD | `/pm-prd-review` |
+| PM职业规划、PM面试、PM简历 | `/pm-career-coach`、`/pm-interview-prep`、`/pm-resume` |
+
 ---
 
 ## 流程推荐引擎

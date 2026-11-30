@@ -25,6 +25,8 @@
 | brainstorm 中选定方向后主动要求进一步分析 | /pm-deep-talk | 按需组合；结束后由用户决定继续 brainstorm、验证或结束 |
 | 方向明确/验证需求/调研痛点 | /pm-demand | 由需求技能检查证据；完整新产品链建议先 brainstorm |
 | 竞品分析 | /pm-search --type=competitor | |
+| 竞品监控/竞品月报/竞品情报 | /pm-competitor | 持续追踪竞品动态与异动 |
+| 用户访谈/访谈提纲 | /pm-interview | 一手定性研究设计与执行 |
 | 行业数据/市场规模 | /pm-search --type=data | |
 | 市场/行业综合分析 | /pm-market | |
 | 审核报告结论的数据来源、日期与支持关系 | /pm-evidence-audit | 区别于 /pm-prd-review 的文档完整性评审 |
@@ -50,6 +52,8 @@
 | 迭代计划 | /pm-iteration | |
 | 复盘 | /pm-retro | |
 | 路线图 | /pm-roadmap | |
+| GEO优化/AI搜索曝光 | /pm-geo | 生成式引擎优化 |
+| OKR/目标拆解/关键结果 | /pm-okr | |
 | 敏捷管理 | /pm-agile | |
 | 跨部门协作 | /pm-cross | |
 | 风险管控 | /pm-risk | |
@@ -60,6 +64,10 @@
 | 漏斗分析 | /pm-funnel | 独立使用 |
 | 产品组合 | /pm-portfolio | 独立使用 |
 | 资源分配 | /pm-resource | 独立使用 |
+| PM职业规划/成长路径 | /pm-career-coach | 独立使用 |
+| PM面试准备 | /pm-interview-prep | 区别于用户访谈 /pm-interview |
+| PM简历优化 | /pm-resume | 独立使用 |
+| 用乔布斯视角/乔布斯会怎么看 | /steve-jobs-perspective | 专家视角，独立使用 |
 
 ### 辅助工具
 

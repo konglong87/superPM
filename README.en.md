@@ -16,7 +16,7 @@
 
 ## 📖 About
 
-**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **51 functional/tool skills and 6 installable workflows** across **7 modules**.
+**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **52 functional/tool skills and 6 installable workflows** across **7 modules**.
 
 ### Key Features
 

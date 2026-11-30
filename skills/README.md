@@ -5,7 +5,7 @@
 
 ## 简介
 
-super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞察、方案设计、增长迭代、风控管理全生命周期。
+super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞察、方案设计、增长迭代、风控管理、产品策略、职业发展、专家视角全生命周期。
 
 ## 核心特性
 
@@ -27,9 +27,10 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 
 ## Skill清单
 
-### 需求洞察模块（9个）
-- `/pm-demand` - 需求调研入口
+### 需求洞察模块（12个）
 - `/pm-brainstorm` - 头脑风暴
+- `/pm-deep-talk` - 深度决策对话
+- `/pm-demand` - 需求调研入口
 - `/pm-clarify` - 需求细化与验证
 - `/pm-market` - 市场分析
 - `/pm-search` - 联网搜索整合
@@ -37,8 +38,10 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-mvp` - MVP规划
 - `/pm-pool` - 需求池管理
 - `/pm-journey` - 用户旅程
+- `/pm-competitor` - 竞品监控
+- `/pm-interview` - 用户访谈
 
-### 方案设计模块（8个）
+### 方案设计模块（9个）
 - `/pm-docs` - 文档生成（PRD/BRD/MRD）
 - `/pm-proto` - 原型设计
 - `/pm-tech` - 技术对接
@@ -47,8 +50,9 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-position` - 产品定位
 - `/pm-user-story` - 用户故事
 - `/pm-brand-motion` - 品牌动效方案 + 方向性 demo
+- `/pm-prd-review` - PRD/BRD/MRD 评审
 
-### 增长迭代模块（8个）
+### 增长迭代模块（10个）
 - `/pm-aarrr` - AARRR增长分析
 - `/pm-growth` - 增长方案
 - `/pm-report` - 数据报告与用户反馈
@@ -57,6 +61,8 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-iteration` - 迭代计划
 - `/pm-retro` - 迭代复盘
 - `/pm-roadmap` - 产品路线图
+- `/pm-geo` - GEO / AI 搜索优化
+- `/pm-okr` - OKR 目标管理
 
 ### 风控管理模块（5个）
 - `/pm-agile` - 敏捷管理
@@ -72,11 +78,22 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-portfolio` - 产品组合管理
 - `/pm-resource` - 资源分配与ROI
 
+### 职业发展模块（3个）
+- `/pm-career-coach` - PM 职业规划教练
+- `/pm-interview-prep` - PM 面试准备
+- `/pm-resume` - PM 简历优化
+
 ### 专家视角模块（1个）
 - `/steve-jobs-perspective` - 乔布斯思维与表达DNA · 可对话的思维顾问：用乔布斯视角分析产品/决策，碰撞灵感、内化思考
 
-### 通用工具
+### 辅助工具（7个）
+- `/start-super-pm` - 启动引导入口
+- `/super-pm-upgrade` - 版本升级工具
+- `/pm-preview` - 文档实时预览
+- `/pm-selfcheck` - 技能包健康自检
+- `/pm-evidence-audit` - 证据审计（默认只读）
 - `/prompt-pe` - 提示词具象化增强：澄清模糊需求、补全实体术语并生成结构化提示词
+- `/super-pm` - 根技能入口
 
 ## 安装
 

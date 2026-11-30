@@ -1,34 +1,33 @@
 #!/usr/bin/env bash
 # SessionStart hook for super-pm plugin
+# 注入压缩版路由卡片（完整内容由 Skill 工具按需加载）+ 项目 PM 配置 + 已有产物提示
 
 set -euo pipefail
 
 # Determine plugin root directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+NL=$'\n'
 
 # Check for project-specific PM configuration
 project_config_message=""
 if [ -f "PM-CLAUDE.md" ]; then
-    # Read project configuration
     project_config=$(cat "PM-CLAUDE.md" 2>/dev/null || true)
     if [ -n "$project_config" ]; then
-        project_config_message="\n\n<project-pm-context>\n**Project-specific PM Configuration:**\n\`\`\`markdown\n${project_config}\n\`\`\`\n</project-pm-context>"
+        project_config_message="${NL}${NL}<project-pm-context>${NL}**Project-specific PM Configuration:**${NL}\`\`\`markdown${NL}${project_config}${NL}\`\`\`${NL}</project-pm-context>"
     fi
 fi
 
-# Check for existing docs directory and provide status
+# 目录存在只说明有产物，不代表阶段已完成或已验证
 docs_status_message=""
 if [ -d "docs" ]; then
-    # Check what stages have been completed
-    completed_stages=""
-    [ -d "docs/01-需求调研" ] && completed_stages="${completed_stages}- ✅ 需求洞察阶段\n"
-    [ -d "docs/02-方案设计" ] && completed_stages="${completed_stages}- ✅ 方案落地阶段\n"
-    [ -d "docs/03-增长迭代" ] && completed_stages="${completed_stages}- ✅ 增长迭代阶段\n"
-    [ -d "docs/04-风控管理" ] && completed_stages="${completed_stages}- ✅ 风控管理阶段\n"
+    existing_stages=""
+    for stage in "01-需求调研" "02-方案设计" "03-增长迭代" "04-风控管理"; do
+        [ -d "docs/${stage}" ] && existing_stages="${existing_stages}- docs/${stage}/${NL}"
+    done
 
-    if [ -n "$completed_stages" ]; then
-        docs_status_message="\n\n<pm-progress>\n**📊 Current PM Workflow Progress:**\n${completed_stages}\nUse \`/pm-selfcheck\` to see detailed progress and recommended next steps.\n</pm-progress>"
+    if [ -n "$existing_stages" ]; then
+        docs_status_message="${NL}${NL}<pm-progress>${NL}**Existing PM artifact folders (not proof of completion; check relevance and validity before reuse):**${NL}${existing_stages}${NL}Use \`/pm-selfcheck\` to see detailed progress and recommended next steps.${NL}</pm-progress>"
     fi
 fi
 
@@ -43,6 +42,21 @@ escape_for_json() {
     printf '%s' "$s"
 }
 
-project_config_escaped=$(escape_for_json "$project_config_message")
-docs_status_escaped=$(escape_for_json "$docs_status_message")
+routing_card_content=$(cat "${PLUGIN_ROOT}/skills/start-super-pm/routing-card.md" 2>/dev/null || true)
 
+session_context="<EXTREMELY_IMPORTANT>${NL}You have super-pm - a Product Manager Skills Pack.${NL}${NL}**Below is your routing card for PM skills. For detailed instructions, use the 'Skill' tool to load a specific skill (e.g. Skill pm-brainstorm):**${NL}${NL}${routing_card_content}${project_config_message}${docs_status_message}${NL}</EXTREMELY_IMPORTANT>"
+session_context_escaped=$(escape_for_json "$session_context")
+
+# Output context injection as JSON.
+# Claude Code: hookSpecificOutput.additionalContext (nested object)
+# Cursor: additional_context (snake_case, top-level)
+# Other platforms (Copilot CLI etc.): additionalContext (camelCase, top-level, SDK standard)
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  printf '{\n  "additional_context": "%s"\n}\n' "$session_context_escaped"
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context_escaped"
+else
+  printf '{\n  "additionalContext": "%s"\n}\n' "$session_context_escaped"
+fi
+
+exit 0

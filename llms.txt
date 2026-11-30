@@ -37,7 +37,7 @@ npx skills add https://github.com/konglong87/superPM --skill "pm-demand"
 super-pm 专为产品经理设计，聚焦产品管理全生命周期（需求洞察、方案设计、增长迭代、风控管理、产品策略、职业发展、专家视角），共 58 个可发现入口（45 核心 + 7 工具 + 6 工作流）。superpowers 面向软件工程工作流。两者定位不同，互不冲突，可同时安装使用。
 
 ### 需要安装什么依赖？
-零依赖。全部由纯 Markdown 指令构成，无需 Node.js、Python 或其他运行时。只需安装 Claude Code（或 Cursor/Codex/OpenCode）即可使用。
+核心技能由纯 Markdown 指令构成，只需安装 Claude Code（或 Cursor/Codex/OpenCode）即可使用。仅可选的文档预览（/pm-preview）需要 Node.js，无需 npm install。
 
 ### 支持哪些 AI 编程工具？
 支持四大主流平台：Claude Code（最推荐，支持 Marketplace 一键安装）、Cursor、Codex CLI、OpenCode。
