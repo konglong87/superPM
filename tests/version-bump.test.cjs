@@ -37,7 +37,15 @@ test('version bump synchronizes every distributable manifest', () => {
     assert.equal(fs.readFileSync(path.join(fixture, 'VERSION'), 'utf8'), 'v0.2.0');
     assert.equal(fs.readFileSync(path.join(fixture, 'skills/VERSION'), 'utf8'), 'v0.2.0');
     assert.match(fs.readFileSync(path.join(fixture, 'skills/README.md'), 'utf8'), /\*\*版本\*\*: v0\.2\.0/);
+    const leftovers = fs.readdirSync(fixture, { recursive: true }).filter(name => String(name).endsWith('.bak'));
+    assert.deepEqual(leftovers, [], 'in-place edits must not leave backup files');
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
+});
+
+test('version bump uses sed syntax that works on both macOS and Linux CI', () => {
+  // BSD sed needs `-i ''`, GNU sed reads '' as the script and fails; `-i.bak` works on both.
+  const script = fs.readFileSync(path.join(root, 'bump-version.sh'), 'utf8');
+  assert.doesNotMatch(script, /sed -i ''/);
 });

@@ -33,6 +33,11 @@ if git tag -l "$TAG" | grep -q "$TAG"; then
   exit 1
 fi
 
+# 原地替换：-i.bak 在 macOS(BSD) 与 Linux(GNU) sed 上都可用，替换后删除备份
+sed_in_place() {
+  sed -i.bak "$1" "$2" && rm -f "$2.bak"
+}
+
 # 写入 VERSION 文件（唯一版本号源头）
 printf "v%s" "$NEW_VERSION" > "$VERSION_FILE"
 
@@ -40,24 +45,24 @@ printf "v%s" "$NEW_VERSION" > "$VERSION_FILE"
 printf "v%s" "$NEW_VERSION" > "${SCRIPT_DIR}/VERSION"
 
 # 同步技能包说明中的展示版本
-sed -i '' "s/\*\*版本\*\*: v[0-9.]*/**版本**: v${NEW_VERSION}/" "${SCRIPT_DIR}/skills/README.md"
+sed_in_place "s/\*\*版本\*\*: v[0-9.]*/**版本**: v${NEW_VERSION}/" "${SCRIPT_DIR}/skills/README.md"
 
 # 同步到 package.json
-sed -i '' "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/package.json"
+sed_in_place "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/package.json"
 
 # 同步到 .claude-plugin/plugin.json
-sed -i '' "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/.claude-plugin/plugin.json"
+sed_in_place "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/.claude-plugin/plugin.json"
 
 # 同步到 .claude-plugin/marketplace.json
-sed -i '' "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/g" "${SCRIPT_DIR}/.claude-plugin/marketplace.json"
+sed_in_place "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/g" "${SCRIPT_DIR}/.claude-plugin/marketplace.json"
 
 # 同步到 .cursor-plugin/plugin.json
-sed -i '' "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/.cursor-plugin/plugin.json"
+sed_in_place "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "${SCRIPT_DIR}/.cursor-plugin/plugin.json"
 
 # 六个可独立安装的模块插件也属于发布物，不能遗漏。
 for plugin_manifest in "${SCRIPT_DIR}"/plugins/*/plugin.json; do
   [ -f "$plugin_manifest" ] || continue
-  sed -i '' "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "$plugin_manifest"
+  sed_in_place "s/\"version\": \"[0-9.]*\"/\"version\": \"${NEW_VERSION}\"/" "$plugin_manifest"
 done
 
 echo "✅ 版本号已同步至 v${NEW_VERSION}"
