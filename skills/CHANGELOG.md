@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.1] - 2026-11-30
+
+### Fixed（来自 32 场景行为评测）
+- **路由门禁**：说"想清楚了"不等于跳过脑暴（pm-demand 描述 + 根路由）；显式 `/pm-demand` 新产品时检查创意方案库并说明一次，不阻塞
+- **来源与日期**：pm-search、pm-deep-talk 要求每条外部事实带来源和访问日期，对比表必须有"来源｜访问日期"列，降级搜索必须标注
+- **pm-market**：要精确数字但无可信来源时不给精确值，改给区间和估算方法
+- **pm-risk / plan-launch**：补回滚触发条件识别；已有上线文档不等于上线安全
+- **pm-interview**：新增"总结已有访谈"模式，没有材料时不编造样本、引语或人数
+- **pm-stakeholder**：用户转述的他人态度标"用户转述，待核对"；提示风险时同时给应对，正文不留空
+- **一次一问**：41 个技能统一禁止用"另外/顺便"追加第二问
+
+### Tests
+- 新增 `tests/eval-fixes.test.cjs`；`npm test` 112 → 122
+- 新增评测记录 `evals/results/2026-11-30-claude-subagent-32/`：32 场景独立 AI 审阅首轮 20/32，修复后回归合计 25/32，另含 8 场景无技能对照组
+
 ## [2.10.0] - 2026-11-30
 
 ### Added
