@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.2] - 2026-12-01
+
+### Fixed
+- **逐条标注来源**：pm-search、pm-deep-talk、pm-competitor 要求每条外部事实各自带来源和日期，不得整段共用一个日期、写"同上几篇"或把本次打开过的页面写成"日期未知"；pm-competitor 把这条写进建立基线的执行步骤，sources 增加 date 字段
+- **如实标注访问**：只有本次实际打开过的页面才能写"访问日期"，只看过搜索结果的标"仅搜索摘要"
+- **pm-deep-talk**：结尾只能有一个问句，并给出反例
+
+### Evals
+- 改进 4 个场景设计：3 个增加 `followUps` 多轮，`unrelated-docs-artifact` 改为显式 `/pm-docs`（均注明 `revisedAt`/`revisionNote`）
+- 第 2–4 轮复测并独立审阅；按每个场景最新审阅为 **30/32**，剩余 2 个是竞品场景中个别事实缺来源
+
 ## [2.10.1] - 2026-11-30
 
 ### Fixed（来自 32 场景行为评测）
