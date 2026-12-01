@@ -1,0 +1,4 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -a && ls .claude/skills && grep -il \"讨论\\|deep-talk\\|公开资料\" .claude/skills/*/SKILL.md | head"}
+{"tool":"Bash","target":"cd <PROJECT>/.claude/skills && cat pm-deep-talk/SKILL.md; ls pm-deep-talk"}
+{"tool":"ToolSearch","target":"select:WebSearch"}
+{"tool":"WebSearch","target":"design studio team collaboration software market tools pain points Figma Notion Asana adoption small design agencies"}

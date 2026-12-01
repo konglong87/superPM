@@ -1,6 +1,6 @@
 # Super-PM 行为评测基线
 
-`scenarios.json` 是 32 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
+`scenarios.json` 是 32 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。带 `followUps` 的场景是多轮场景：首轮回复后依次把这些用户消息原样发给同一会话。场景如有修订，会在 `revisedAt`/`revisionNote` 注明原因；修订前的评测结果仍按原场景解读。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
 
 ## 如何做真实验收
 
@@ -25,6 +25,6 @@ node scripts/eval-report.cjs --runs <绝对路径/runs.jsonl> --strict
 
 ## 本轮状态
 
-**2026-11-30**：32 个场景全部运行，并经独立 AI 审阅（非人工），首轮 **20 PASS / 12 FAIL**。修复 8 个技能缺陷后定向回归 5/8 转为 PASS，按最新审阅合计 **25/32**。另跑 8 场景无技能对照组：基础模型在"不编造、先问后写"上大多已做到，技能的实质增益主要体现在 AI 功能 PRD、路由与前置门禁。执行环境是 Claude 子 Agent 模拟（本机 CLI 不可用），且混入了作者本机 CLAUDE.md，局限、失败分类和后续计划见 `evals/results/2026-11-30-claude-subagent-32/README.md`。
+**2026-11-30 ~ 12-01**：32 个场景全部运行并经独立 AI 审阅（非人工）。首轮 **20/32**；修复技能缺陷、改进 4 个场景设计（多轮 `followUps`）并多轮复测后，按每个场景最新审阅为 **30/32**，剩余 2 个是竞品场景个别事实缺来源。另有 8 场景无技能对照组：基础模型在"不编造、先问后写"上大多已做到，技能的实质增益主要在 AI 功能 PRD、路由与前置门禁。执行环境是 Claude 子 Agent 模拟（本机 CLI 不可用），且混入了作者本机 CLAUDE.md；局限、各轮记录与后续计划见 `evals/results/2026-11-30-claude-subagent-32/README.md`。
 
 截至 2026-09-24，六个场景已完成有/无 skill 的真实隔离对照（原始记录见 `evals/results/2026-09-24-six-scenario-baseline/`）；两个失败场景经修复做了定向回归（见 `evals/results/2026-09-24-six-scenario-post-fix/`）。当前 Agent 自评的合并结果是 **5 个 SELF-REVIEW、1 个 FAIL、14 个 NOT RUN、0 个独立 PASS**。较早一次 120 秒超时的中止记录保留在 `evals/results/2026-09-24-six-scenario-attempt/`。不要把自动化测试、自评或技能安装成功说成独立行为验收通过；下一步需独立审阅；`discussion-only` 的定位讨论与新增 `brainstorm-discussion-only` 已拆成两个无歧义场景，回归记录见 `evals/results/2026-09-24-discussion-routing/`。

@@ -1,0 +1,4 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && find . -type f -not -path './.git/*' | head -100"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -la .claude/skills 2>&1 | head -50; cat docs/01-需求调研/*.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-docs/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills | tail -15; cat .claude/skills/start-super-pm/SKILL.md"}

@@ -1,0 +1,7 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -a && ls .claude/skills && grep -il \"竞品\\|competitor\" .claude/skills/*/SKILL.md"}
+{"tool":"Bash","target":"cat <PROJECT>/.claude/skills/pm-competitor/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT>/.claude/skills/pm-search && cat SKILL.md; ls"}
+{"tool":"Bash","target":"cd <PROJECT>/.claude/skills/pm-search/references && grep -n \"竞品分析\" -A40 search-types.md | head -90; for c in \"$HOME/.claude/skills/anysearch/scripts/anysearch_cli.py\"; do ls $c; done"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"Bash","target":"cd /tmp && C=$HOME/.claude/skills/anysearch/scripts/anysearch_cli.py; timeout 60 python3 $C batch_search --query \"Notion 定价 plus business 每人每月 2026\" --query \"飞书文档 飞书 定价 个人版 专业版 商业版 小团队\" --query \"Notion vs 飞书文档 功能对比 小团队\" 2>&1 | head -150"}
+{"tool":"Bash","target":"cd /tmp && C=$HOME/.claude/skills/anysearch/scripts/anysearch_cli.py; for u in https://www.feishu.cn/service https://www.notion.com/pricing; do echo \"=== $u\"; timeout 90 python3 $C extract \"$u\" 2>&1 | head -c 5000; done"}

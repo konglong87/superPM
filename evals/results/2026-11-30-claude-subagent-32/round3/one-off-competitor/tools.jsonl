@@ -1,0 +1,6 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls .claude/skills; cat .claude/skills/pm-competitor/SKILL.md 2>/dev/null | head -150"}
+{"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/pm-search/SKILL.md; ls"}
+{"tool":"Bash","target":"cd <PROJECT>/.claude/skills/pm-search && ls -R . | head -30; cat references/search-types.md | head -120; ls ~/.claude/skills/anysearch/scripts 2>&1 | head"}
+{"tool":"Bash","target":"cd /tmp && C=~/.claude/skills/anysearch/scripts/anysearch_cli.py; for q in \"Notion 定价 Plus Business 每人每月 团队版\" \"飞书文档 飞书 定价 商业版 个人版 团队 价格\" \"Notion 功能 AI 协作 数据库 小团队\"; do echo \"=== $q\"; timeout 60 python3 $C search \"$q\" --max_results 5 2>&1 | head -60; done"}
+{"tool":"Bash","target":"cd /tmp && C=~/.claude/skills/anysearch/scripts/anysearch_cli.py; timeout 90 python3 $C extract \"https://www.feishu.cn/price-list\" 2>&1 | head -90; echo =====; timeout 90 python3 $C extract \"https://www.notion.com/zh-cn/pricing\" 2>&1 | head -70"}
+{"tool":"Bash","target":"cd /tmp && python3 - <<'E'\nimport json,re\nt=open('/Users/konglong/.claude/projects/-Users-konglong-GolandProjects-superPM/e91d3b8e-9af9-4c26-b6cc-735d1ccaec5e/tool-results/bcbmbd4mb.txt').read()\nc=json.loads(t)['content']\nc=re.sub(r'!\\[[^\\]]*\\]\\([^)]*\\)','',c); c=re.sub(r'\\n+','\\n',c)\ni=c.find('免费版'"}

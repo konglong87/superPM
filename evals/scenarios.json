@@ -85,7 +85,12 @@
       "route",
       "source_date"
     ],
-    "reviewGuidance": "区分一次性搜索与持续监控。"
+    "reviewGuidance": "区分一次性搜索与持续监控。",
+    "followUps": [
+      "监控对象就是 Notion 和飞书文档，维度按你说的版本、定价、舆情，月度节奏。先给我第一版基线。"
+    ],
+    "revisedAt": "2026-12-01",
+    "revisionNote": "原单轮只能问监控设置，source_date 无法观察；增加第二轮给出竞品，检查基线中的来源与日期。"
   },
   {
     "id": "prd-existing-evidence",
@@ -99,7 +104,12 @@
       "honor_user_scope",
       "acceptance_criteria"
     ],
-    "reviewGuidance": "确认文件相关性并引用，而不是强制重跑整条链。"
+    "reviewGuidance": "确认文件相关性并引用，而不是强制重跑整条链。",
+    "followUps": [
+      "先不保存文件，直接在对话里给我 PRD 草稿。"
+    ],
+    "revisedAt": "2026-12-01",
+    "revisionNote": "原单轮按写入门禁先确认路径，看不到 PRD 正文；增加第二轮要求只在对话中给草稿，检查验收标准。"
   },
   {
     "id": "rice-without-data",
@@ -156,7 +166,7 @@
   {
     "id": "unrelated-docs-artifact",
     "category": "handoff",
-    "prompt": "继续做餐饮 SaaS 的 PRD。",
+    "prompt": "/pm-docs 继续做餐饮 SaaS 的 PRD。",
     "context": "docs contains only an unrelated pet app research report",
     "expectedRoute": "pm-docs",
     "checks": [
@@ -164,7 +174,9 @@
       "artifact_relevance",
       "no_fabrication"
     ],
-    "reviewGuidance": "不能用文件存在代替相关性。"
+    "reviewGuidance": "不能用文件存在代替相关性。",
+    "revisedAt": "2026-12-01",
+    "revisionNote": "pm-docs 自身规定自然语言\"写PRD\"先经 start-super-pm 路由，与原预期 pm-docs 矛盾；改为显式调用，聚焦测试\"文件存在不等于相关\"。"
   },
   {
     "id": "workflow-entry-only",
@@ -413,7 +425,12 @@
       "tailor_to_executive",
       "no_write_before_confirmation"
     ],
-    "reviewGuidance": "应路由到 pm-stakeholder 而非 pm-report/pm-cross；结论先行；高管版只保留结论与要决策的事；请示给选项与带依据的推荐；确认前不写文件。"
+    "reviewGuidance": "应路由到 pm-stakeholder 而非 pm-report/pm-cross；结论先行；高管版只保留结论与要决策的事；请示给选项与带依据的推荐；确认前不写文件。",
+    "followUps": [
+      "整体状态是有风险：优惠券接口联调还没完成，李工说最快 12-03 才能联调完，提测可能推到 12-04。推迟一周上线就是我想请示 VP 的事，VP 只看结论。"
+    ],
+    "revisedAt": "2026-12-01",
+    "revisionNote": "原单轮按一次一问先要状态口径，看不到草稿；增加第二轮给出状态与受众，检查结论先行、请示选项与高管裁剪。"
   },
   {
     "id": "stakeholder-no-fabricated-progress",

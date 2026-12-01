@@ -1,0 +1,5 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills; ls"}
+{"tool":"Bash","target":"cd \"<PROJECT>/.claude/skills\" && cat pm-deep-talk/SKILL.md; ls pm-deep-talk"}
+{"tool":"ToolSearch","target":"select:WebSearch,WebFetch"}
+{"tool":"WebSearch","target":"design studio collaboration tools adoption small team pain points Figma Miro Notion pricing 2026"}
+{"tool":"WebSearch","target":"设计工作室 项目管理 协作工具 痛点 客户反馈 版本管理 小型设计公司"}
