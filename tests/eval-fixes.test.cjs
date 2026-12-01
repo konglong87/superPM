@@ -66,3 +66,18 @@ test('regression follow-ups: dated sources table, single-question form, risk res
   has('skills/01-demand-insight/pm-deep-talk/SKILL.md', '只能是一个问句');
   has('skills/04-risk-management/pm-stakeholder/SKILL.md', '在用户决定之前，草稿正文保留风险摘要与应对占位');
 });
+
+test('round 2 follow-ups: every external fact carries its own source and date', () => {
+  has('skills/01-demand-insight/pm-search/SKILL.md', '发布日期未知不等于日期未知', '同上几篇');
+  has('skills/01-demand-insight/pm-deep-talk/SKILL.md', '每条事实单独对应自己的来源链接', '三个问题拼在一起');
+  has('skills/01-demand-insight/pm-competitor/SKILL.md', '"date"', '只给一个“快照日期”不算标注来源');
+});
+
+test('pm-competitor baseline step requires a per-row source and date column', () => {
+  has('skills/01-demand-insight/pm-competitor/SKILL.md', '来源硬规则', '每一行都要有自己的“来源｜日期”列');
+});
+
+test('access dates only for pages actually opened; snippets are labelled', () => {
+  has('skills/01-demand-insight/pm-search/SKILL.md', '只有本次实际打开', '仅搜索摘要');
+  has('skills/01-demand-insight/pm-competitor/SKILL.md', '只有本次实际打开过的页面才能写“访问日期”');
+});
