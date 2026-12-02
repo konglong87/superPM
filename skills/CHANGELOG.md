@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.3] - 2026-12-02
+
+### Fixed（安装）
+- **主插件只暴露 1 个技能**：Claude Code 只扫描技能目录第一层，而子技能位于 `skills/0X-模块/<技能>/`，从 Marketplace 安装 `super-pm` 后只有根入口可用。`plugin.json` 改为列出各模块目录，用 `claude plugin details super-pm` 实测安装后暴露 61 个技能
+- **手动安装只暴露根入口**：把整个 `skills/` 链接成一个 `super-pm` 文件夹时，Claude Code（只扫一层）和 OpenCode（遇到根 `SKILL.md` 即停止）都只能发现根入口。新增 `scripts/link-skills.sh`，逐个技能链接为顶层目录；README 与 OpenCode / Cursor / Codex 安装指南改用该脚本，Windows 推荐 `npx skills add`
+- **仓库地址错误**：安装命令和 star 徽章里的 `konglong87/super-pm` 在 GitHub 上不存在（404），改为 `konglong87/superPM`
+- **hook 命令**：为 `${CLAUDE_PLUGIN_ROOT}` 加引号，避免路径含空格时失败
+
+### Tests
+- 新增 `tests/plugin-discovery.test.cjs`：按一层扫描规则核对主插件覆盖全部技能、链接脚本、hook 引号、安装文档地址与链接方式；`npm test` 125 → 129
+
 ## [2.10.2] - 2026-12-01
 
 ### Fixed
