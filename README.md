@@ -82,59 +82,55 @@ npx skills add https://github.com/konglong87/superPM
 
 支持 Claude Code、Codex App / CLI、Cursor 和 OpenCode。各平台共享同一套 Markdown 技能内容；安装方式和平台集成功能有所不同。
 
-需要手动安装的平台按统一流程操作：**git clone → 创建链接 → 重启**
+> ⚠️ **不要只把整个 `skills/` 目录链接成一个 `super-pm` 文件夹。** Claude Code 只扫描技能目录的第一层；OpenCode 遇到根目录的 `SKILL.md` 就不再往下找。两者都只会发现根入口 `super-pm`，60 个子技能（`/pm-demand`、`/pm-ai-prd` 等）全部不可用。请用下面的 `scripts/link-skills.sh`，它把每个技能单独链接成一个顶层目录。
 
-| 平台 | clone 目标路径 | skills 链接路径 | 验证命令 |
-|------|---------------|----------------|---------|
-| Claude Code | — | Marketplace 一键安装 | `/super-pm` |
-| OpenCode | `~/.config/opencode/super-pm` | `~/.config/opencode/skills/super-pm` | `use skill tool to list all skills` |
-| Codex App / CLI | `~/.codex/super-pm` | `~/.agents/skills/super-pm` | `list available skills` |
-| Cursor | `~/.cursor/super-pm` | `~/.cursor/skills/super-pm` | `list skills` |
+手动安装流程：**git clone → 运行链接脚本 → 重启**
 
-> 💡 Claude Code 提供 Marketplace 一键安装，可自动注册 plugin 和 SessionStart hook。
+| 平台 | 推荐方式 | 技能目录 | 验证 |
+|------|---------|---------|------|
+| Claude Code | Marketplace 一键安装（下方命令） | — | 输入 `/` 能看到 `pm-demand` 等技能 |
+| Claude Code（手动） | `link-skills.sh` | `~/.claude/skills` | 同上 |
+| OpenCode | `link-skills.sh` | `~/.config/opencode/skills` | `use skill tool to list all skills` |
+| Codex App / CLI | `link-skills.sh`（Codex 会递归扫描，旧的整目录链接也可用） | `~/.agents/skills` | `list available skills` |
+| Cursor | `link-skills.sh` | `~/.cursor/skills` | `list skills` |
+
+> 💡 Claude Code Marketplace 安装会自动注册全部 61 个技能和 SessionStart hook（已用 `claude plugin details super-pm` 实测）。
 
 ### macOS / Linux
 
 ```bash
-# Claude Code（Marketplace 一键安装）
-/plugin marketplace add konglong87/super-pm
+# Claude Code（Marketplace 一键安装，在 Claude Code 里输入）
+/plugin marketplace add konglong87/superPM
 /plugin install super-pm@super-pm-marketplace
 
-# OpenCode
-git clone https://github.com/konglong87/superPM.git ~/.config/opencode/super-pm
-mkdir -p ~/.config/opencode/skills && ln -s ~/.config/opencode/super-pm/skills ~/.config/opencode/skills/super-pm
+# 其他平台：先 clone 一次
+git clone https://github.com/konglong87/superPM.git ~/super-pm
 
-# Codex
-git clone https://github.com/konglong87/superPM.git ~/.codex/super-pm
-mkdir -p ~/.agents/skills && ln -s ~/.codex/super-pm/skills ~/.agents/skills/super-pm
-
-# Cursor
-git clone https://github.com/konglong87/superPM.git ~/.cursor/super-pm
-mkdir -p ~/.cursor/skills && ln -s ~/.cursor/super-pm/skills ~/.cursor/skills/super-pm
+# 再按平台把每个技能链接进去（可重复执行，不会覆盖同名的已有目录）
+bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills   # OpenCode
+bash ~/super-pm/scripts/link-skills.sh ~/.agents/skills            # Codex
+bash ~/super-pm/scripts/link-skills.sh ~/.cursor/skills            # Cursor
+bash ~/super-pm/scripts/link-skills.sh ~/.claude/skills            # Claude Code 手动安装
 ```
 
-### Windows (PowerShell)
+> 以前按"整个 `skills/` 链接成 `super-pm`"安装过的，先删掉那个链接（如 `rm ~/.config/opencode/skills/super-pm`），再运行脚本；脚本会重新创建指向根入口的 `super-pm`。
+
+### Windows
 
 ```powershell
-# Claude Code（Marketplace 一键安装）
-/plugin marketplace add konglong87/super-pm
+# Claude Code（Marketplace 一键安装，在 Claude Code 里输入）
+/plugin marketplace add konglong87/superPM
 /plugin install super-pm@super-pm-marketplace
 
-# OpenCode
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.config\opencode\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\opencode\skills"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.config\opencode\skills\super-pm" -Target "$env:USERPROFILE\.config\opencode\super-pm\skills"
+# 其他平台：推荐用 npx 安装（会把每个技能平铺安装到对应平台）
+npx skills add https://github.com/konglong87/superPM --agent opencode codex cursor
 
-# Codex
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.codex\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.agents\skills"
-cmd /c mklink /J "$env:USERPROFILE\.agents\skills\super-pm" "$env:USERPROFILE\.codex\super-pm\skills"
-
-# Cursor
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.cursor\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.cursor\skills\super-pm" -Target "$env:USERPROFILE\.cursor\super-pm\skills"
+# 或安装 Git for Windows 后，在 Git Bash 里运行链接脚本
+git clone https://github.com/konglong87/superPM.git ~/super-pm
+bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 ```
+
+> ⚠️ Windows 推荐用 `npx skills add`。Git Bash 的 `ln -s` 默认复制文件而不是创建链接，脚本仍可用，但之后 `git pull` 不会自动更新，需要重新运行；脚本未在原生 PowerShell 中测试。`npx skills add` 平铺安装子技能，但可能不安装根入口 `super-pm`，可用 `start-super-pm` 作为入口。
 
 > 💡 **Cursor Hook 支持**：克隆完整仓库后，`.cursor-plugin/plugin.json` + `hooks/hooks-cursor.json` 可被 Cursor 插件系统发现，实现会话启动时自动注入 PM 技能上下文。
 

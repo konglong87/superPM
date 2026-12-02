@@ -7,10 +7,12 @@ Complete guide for using Super-PM with [OpenCode.ai](https://opencode.ai).
 Tell OpenCode:
 
 ```
-Clone https://github.com/konglong87/superPM to ~/.config/opencode/super-pm, then create directory ~/.config/opencode/skills, then symlink ~/.config/opencode/super-pm/skills to ~/.config/opencode/skills/super-pm, then restart opencode.
+Clone https://github.com/konglong87/superPM to ~/.config/opencode/super-pm, then run `bash ~/.config/opencode/super-pm/scripts/link-skills.sh ~/.config/opencode/skills` (it links every skill as its own folder), then restart opencode.
 ```
 
 ## Manual Installation
+
+> ⚠️ **Why per-skill links:** linking the whole `skills/` folder as one `super-pm` folder only exposes the root router on tools that scan one level (Claude Code) or stop at the first `SKILL.md` (OpenCode); `scripts/link-skills.sh` links each of the 61 skills separately. On Windows, prefer `npx skills add https://github.com/konglong87/superPM --agent opencode` (Git Bash `ln -s` copies files instead of linking).
 
 ### Prerequisites
 
@@ -30,11 +32,9 @@ fi
 # 2. Create skills directory
 mkdir -p ~/.config/opencode/skills
 
-# 3. Remove old symlink if it exists
-rm -rf ~/.config/opencode/skills/super-pm
-
-# 4. Create symlink
-ln -s ~/.config/opencode/super-pm/skills ~/.config/opencode/skills/super-pm
+# 3. Link every skill as its own top-level folder (removes an old whole-folder link first)
+rm -f ~/.config/opencode/skills/super-pm
+bash ~/.config/opencode/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 
 # 5. Restart OpenCode
 ```

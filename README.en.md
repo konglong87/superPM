@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-≥2.0.0-orange.svg)](https://claude.ai/code)
 [![Codex](https://img.shields.io/badge/Codex-App%20%26%20CLI-412991.svg)](#codex-app)
-[![GitHub Stars](https://img.shields.io/github/stars/konglong87/super-pm)](https://github.com/konglong87/superPM)
+[![GitHub Stars](https://img.shields.io/github/stars/konglong87/superPM)](https://github.com/konglong87/superPM)
 [![Skills](https://img.shields.io/badge/skills-61-informational)](./skills/INDEX.md)
 
 </div>
@@ -71,53 +71,43 @@ The entry checks for missing skills and stops with an installation hint; it neve
 ### Claude Code (Marketplace install)
 
 ```
-/plugin marketplace add konglong87/super-pm
+/plugin marketplace add konglong87/superPM
 /plugin install super-pm@super-pm-marketplace
 ```
 
-### OpenCode (macOS/Linux)
+The plugin registers all 61 skills plus the SessionStart hook (verified with `claude plugin details super-pm`).
+
+### OpenCode, Codex, Cursor, or Claude Code manual install (macOS/Linux)
+
+> ⚠️ **Do not link the whole `skills/` folder as a single `super-pm` folder.** Claude Code only scans the first level of a skills directory, and OpenCode stops descending once it finds the root `SKILL.md`; both then see only the `super-pm` router and none of the 60 sub-skills. Use `scripts/link-skills.sh`, which links every skill as its own top-level folder.
 
 ```bash
-git clone https://github.com/konglong87/superPM.git ~/.config/opencode/super-pm
-mkdir -p ~/.config/opencode/skills && ln -s ~/.config/opencode/super-pm/skills ~/.config/opencode/skills/super-pm
+git clone https://github.com/konglong87/superPM.git ~/super-pm
+
+bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills   # OpenCode
+bash ~/super-pm/scripts/link-skills.sh ~/.agents/skills            # Codex (also works with the old whole-folder link, since Codex scans recursively)
+bash ~/super-pm/scripts/link-skills.sh ~/.cursor/skills            # Cursor
+bash ~/super-pm/scripts/link-skills.sh ~/.claude/skills            # Claude Code manual install
 ```
 
-### Codex App / CLI (macOS/Linux)
+The script is idempotent and never overwrites an existing folder with the same name. If you previously linked the whole folder, remove that link first (e.g. `rm ~/.config/opencode/skills/super-pm`).
 
-```bash
-git clone https://github.com/konglong87/superPM.git ~/.codex/super-pm
-mkdir -p ~/.agents/skills && ln -s ~/.codex/super-pm/skills ~/.agents/skills/super-pm
-```
-
-### Cursor (macOS/Linux)
-
-```bash
-git clone https://github.com/konglong87/superPM.git ~/.cursor/super-pm
-mkdir -p ~/.cursor/skills && ln -s ~/.cursor/super-pm/skills ~/.cursor/skills/super-pm
-```
-
-### Windows (PowerShell)
+### Windows
 
 ```powershell
 # Claude Code (Marketplace install)
-/plugin marketplace add konglong87/super-pm
+/plugin marketplace add konglong87/superPM
 /plugin install super-pm@super-pm-marketplace
 
-# OpenCode
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.config\opencode\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\opencode\skills"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.config\opencode\skills\super-pm" -Target "$env:USERPROFILE\.config\opencode\super-pm\skills"
+# Other platforms: npx installs each skill as its own folder
+npx skills add https://github.com/konglong87/superPM --agent opencode codex cursor
 
-# Codex
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.codex\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.agents\skills"
-cmd /c mklink /J "$env:USERPROFILE\.agents\skills\super-pm" "$env:USERPROFILE\.codex\super-pm\skills"
-
-# Cursor
-git clone https://github.com/konglong87/superPM.git "$env:USERPROFILE\.cursor\super-pm"
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.cursor\skills\super-pm" -Target "$env:USERPROFILE\.cursor\super-pm\skills"
+# Or run the link script from Git Bash
+git clone https://github.com/konglong87/superPM.git ~/super-pm
+bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 ```
+
+> Prefer `npx skills add` on Windows. In Git Bash, `ln -s` copies files by default instead of linking, so the script still works but `git pull` will not update the copies until you rerun it; it is untested in native PowerShell. `npx skills add` installs the sub-skills but may skip the root `super-pm` router; `start-super-pm` works as an entry point.
 
 ---
 
@@ -125,7 +115,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.cursor\skills\super-pm" -Ta
 
 ### Using Super-PM in the Codex App
 
-After linking the skills directory, restart the Codex App and ask for a task, for example:
+After running the link script, restart the Codex App and ask for a task, for example:
 
 ```text
 Use the pm-priority skill to prioritize the following requirements.

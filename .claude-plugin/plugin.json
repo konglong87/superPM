@@ -19,6 +19,21 @@
     "product-management",
     "claude-code"
   ],
+  "skills": [
+    "./skills/",
+    "./skills/00-tools/",
+    "./skills/01-demand-insight/",
+    "./skills/02-solution-design/",
+    "./skills/03-growth-iteration/",
+    "./skills/04-risk-management/",
+    "./skills/05-product-strategy/",
+    "./skills/06-career/",
+    "./skills/07-experts/",
+    "./skills/workflows/",
+    "./skills/pm-preview/",
+    "./skills/start-super-pm/",
+    "./skills/super-pm-upgrade/"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -26,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
             "async": false
           }
         ]

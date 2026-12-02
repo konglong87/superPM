@@ -101,12 +101,16 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 ## 安装
 
 ```bash
-# Claude Code Marketplace
-/plugin install konglong87/super-pm
+# Claude Code Marketplace（推荐，自动注册全部技能）
+/plugin marketplace add konglong87/superPM
+/plugin install super-pm@super-pm-marketplace
 
-# 或手动安装
-git clone https://github.com/konglong87/superPM.git ~/.claude/skills/super-pm
+# 或手动安装：clone 到任意位置，再把每个技能单独链接进技能目录
+git clone https://github.com/konglong87/superPM.git ~/super-pm
+bash ~/super-pm/scripts/link-skills.sh ~/.claude/skills
 ```
+
+> 不要直接 clone 到 `~/.claude/skills/super-pm`：Claude Code 只扫描第一层，那样只能发现根入口，子技能全部不可用。
 
 ## 推荐搭配
 

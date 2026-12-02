@@ -12,6 +12,8 @@ Clone https://github.com/konglong87/superPM to ~/.cursor/super-pm, create direct
 
 ## Manual Installation
 
+> ⚠️ **Why per-skill links:** linking the whole `skills/` folder as one `super-pm` folder only exposes the root router on tools that scan one level (Claude Code) or stop at the first `SKILL.md` (OpenCode); `scripts/link-skills.sh` links each of the 61 skills separately. On Windows, prefer `npx skills add https://github.com/konglong87/superPM --agent cursor` (Git Bash `ln -s` copies files instead of linking).
+
 ### Prerequisites
 
 - Cursor editor installed
@@ -30,11 +32,9 @@ fi
 # 2. Create skills directory
 mkdir -p ~/.cursor/skills
 
-# 3. Remove old symlink if it exists
-rm -rf ~/.cursor/skills/super-pm
-
-# 4. Create symlink
-ln -s ~/.cursor/super-pm/skills ~/.cursor/skills/super-pm
+# 3. Link every skill as its own top-level folder (removes an old whole-folder link first)
+rm -f ~/.cursor/skills/super-pm
+bash ~/.cursor/super-pm/scripts/link-skills.sh ~/.cursor/skills
 
 # 5. Restart Cursor
 ```

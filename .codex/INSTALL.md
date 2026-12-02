@@ -13,10 +13,12 @@ Fetch and follow instructions from https://raw.githubusercontent.com/konglong87/
 Or execute this command directly:
 
 ```
-Clone https://github.com/konglong87/superPM to ~/.codex/super-pm, then create directory ~/.agents/skills, then symlink ~/.codex/super-pm/skills to ~/.agents/skills/super-pm, then restart codex.
+Clone https://github.com/konglong87/superPM to ~/.codex/super-pm, then run `bash ~/.codex/super-pm/scripts/link-skills.sh ~/.agents/skills` (it links every skill as its own folder), then restart codex.
 ```
 
 ## Manual Installation
+
+> ⚠️ **Why per-skill links:** linking the whole `skills/` folder as one `super-pm` folder only exposes the root router on tools that scan one level (Claude Code) or stop at the first `SKILL.md` (OpenCode); `scripts/link-skills.sh` links each of the 61 skills separately. On Windows, prefer `npx skills add https://github.com/konglong87/superPM --agent codex` (Git Bash `ln -s` copies files instead of linking).
 
 ### Prerequisites
 
@@ -33,7 +35,7 @@ Clone https://github.com/konglong87/superPM to ~/.codex/super-pm, then create di
 2. Create the skills symlink:
    ```bash
    mkdir -p ~/.agents/skills
-   ln -s ~/.codex/super-pm/skills ~/.agents/skills/super-pm
+   bash ~/.codex/super-pm/scripts/link-skills.sh ~/.agents/skills
    ```
 
 3. Restart the Codex App or CLI session so it discovers the newly linked skills.
