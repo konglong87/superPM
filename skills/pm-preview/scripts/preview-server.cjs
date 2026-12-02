@@ -108,8 +108,11 @@ const VENDOR_FILES = {
 function resolveDocsFile(relativePath) {
   const root = fs.realpathSync(DOCS_DIR);
   const candidate = fs.realpathSync(path.resolve(root, relativePath));
-  const relative = path.relative(root, candidate);
-  if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+  // Require the fully-resolved (symlink-free) candidate to live strictly
+  // inside root. Comparing resolved absolute paths directly (rather than
+  // deriving a relative path and inspecting it) avoids edge cases around
+  // '..' segments, separators, or encoded sequences surviving the check.
+  if (candidate === root || !candidate.startsWith(root + path.sep)) {
     return null;
   }
   return candidate;
