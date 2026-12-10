@@ -2,7 +2,7 @@
 name: pm-search
 description: |
   Use when: 需要进行市场调研数据收集、竞品信息采集、行业舆情监控、合规政策检查
-  Do NOT use when: 已有完整数据无需补充、仅需内部数据分析无需外部信息
+  Do NOT use when: 已有完整数据无需补充、仅需内部数据分析无需外部信息；要列出产品上线需要办理的备案与合规事项清单（用 pm-compliance）
 allowed-tools:
   - Read
   - Write

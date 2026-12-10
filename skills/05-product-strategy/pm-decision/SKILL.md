@@ -2,7 +2,7 @@
 name: pm-decision
 description: |
   Use when: 需要做重大战略决策（自研vs外包vs收购）、投资评估、多方案比较选择
-  Do NOT use when: 决策已由高层确定、决策影响极小无需系统分析
+  Do NOT use when: 决策已由高层确定、决策影响极小无需系统分析；已决定下线某功能或产品、需要执行方案（用 pm-sunset）
 allowed-tools:
   - Agent
   - Read

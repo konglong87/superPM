@@ -2,7 +2,7 @@
 name: pm-abtest
 description: |
   Use when: 需要验证产品优化效果、进行数据驱动的A/B实验决策、评估功能改动的因果影响
-  Do NOT use when: 改动无法量化测量、样本量不足、不需要严格统计验证
+  Do NOT use when: 改动无法量化测量、样本量不足、不需要严格统计验证；开发前用低成本实验验证关键假设（用 pm-assumption）
 allowed-tools:
   - Read
   - Write

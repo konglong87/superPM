@@ -2,7 +2,7 @@
 name: pm-release
 description: |
   Use when: 风险管控完成后准备上线发布、需要制定上线检查清单与回滚方案、正式发版流程
-  Do NOT use when: 上线流程已标准化且由运维自动化执行、仅需简单发布无需检查清单
+  Do NOT use when: 上线流程已标准化且由运维自动化执行、仅需简单发布无需检查清单；对照 PRD 验收开发结果（用 pm-acceptance）；规划市场侧上市、渠道与宣传节奏（用 pm-gtm）
 allowed-tools:
   - Agent
   - Read

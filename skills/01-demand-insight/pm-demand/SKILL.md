@@ -2,7 +2,7 @@
 name: pm-demand
 description: |
   Use when: 用户明确要求需求调研、痛点验证，或已有产品需要验证一个具体需求
-  Do NOT auto-select when: 用户只想发散新产品方向（优先 pm-brainstorm）或只是简短讨论且不需正式调研
+  Do NOT auto-select when: 用户只想发散新产品方向（优先 pm-brainstorm）或只是简短讨论且不需正式调研；要把方案拆成关键假设并设计低成本验证实验（用 pm-assumption）
   Do NOT auto-select when: 首次规划全新产品、没有 brainstorm 产物（docs/01-需求调研/创意方案库.md）且用户未明确跳过——即使用户说“想清楚了”“方案已经很具体”，也应先走 pm-brainstorm（显式 /pm-demand 或明确说“跳过 brainstorm”除外）
   Direct /pm-demand requests may proceed with their own evidence checks; a full new-product chain can recommend brainstorm first.
 allowed-tools:

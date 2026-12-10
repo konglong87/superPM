@@ -1,6 +1,6 @@
 # super-pm 技能索引
 
-**可发现的技能总数**: 61 (48核心+7工具+6工作流) | 版本号见 `VERSION` 文件
+**可发现的技能总数**: 66 (53核心+7工具+6工作流) | 版本号见 `VERSION` 文件
 
 ---
 
@@ -19,7 +19,7 @@
 
 六个入口同时位于 `skills/workflows/`（跨平台 skill 发现）与 `commands/`（完整插件命令），后者以相对符号链接指向前者，不维护两套正文。排序和交接规则见 [`_shared/workflow-contract.md`](./_shared/workflow-contract.md)。
 
-## 01 需求洞察模块（12个）
+## 01 需求洞察模块（13个）
 
 | Skill | 说明 | 输出文档 |
 |-------|------|---------|
@@ -35,8 +35,9 @@
 | `/pm-search` | 联网搜索整合 - subagent 并发搜索 | 市场调研报告 |
 | `/pm-competitor` | 竞品监控 - 持续追踪竞品动态与异动预警 | 竞品监控月报 |
 | `/pm-interview` | 用户访谈 - 一手定性研究设计与执行 | 用户访谈方案 |
+| `/pm-assumption` | 假设地图与验证实验 - 找出最危险的假设，事先写定判据再低成本验证 | 假设验证计划 |
 
-## 02 方案设计模块（10个）
+## 02 方案设计模块（11个）
 
 | Skill | 说明 | 输出文档 |
 |-------|------|---------|
@@ -50,8 +51,9 @@
 | `/pm-user-story` | 用户故事编写 | 用户故事清单 |
 | `/pm-prd-review` | PRD/BRD/MRD 评审 - 完整性/可行性/风险把关 | PRD评审报告 |
 | `/pm-ai-prd` | AI 功能 PRD + 评测设计（评测即规格） | AI功能PRD |
+| `/pm-acceptance` | 需求验收 - 对照 PRD 逐条核对实现，每条附证据 | 验收报告 |
 
-## 03 增长迭代模块（10个）
+## 03 增长迭代模块（11个）
 
 | Skill | 说明 | 输出文档 |
 |-------|------|---------|
@@ -65,8 +67,9 @@
 | `/pm-feedback` | 用户反馈分析 V2 | 用户反馈报告 |
 | `/pm-geo` | GEO / AI 搜索优化 - 提升生成式引擎可见性 | GEO优化方案 |
 | `/pm-okr` | OKR 目标管理 - 目标拆解与对齐 | OKR目标管理 |
+| `/pm-gtm` | 上市策略 - 首发市场、信息屋、渠道与上市节奏 | 上市策略方案 |
 
-## 04 风控管理模块（7个）
+## 04 风控管理模块（9个）
 
 | Skill | 说明 | 输出文档 |
 |-------|------|---------|
@@ -77,6 +80,8 @@
 | `/pm-change` | 需求变更管理 | 需求变更记录 |
 | `/pm-meeting` | 会议议程与会议纪要 - 决议/行动项/未决问题，识别需求与风险并建议流转 | 会议纪要 |
 | `/pm-stakeholder` | 干系人对齐与汇报 - 干系人地图、周报/向上汇报/决策请示，不编造进展 | 干系人地图、汇报 |
+| `/pm-sunset` | 功能/产品下线 - 影响盘点、用户沟通、数据与付费处理 | 下线方案 |
+| `/pm-compliance` | 上线合规检查清单 - 中国大陆备案/个人信息/AI 标识，逐条联网核实，不是法律意见 | 合规检查清单 |
 
 ## 05 产品策略模块（5个）
 
@@ -123,6 +128,7 @@ pm-brainstorm → pm-demand → pm-clarify → pm-market(可选) → pm-competit
 
 pm-brainstorm --(选定方向后用户主动要求深挖)--> pm-deep-talk（可选，完成后由用户决定回到 brainstorm、转需求验证或结束）
 → pm-priority → pm-mvp
+pm-demand → pm-assumption(可选，开发前验证最危险的假设) → pm-mvp
 ```
 
 > 自然语言请求必须先走 start-super-pm 路由；deep-talk 为独立可选能力，不属于默认新产品链；显式 /pm-demand 可直达但需通过前置门禁
@@ -130,11 +136,14 @@ pm-brainstorm --(选定方向后用户主动要求深挖)--> pm-deep-talk（可�
 ```
 pm-docs(依赖MVP) → pm-preview(验证文档) → pm-proto → pm-brand-motion → pm-tech → pm-feature → pm-data → pm-user-story
 pm-docs → pm-prd-review(评审把关)
+pm-user-story → pm-acceptance(开发完成后验收) → pm-release
 
 pm-aarrr(上线后) → pm-growth → pm-report → pm-iteration → pm-retro → pm-roadmap
+pm-position → pm-gtm(上市策略，与 pm-release 对齐日期) → pm-aarrr
 pm-growth → pm-geo(承接 GEO 流量) ｜ pm-okr → pm-iteration / pm-retro(目标对齐)
 
 pm-agile(项目启动) → pm-cross → pm-risk(上线前) → pm-release
+pm-compliance(上线前合规清单) → pm-risk ｜ pm-portfolio / pm-decision(决定下线) → pm-sunset
 
 pm-business-model / pm-decision / pm-funnel / pm-portfolio / pm-resource(独立)
 ```

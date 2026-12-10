@@ -9,7 +9,7 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 
 ## 核心特性
 
-- ✅ 61个可发现入口（48核心 + 7工具 + 6工作流），简洁高效
+- ✅ 66个可发现入口（53核心 + 7工具 + 6工作流），简洁高效
 - ✅ Markdown文件存储，人机可读
 - ✅ 强制入口引导 + 流程推荐
 - ✅ 风险前置，早期验证需求真伪
@@ -27,7 +27,7 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 
 ## Skill清单
 
-### 需求洞察模块（12个）
+### 需求洞察模块（13个）
 - `/pm-brainstorm` - 头脑风暴
 - `/pm-deep-talk` - 深度决策对话
 - `/pm-demand` - 需求调研入口
@@ -40,8 +40,9 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-journey` - 用户旅程
 - `/pm-competitor` - 竞品监控
 - `/pm-interview` - 用户访谈
+- `/pm-assumption` - 假设地图与验证实验
 
-### 方案设计模块（10个）
+### 方案设计模块（11个）
 - `/pm-docs` - 文档生成（PRD/BRD/MRD）
 - `/pm-proto` - 原型设计
 - `/pm-tech` - 技术对接
@@ -52,8 +53,9 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-brand-motion` - 品牌动效方案 + 方向性 demo
 - `/pm-prd-review` - PRD/BRD/MRD 评审
 - `/pm-ai-prd` - AI 功能 PRD + 评测设计
+- `/pm-acceptance` - 需求验收
 
-### 增长迭代模块（10个）
+### 增长迭代模块（11个）
 - `/pm-aarrr` - AARRR增长分析
 - `/pm-growth` - 增长方案
 - `/pm-report` - 数据报告与用户反馈
@@ -64,8 +66,9 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-roadmap` - 产品路线图
 - `/pm-geo` - GEO / AI 搜索优化
 - `/pm-okr` - OKR 目标管理
+- `/pm-gtm` - 上市策略
 
-### 风控管理模块（7个）
+### 风控管理模块（9个）
 - `/pm-agile` - 敏捷管理
 - `/pm-cross` - 跨部门协作
 - `/pm-risk` - 风险管控
@@ -73,6 +76,8 @@ super-pm 是专为产品经理设计的 Claude Code Skill Pack，覆盖需求洞
 - `/pm-change` - 需求变更
 - `/pm-meeting` - 会议议程与纪要
 - `/pm-stakeholder` - 干系人对齐与汇报
+- `/pm-sunset` - 功能/产品下线
+- `/pm-compliance` - 上线合规检查清单
 
 ### 产品策略模块（5个）
 - `/pm-business-model` - 商业模式画布

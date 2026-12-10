@@ -4,8 +4,10 @@ discover
 plan-launch
 pm-aarrr
 pm-abtest
+pm-acceptance
 pm-agile
 pm-ai-prd
+pm-assumption
 pm-brainstorm
 pm-brand-motion
 pm-business-model
@@ -13,6 +15,7 @@ pm-career-coach
 pm-change
 pm-clarify
 pm-competitor
+pm-compliance
 pm-cross
 pm-data
 pm-decision
@@ -25,6 +28,7 @@ pm-feedback
 pm-funnel
 pm-geo
 pm-growth
+pm-gtm
 pm-interview
 pm-interview-prep
 pm-iteration
@@ -50,6 +54,7 @@ pm-roadmap
 pm-search
 pm-selfcheck
 pm-stakeholder
+pm-sunset
 pm-tech
 pm-user-story
 prompt-pe

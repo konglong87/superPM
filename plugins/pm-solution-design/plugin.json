@@ -1,6 +1,6 @@
 {
   "name": "pm-solution-design",
-  "description": "Solution Design Module - 10 skills: docs, proto, brand-motion, tech, feature, data, position, user-story, prd-review, ai-prd",
+  "description": "Solution Design Module - 11 skills: docs, proto, brand-motion, tech, feature, data, position, user-story, prd-review, ai-prd, acceptance",
   "version": "2.10.3",
   "author": {
     "name": "Kong Long",
@@ -12,6 +12,7 @@
     "solution-design",
     "prd",
     "prototype",
-    "technical-design"
+    "technical-design",
+    "acceptance-testing"
   ]
 }

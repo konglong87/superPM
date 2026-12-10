@@ -22,12 +22,12 @@
     "claude-code": ">=2.0.0"
   },
   "skills": {
-    "total": 61,
+    "total": 66,
     "modules": {
-      "demand-insight": 12,
-      "solution-design": 10,
-      "growth-iteration": 10,
-      "risk-management": 7,
+      "demand-insight": 13,
+      "solution-design": 11,
+      "growth-iteration": 11,
+      "risk-management": 9,
       "product-strategy": 5,
       "experts": 1,
       "career": 3,

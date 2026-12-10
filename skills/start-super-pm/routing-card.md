@@ -31,6 +31,7 @@
 | 市场/行业综合分析 | /pm-market | |
 | 审核报告结论的数据来源、日期与支持关系 | /pm-evidence-audit | 区别于 /pm-prd-review 的文档完整性评审 |
 | 需求细化/明确边界 | /pm-clarify | |
+| 最危险的假设/低成本验证/假门测试 | /pm-assumption | 开发前；需求调研本身走 /pm-demand，上线后对照实验走 /pm-abtest |
 | 优先级排序 | /pm-priority | 需前置：demand |
 | MVP规划 | /pm-mvp | 需前置：priority |
 | 需求池管理 | /pm-pool | |
@@ -45,6 +46,7 @@
 | 数据指标 | /pm-data | |
 | 产品定位 | /pm-position | |
 | 用户故事 | /pm-user-story | |
+| 需求验收/对照 PRD 检查实现/UAT | /pm-acceptance | 开发完成后；只读核对，读到代码不等于通过；开发前评审文档走 /pm-prd-review |
 | 增长分析/AARRR | /pm-aarrr | 上线后使用 |
 | 增长方案 | /pm-growth | 需前置：aarrr |
 | 数据报告/数据周报 | /pm-report | 项目进展周报、向上汇报走 /pm-stakeholder |
@@ -55,13 +57,16 @@
 | 路线图 | /pm-roadmap | |
 | GEO优化/AI搜索曝光 | /pm-geo | 生成式引擎优化 |
 | OKR/目标拆解/关键结果 | /pm-okr | |
+| 上市策略/GTM/首发市场/渠道策略 | /pm-gtm | 市场侧上市；技术发版走 /pm-release |
 | 敏捷管理 | /pm-agile | |
 | 跨部门协作 | /pm-cross | 部门间职责与流程；与上级/特定干系人的沟通与汇报走 /pm-stakeholder |
 | 风险管控 | /pm-risk | |
-| 上线方案 | /pm-release | |
+| 上线方案 | /pm-release | 技术发版；市场侧上市走 /pm-gtm |
 | 需求变更 | /pm-change | |
 | 会议纪要/整理会议记录/会议行动项/会议议程 | /pm-meeting | 设计长期会议机制与 RACI 仍走 /pm-cross；纪要里的新需求/变更/风险只建议交给 /pm-pool、/pm-change、/pm-risk；缺失的负责人与截止时间写“待确认” |
 | 周报/向上汇报/项目进展汇报/决策请示/干系人地图 | /pm-stakeholder | 部门间职责与 RACI 走 /pm-cross；数据分析报告走 /pm-report；单次会议整理走 /pm-meeting；不编造进展，缺失写“待补充” |
+| 功能下线/产品停服/下线公告 | /pm-sunset | 是否下线的取舍走 /pm-portfolio、/pm-decision |
+| 上线合规/备案/AI 内容标识/隐私合规 | /pm-compliance | 中国大陆；逐条联网核实，不是法律意见 |
 | 商业模式 | /pm-business-model | 独立使用 |
 | 战略决策 | /pm-decision | 独立使用 |
 | 漏斗分析 | /pm-funnel | 独立使用 |

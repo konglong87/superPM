@@ -2,7 +2,7 @@
 name: pm-portfolio
 description: |
   Use when: 管理多个产品线需要组合决策、BCG矩阵分析、产品生命周期评估、资源分配
-  Do NOT use when: 单一产品无需组合管理、产品线已固定无需调整
+  Do NOT use when: 单一产品无需组合管理、产品线已固定无需调整；已决定下线某功能或产品、需要执行方案（用 pm-sunset）
 allowed-tools:
   - Agent
   - Read

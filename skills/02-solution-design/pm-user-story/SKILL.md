@@ -2,7 +2,7 @@
 name: pm-user-story
 description: |
   Use when: 需要将需求转化为用户故事、准备敏捷开发任务、进行需求拆分、编写验收标准
-  Do NOT use when: 需求已可直接进入开发、团队不使用用户故事格式
+  Do NOT use when: 需求已可直接进入开发、团队不使用用户故事格式；开发完成后对照验收标准核对实现（用 pm-acceptance）
 allowed-tools:
   - Read
   - Write

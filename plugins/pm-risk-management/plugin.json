@@ -1,6 +1,6 @@
 {
   "name": "pm-risk-management",
-  "description": "Risk Management Module - 7 skills: agile, cross, risk, release, change, meeting, stakeholder",
+  "description": "Risk Management Module - 9 skills: agile, cross, risk, release, change, meeting, stakeholder, sunset, compliance",
   "version": "2.10.3",
   "author": {
     "name": "Kong Long",
@@ -14,6 +14,8 @@
     "release",
     "change-management",
     "meeting-minutes",
-    "stakeholder-management"
+    "stakeholder-management",
+    "product-sunset",
+    "compliance"
   ]
 }

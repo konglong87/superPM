@@ -22,7 +22,7 @@
 
 ### 核心特性
 
-- ✅ **61个可发现入口** - 覆盖需求、方案、增长、风控、战略、职业发展、专家视角全流程（48 核心 + 7 工具 + 6 工作流）
+- ✅ **66个可发现入口** - 覆盖需求、方案、增长、风控、战略、职业发展、专家视角全流程（53 核心 + 7 工具 + 6 工作流）
 - ✅ **灵感火花激发** - AI主动生成创意灵感，解决"不知道做什么"困境 ⭐ NEW
 - ✅ **轻量级设计** - 纯 Markdown 指令，无代码依赖
 - ✅ **智能交互** - 一次一问，逐步引导
@@ -33,13 +33,16 @@
 
 ---
 
-## 先选任务，而不是先选 61 个入口
+## 先选任务，而不是先选 66 个入口
 
 | 我现在要做什么 | 建议入口 | 需要准备 | 可验证产出 |
 |---|---|---|---|
 | 方向不明确，需要发散产品创意 | `/pm-brainstorm` | 初步想法、场景或问题（不完整也可开始） | 候选方向与探索重点 |
 | 深挖已有方案/挑战关键决策 | `/pm-deep-talk` | 具体想法、方案或决策 | 决策简报（默认对话内） |
 | 验证新想法 | `/validate-idea` | 想法和目标用户（不完整也可开始） | 痛点证据、优先级、MVP 边界 |
+| 开发前先验证最危险的假设 | `/pm-assumption` | 具体想法或方案 | 假设地图、事先写定判据的验证实验 |
+| 开发完成后对照需求验收 | `/pm-acceptance` | PRD/验收标准 + 代码仓库或测试环境 | 逐条带证据的验收报告 |
+| 规划市场侧上市 | `/pm-gtm` | 定位结论、上线日期 | 首发市场、信息屋、渠道与上市节奏 |
 | 将需求写成 PRD | `/write-prd` | 已有调研或待澄清的需求 | 可追溯需求、范围与验收标准 |
 | 为上线做准备 | `/plan-launch` | 方案、当前交付状态 | 风险、责任人、回滚与上线检查 |
 | 优化已上线产品 | `/analyze-growth` | 实际指标与时间范围 | 漏斗诊断、增长实验和迭代建议 |
@@ -82,7 +85,7 @@ npx skills add https://github.com/konglong87/superPM
 
 支持 Claude Code、Codex App / CLI、Cursor 和 OpenCode。各平台共享同一套 Markdown 技能内容；安装方式和平台集成功能有所不同。
 
-> ⚠️ **不要只把整个 `skills/` 目录链接成一个 `super-pm` 文件夹。** Claude Code 只扫描技能目录的第一层；OpenCode 遇到根目录的 `SKILL.md` 就不再往下找。两者都只会发现根入口 `super-pm`，60 个子技能（`/pm-demand`、`/pm-ai-prd` 等）全部不可用。请用下面的 `scripts/link-skills.sh`，它把每个技能单独链接成一个顶层目录。
+> ⚠️ **不要只把整个 `skills/` 目录链接成一个 `super-pm` 文件夹。** Claude Code 只扫描技能目录的第一层；OpenCode 遇到根目录的 `SKILL.md` 就不再往下找。两者都只会发现根入口 `super-pm`，65 个子技能（`/pm-demand`、`/pm-ai-prd` 等）全部不可用。请用下面的 `scripts/link-skills.sh`，它把每个技能单独链接成一个顶层目录。
 
 手动安装流程：**git clone → 运行链接脚本 → 重启**
 
@@ -94,7 +97,7 @@ npx skills add https://github.com/konglong87/superPM
 | Codex App / CLI | `link-skills.sh`（Codex 会递归扫描，旧的整目录链接也可用） | `~/.agents/skills` | `list available skills` |
 | Cursor | `link-skills.sh` | `~/.cursor/skills` | `list skills` |
 
-> 💡 Claude Code Marketplace 安装会自动注册全部 61 个技能和 SessionStart hook（已用 `claude plugin details super-pm` 实测）。
+> 💡 Claude Code Marketplace 安装会自动注册全部 66 个技能和 SessionStart hook（按模块目录发现；v2.10.3 起已用 `claude plugin details super-pm` 实测该机制）。
 
 ### macOS / Linux
 
@@ -170,7 +173,7 @@ web_search: true
 
 ## 🛤️ 黄金路径 — 从零到一的主线流程
 
-61 个入口看起来很多，但大多数项目只需要走一条主线。以下是三条最常用的路径：
+66 个入口看起来很多，但大多数项目只需要走一条主线。以下是三条最常用的路径：
 
 ### 路径 A：新产品从零到一（最常用 ⭐）
 
@@ -280,9 +283,9 @@ web_search: true
 
 ---
 
-## 📊 核心技能与工具（55个，另有6条工作流）
+## 📊 核心技能与工具（60个，另有6条工作流）
 
-### 需求洞察模块 (12个)
+### 需求洞察模块 (13个)
 - **pm-brainstorm** - 头脑风暴 ⭐ 创意发散，支持灵感火花激发模式
 - **pm-deep-talk** - 深度决策对话 ⭐ 梳理目标、证据、限制与方案取舍
 - **pm-demand** - 需求调研入口
@@ -295,8 +298,9 @@ web_search: true
 - **pm-journey** - 用户旅程地图
 - **pm-competitor** - 竞品监控 - 持续追踪竞品动态与异动预警
 - **pm-interview** - 用户访谈 - 一手定性研究设计与执行
+- **pm-assumption** - 假设地图与验证实验 - 找出最危险的假设，事先写定判据再低成本验证
 
-### 方案设计模块 (10个)
+### 方案设计模块 (11个)
 - **pm-docs** - 文档生成（BRD/MRD/PRD）
 - **pm-proto** - 原型设计
 - **pm-brand-motion** - 品牌动效方案
@@ -307,8 +311,9 @@ web_search: true
 - **pm-user-story** - 用户故事
 - **pm-prd-review** - PRD/BRD/MRD 评审 - 完整性/可行性/风险把关
 - **pm-ai-prd** - AI 功能 PRD + 评测设计 - 评测即规格（基线对比/评测集/阈值/兜底）
+- **pm-acceptance** - 需求验收 - 对照 PRD 逐条核对实现，读到代码不等于通过，每条附证据
 
-### 增长迭代模块 (10个)
+### 增长迭代模块 (11个)
 - **pm-aarrr** - 增长分析
 - **pm-growth** - 增长方案
 - **pm-report** - 数据报告（周报/月报/季报）
@@ -319,8 +324,9 @@ web_search: true
 - **pm-roadmap** - 产品路线图
 - **pm-geo** - GEO / AI 搜索优化 - 提升生成式引擎可见性
 - **pm-okr** - OKR 目标管理 - 目标拆解与对齐
+- **pm-gtm** - 上市策略 - 首发市场、目标客户画像、信息屋、渠道与上市节奏，不编造渠道效果
 
-### 风控管理模块 (7个)
+### 风控管理模块 (9个)
 - **pm-agile** - 敏捷管理
 - **pm-cross** - 跨部门协作
 - **pm-risk** - 风险管控
@@ -328,6 +334,8 @@ web_search: true
 - **pm-change** - 需求变更管理
 - **pm-meeting** - 会议议程与纪要 - 决议/行动项/未决问题，不编造负责人与日期，需求/变更/风险建议流转
 - **pm-stakeholder** - 干系人对齐与汇报 - 干系人地图、周报/向上汇报/决策请示，结论先行且不编造进展
+- **pm-sunset** - 功能/产品下线 - 影响盘点、用户沟通、数据与付费处理、时间线与回滚
+- **pm-compliance** - 上线合规检查清单 - 中国大陆备案/个人信息/AI 标识等，逐条联网核实，不是法律意见
 
 ### 产品策略模块 (5个)
 - **pm-business-model** - 商业模式画布
@@ -359,7 +367,7 @@ web_search: true
 
 ```bash
 npm test                                # 安装结构、依赖闭包、预览和脚本回归
-npm run eval:report                     # 32 个 Agent 场景；未运行时如实显示 NOT RUN
+npm run eval:report                     # 37 个 Agent 场景；未运行时如实显示 NOT RUN
 ```
 
 自动化通过不等于真实 Agent 对话通过。场景、审阅格式和截图/产物验收方式见 [`evals/README.md`](./evals/README.md)。六场景真实隔离对照及修复后定向回归已留原始记录；当前是自评（5 SELF-REVIEW、1 FAIL、14 NOT RUN），不是独立 PASS。评测时请保存独立会话及产物，再由另一名审阅者逐项判定。
@@ -368,7 +376,7 @@ npm run eval:report                     # 32 个 Agent 场景；未运行时如�
 
 ### super-pm 和 superpowers 有什么区别？
 
-**super-pm** 专为产品经理设计，聚焦产品管理全生命周期（需求洞察、方案设计、增长迭代、风控管理、产品策略、职业发展），共 61 个可发现入口（48 核心 + 7 工具 + 6 工作流）。**superpowers** 面向软件工程工作流。两者定位不同，互不冲突，可以同时安装使用。
+**super-pm** 专为产品经理设计，聚焦产品管理全生命周期（需求洞察、方案设计、增长迭代、风控管理、产品策略、职业发展），共 66 个可发现入口（53 核心 + 7 工具 + 6 工作流）。**superpowers** 面向软件工程工作流。两者定位不同，互不冲突，可以同时安装使用。
 
 ### 需要安装什么依赖？
 
@@ -394,7 +402,7 @@ npm run eval:report                     # 32 个 Agent 场景；未运行时如�
 
 遵循黄金路径：`/pm-brainstorm` → `/pm-demand` → `/pm-market` → `/pm-priority` → `/pm-mvp` → `/pm-docs` → `/pm-preview` → `/pm-tech` → `/pm-release`。每个步骤都有清晰的输入输出和引导。
 
-### 61 个入口太多，从哪里开始？
+### 66 个入口太多，从哪里开始？
 
 **路径 A** 适用于需要完整从零到一规划的新产品。如果只需验证一个具体需求，可以直接执行 `/pm-demand`；没有明确方向时，从 `/pm-brainstorm` 开始。只讨论时无需生成文档。
 
@@ -435,7 +443,7 @@ cd ~/.config/opencode/super-pm && git pull  # OpenCode
 
 ## 📚 文档
 
-- [技能索引](./skills/INDEX.md) - 全部 61 个入口及依赖关系
+- [技能索引](./skills/INDEX.md) - 全部 66 个入口及依赖关系
 - [Skill 模板](./skills/templates/subagent-skill-template.md) - Subagent 架构模板与最佳实践
 
 ---

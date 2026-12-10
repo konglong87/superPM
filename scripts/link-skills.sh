@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 把 super-pm 的每个技能单独链接到目标技能目录（每个技能一个顶层目录）。
 # 原因：Claude Code 等工具只扫描技能目录的第一层，
-#       只链接整个 skills/ 时只能发现根入口 super-pm，发现不了 60 个子技能。
+#       只链接整个 skills/ 时只能发现根入口 super-pm，发现不了 65 个子技能。
 # 用法: bash scripts/link-skills.sh <目标技能目录>
 #   例: bash scripts/link-skills.sh ~/.claude/skills
 # 可重复执行：已指向本仓库的链接会被更新；同名的普通目录或指向别处的链接不会被覆盖。

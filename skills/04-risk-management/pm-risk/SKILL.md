@@ -2,7 +2,7 @@
 name: pm-risk
 description: |
   Use when: 技术方案完成后需要风险排查、上线前风险识别评估、项目关键节点风险管控
-  Do NOT use when: 项目极小风险可控、已存在完整的风险管理机制无需新建
+  Do NOT use when: 项目极小风险可控、已存在完整的风险管理机制无需新建；只需梳理上线要办的备案与合规事项（用 pm-compliance）
 allowed-tools:
   - Agent
   - Read

@@ -6,7 +6,7 @@ description: |
   在普通 PRD 之外补齐：不用 AI 的基线对比、输入/输出规格、评测集与评分方式、幻觉与错误容忍度、人工兜底/降级/回滚、模型选型估算框架、隐私合规、上线后监控。
   触发词：AI 功能 PRD、大模型功能需求、LLM 功能需求、评测集、评测设计、幻觉怎么兜底、AI 功能怎么验收、AI 上线门槛。
   Use when: 要为 AI/LLM 驱动的功能（生成、总结、问答、分类、抽取、Agent 等）写需求文档，或需要设计评测集、通过阈值、兜底与降级方案。
-  Do NOT use when: 普通（非 AI）功能 PRD（用 pm-docs）；评审 PRD 的完整性与表达（用 pm-prd-review）；核对报告中数据/结论的来源与证据（用 pm-evidence-audit）；只想发散 AI 创意方向（用 pm-brainstorm）。
+  Do NOT use when: 普通（非 AI）功能 PRD（用 pm-docs）；评审 PRD 的完整性与表达（用 pm-prd-review）；核对报告中数据/结论的来源与证据（用 pm-evidence-audit）；只想发散 AI 创意方向（用 pm-brainstorm）；对照 PRD 验收已开发好的功能（用 pm-acceptance）；梳理备案、AI 内容标识等上线合规清单（用 pm-compliance）。
 allowed-tools:
   - Read
   - Write

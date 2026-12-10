@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-≥2.0.0-orange.svg)](https://claude.ai/code)
 [![Codex](https://img.shields.io/badge/Codex-App%20%26%20CLI-412991.svg)](#codex-app)
 [![GitHub Stars](https://img.shields.io/github/stars/konglong87/superPM)](https://github.com/konglong87/superPM)
-[![Skills](https://img.shields.io/badge/skills-61-informational)](./skills/INDEX.md)
+[![Skills](https://img.shields.io/badge/skills-66-informational)](./skills/INDEX.md)
 
 </div>
 
@@ -16,11 +16,11 @@
 
 ## 📖 About
 
-**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **55 functional/tool skills and 6 installable workflows** across **7 modules**.
+**super-pm** is a comprehensive AI skill pack for product managers, supporting Claude Code, Codex (App / CLI), Cursor, and OpenCode. It provides full lifecycle product management workflow support through **60 functional/tool skills and 6 installable workflows** across **7 modules**.
 
 ### Key Features
 
-- ✅ **61 discoverable entries** (55 skills + 6 workflows) — Covering demand insight, solution design, growth iteration, risk management, product strategy, career development, and expert perspectives
+- ✅ **66 discoverable entries** (60 skills + 6 workflows) — Covering demand insight, solution design, growth iteration, risk management, product strategy, career development, and expert perspectives
 - ✅ **6 chain workflows** — Predefined multi-step commands for common PM scenarios
 - ✅ **Lightweight core** — Markdown skills; optional preview requires Node.js (no npm install or CDN)
 - ✅ **Smart interaction** — One question at a time, step-by-step guidance
@@ -38,6 +38,9 @@
 | Explore ideas when the direction is unclear | `/pm-brainstorm` | An initial problem, scenario, or rough idea | Candidate directions and exploration focus |
 | Deep-dive an existing plan or decision | `/pm-deep-talk` | Decision brief (in conversation by default) |
 | Validate a new idea | `/validate-idea` | Evidence, priorities and MVP boundary |
+| Test the riskiest assumptions before building | `/pm-assumption` | Assumption map and experiments with pre-set pass/fail criteria |
+| Accept delivered work against the PRD | `/pm-acceptance` | Acceptance report with evidence for every criterion |
+| Plan the market launch | `/pm-gtm` | Beachhead segment, message house, channels and launch phases |
 | Write a PRD | `/write-prd` | Traceable requirements and acceptance criteria |
 | Plan a launch | `/plan-launch` | Risks, owners and rollback plan |
 | Improve a live product | `/analyze-growth` | Funnel diagnosis and iteration proposal |
@@ -75,7 +78,7 @@ The entry checks for missing skills and stops with an installation hint; it neve
 /plugin install super-pm@super-pm-marketplace
 ```
 
-The plugin registers all 61 skills plus the SessionStart hook (verified with `claude plugin details super-pm`).
+The plugin registers all 66 skills plus the SessionStart hook (discovered per module folder; the mechanism was verified with `claude plugin details super-pm` since v2.10.3).
 
 ### OpenCode, Codex, Cursor, or Claude Code manual install (macOS/Linux)
 
@@ -169,9 +172,9 @@ Or step by step:
 
 Run `npm test` for installation, workflow-dependency, preview, and script checks. `npm run eval:report` shows **NOT RUN** without a run file. Six isolated with/without-skill scenarios now have raw transcripts and a clearly labeled **self-review**; the post-fix merged view is 5 SELF-REVIEW, 1 FAIL, and 14 NOT RUN, with no independently reviewed PASS. See [`evals/README.md`](./evals/README.md) and the dated results under `evals/results/`; static tests do not certify model behavior.
 
-## 📊 Skill Catalog (55 skills + 6 workflows)
+## 📊 Skill Catalog (60 skills + 6 workflows)
 
-### Demand Insight (12 skills)
+### Demand Insight (13 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -187,8 +190,9 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-journey` | User journey mapping |
 | `/pm-competitor` | Competitor monitoring — ongoing tracking with anomaly alerts |
 | `/pm-interview` | User interview — qualitative research design and execution |
+| `/pm-assumption` | Assumption mapping — find the riskiest assumptions and test them cheaply with criteria set in advance |
 
-### Solution Design (10 skills)
+### Solution Design (11 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -202,8 +206,9 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-user-story` | User story writing |
 | `/pm-prd-review` | PRD/BRD/MRD review — completeness, feasibility, risk |
 | `/pm-ai-prd` | AI feature PRD + eval design — evals as spec (baseline, eval set, thresholds, fallback) |
+| `/pm-acceptance` | Acceptance check — verify the build against PRD criteria; reading code is not passing, every verdict cites evidence |
 
-### Growth Iteration (10 skills)
+### Growth Iteration (11 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -217,8 +222,9 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-roadmap` | Product roadmap |
 | `/pm-geo` | GEO / AI search optimization |
 | `/pm-okr` | OKR goal management |
+| `/pm-gtm` | Go-to-market — beachhead segment, ICP, message house, channels and launch phases; no invented channel results |
 
-### Risk Management (7 skills)
+### Risk Management (9 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -229,6 +235,8 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-change` | Requirement change management |
 | `/pm-meeting` | Meeting agenda and minutes — decisions, action items, open questions; routes new needs, changes and risks onward |
 | `/pm-stakeholder` | Stakeholder map and status reporting — weekly/upward reports and decision requests, no invented progress |
+| `/pm-sunset` | Feature / product sunset — impact inventory, user notice, data and refund handling, timeline with rollback |
+| `/pm-compliance` | Mainland China launch compliance checklist — filings, personal data, AI labeling; every item verified online, not legal advice |
 
 ### Product Strategy (5 skills)
 

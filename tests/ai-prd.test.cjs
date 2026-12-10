@@ -114,15 +114,15 @@ test('routing surfaces expose pm-ai-prd and keep it apart from ordinary PRDs', (
 
 test('catalogs and plugin manifests list pm-ai-prd (counts are checked in catalog-counts.test.cjs)', () => {
   const manifest = JSON.parse(read('package.json'));
-  assert.equal(manifest.skills.modules['solution-design'], 10);
+  assert.equal(manifest.skills.modules['solution-design'], 11);
   assert.match(read('skills/00-tools/pm-selfcheck/expected-skills.txt'), /^pm-ai-prd$/m);
   assert.match(read('skills/INDEX.md'), /pm-ai-prd/);
   assert.match(read('skills/README.md'), /pm-ai-prd/);
   assert.match(read('README.md'), /pm-ai-prd/);
   assert.match(read('README.en.md'), /pm-ai-prd/);
   assert.match(read('llms.txt'), /pm-ai-prd/);
-  assert.match(read('plugins/pm-solution-design/plugin.json'), /10 skills.*ai-prd/);
-  assert.match(read('.claude-plugin/marketplace.json'), /10 skills.*ai-prd/);
+  assert.match(read('plugins/pm-solution-design/plugin.json'), /\d+ skills.*ai-prd/);
+  assert.match(read('.claude-plugin/marketplace.json'), /\d+ skills.*ai-prd/);
 });
 
 test('ai-prd evaluation scenarios cover routing, boundary and no-fabrication', () => {

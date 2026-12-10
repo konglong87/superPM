@@ -2,7 +2,7 @@
 name: pm-growth
 description: |
   Use when: 需要制定增长策略、优化增长指标、突破增长瓶颈、设计系统化增长方案
-  Do NOT use when: 产品仍在验证期未上线、仅需单一渠道优化而非系统方案
+  Do NOT use when: 产品仍在验证期未上线、仅需单一渠道优化而非系统方案；上线前规划首发市场与上市节奏（用 pm-gtm）
 allowed-tools:
   - Agent
   - Read

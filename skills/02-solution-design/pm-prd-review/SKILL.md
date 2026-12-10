@@ -2,7 +2,7 @@
 name: pm-prd-review
 description: |
   Use when: 需要评审 PRD/BRD/MRD 等需求文档的质量、检查完整性/清晰度/可行性/指标/风险/一致性、在开发前做文档把关
-  Do NOT use when: 文档尚未产出（应先 /pm-docs 生成）；仅需口头讨论无需书面评审
+  Do NOT use when: 文档尚未产出（应先 /pm-docs 生成）；仅需口头讨论无需书面评审；开发完成后核对实现是否符合需求（用 pm-acceptance）
 allowed-tools:
   - Read
   - Write
