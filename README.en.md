@@ -35,7 +35,7 @@
 
 | Goal | Entry point | Checkable result |
 |---|---|---|
-| Explore ideas when the direction is unclear | `/pm-brainstorm` | An initial problem, scenario, or rough idea | Candidate directions and exploration focus |
+| Explore ideas when the direction is unclear | `/pm-brainstorm` | Candidate directions and exploration focus |
 | Deep-dive an existing plan or decision | `/pm-deep-talk` | Decision brief (in conversation by default) |
 | Validate a new idea | `/validate-idea` | Evidence, priorities and MVP boundary |
 | Test the riskiest assumptions before building | `/pm-assumption` | Assumption map and experiments with pre-set pass/fail criteria |
@@ -46,6 +46,10 @@
 | Improve a live product | `/analyze-growth` | Funnel diagnosis and iteration proposal |
 
 Use `/pm-brainstorm` to explore ideas when the direction is unclear; use `/pm-deep-talk` to analyze trade-offs and constraints for an existing idea. It is optional and not part of the default golden path.
+
+### How it picks the next step
+
+super-pm derives the current stage (idea → discovery → assumption validation → scope → definition → delivery → acceptance → release readiness → GTM → live learning) from the content and evidence of artifacts relevant to your product. **A file existing does not mean a stage is done.** A failed or unverified acceptance criterion stays a blocker even if release or launch documents exist, and technical release (`/pm-release`) is kept separate from market launch (`/pm-gtm`). Core skills end with the same handoff: current stage, handled scope, confirmed inputs, outputs and status, open gaps, and one primary next action. Stages and contracts are defined in [`workflow-contract.json`](./skills/_shared/workflow-contract.json).
 
 ## 🚀 Quick Start
 
@@ -151,8 +155,10 @@ Six chain commands guide multi-step PM processes. Existing relevant artifacts ma
 
 Or step by step:
 ```
-/pm-brainstorm → /pm-demand → /pm-market → /pm-priority → /pm-mvp → /pm-docs → /pm-tech → /pm-release
+/pm-brainstorm → /pm-demand → /pm-assumption → /pm-priority → /pm-mvp → /pm-docs → /pm-acceptance → /pm-release → /pm-gtm
 ```
+
+Add as needed: `/pm-market`, `/pm-tech`, `/pm-preview`, and `/pm-risk` / `/pm-compliance` (can run in parallel with release readiness). With relevant artifacts or an explicit skip, you can enter at any step; missing prerequisites are reported as gaps instead of forcing a restart.
 
 ### Path B: Existing Product Growth
 
@@ -170,7 +176,7 @@ Or step by step:
 
 ## Verification
 
-Run `npm test` for installation, workflow-dependency, preview, and script checks. `npm run eval:report` shows **NOT RUN** without a run file. Six isolated with/without-skill scenarios now have raw transcripts and a clearly labeled **self-review**; the post-fix merged view is 5 SELF-REVIEW, 1 FAIL, and 14 NOT RUN, with no independently reviewed PASS. See [`evals/README.md`](./evals/README.md) and the dated results under `evals/results/`; static tests do not certify model behavior.
+Run `npm test` for installation, workflow-dependency, preview, and script checks. `npm run eval:report` shows **NOT RUN** without a run file. Static tests do not certify model behavior; see [`evals/README.md`](./evals/README.md) for scenarios, review format and current evaluation status.
 
 ## 📊 Skill Catalog (60 skills + 6 workflows)
 
@@ -287,13 +293,7 @@ Just run `/pm-brainstorm` and select **E) Inspiration Spark Mode**. The AI will 
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome!
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Issues and pull requests are welcome. Run `npm test` before submitting, and follow the [skill template](./skills/templates/subagent-skill-template.md) for new skills.
 
 ---
 
