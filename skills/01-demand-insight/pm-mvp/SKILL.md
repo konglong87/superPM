@@ -10,6 +10,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：需求证据、优先级决策和资源约束。
+- 产出：MVP 范围、明确排除项和范围决策。
+- 下一步：范围确定后进入 `pm-docs`；方案冲突需要决策时进入 `pm-deep-talk`。
+- 不把功能清单存在写成范围已经获得用户确认。
+
 ## Preamble (run first)
 
 ```bash

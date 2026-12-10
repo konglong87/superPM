@@ -15,6 +15,12 @@ allowed-tools:
   - mcp__exa__web_fetch_exa
 ---
 
+## 统一交接架构
+
+生命周期阶段、状态词汇、核心 skill 的输入输出和交接字段统一定义在 `skills/_shared/workflow-contract.json`，行为规则见 `skills/_shared/workflow-contract.md`。路由从相关产物和证据推导阶段，不创建第二份状态存储，也不把文件存在当成完成证据。
+
+用户明确的单步请求优先。缺少证据时保留缺口并给出下一步 owner skill。核心 skill 的交接字段为 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。
+
 ## 启动原则
 
 按本轮用户任务读取现有项目资料；不要在激活 skill 时自动创建 `docs/` 目录或联网检查更新。版本检查和升级请显式使用 `/super-pm-upgrade`。路径由已安装 skill 的实际位置确定，而不是从粘贴的 Bash 代码块推测技能文件路径。

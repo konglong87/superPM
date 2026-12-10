@@ -15,6 +15,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：本次验收范围、需求和验收标准、目标构建或测试环境证据。
+- 产出：逐条验收状态、证据位置、未决项和上线建议。
+- 下一步：核心标准运行验证通过后进入 `pm-compliance` 或 `pm-release`；失败或需求变更进入 `pm-change`；运行证据缺失时补做验收。
+- 代码存在或代码路径匹配不等于运行通过。
+
 ## Preamble (run first)
 
 ```bash

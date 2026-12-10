@@ -11,6 +11,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：发布或变更范围、已知约束和已有风险证据。
+- 产出：风险登记、缓解措施和回滚条件。
+- 下一步：风险可控时进入 `pm-release`；仍有重大决策冲突时进入 `pm-deep-talk`。
+- 风险清单存在不等于风险已经关闭。
+
 ## Preamble
 
 ```bash

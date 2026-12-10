@@ -14,6 +14,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：已确认的下线决策、受影响用户与依赖关系。
+- 产出：下线执行方案、沟通方案、迁移、数据、付费处理和回滚条件。
+- 下一步：执行准备完成后进入 `pm-release`；合同或法律问题未清时进入 `pm-risk` 和法务确认。
+- 不把下线公告或执行计划写成已完成下线。
+
 ## Preamble (run first)
 
 ```bash

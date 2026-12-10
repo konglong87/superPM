@@ -14,6 +14,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：目标细分市场、定位或价值主张、上市范围和时间约束。
+- 产出：上市策略、核心信息、渠道假设、上市节奏和成功指标。
+- 下一步：产品开始运行后进入 `pm-aarrr`、`pm-feedback` 或 `pm-growth`；市场证据不足时进入 `pm-market`。
+- 不把渠道计划写成渠道效果已验证，也不替用户代发布。
+
 ## Preamble (run first)
 
 ```bash

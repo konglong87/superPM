@@ -47,5 +47,262 @@
       "pm-mvp",
       "pm-docs"
     ]
+  },
+  "lifecycle": {
+    "version": 1,
+    "sourceOfTruth": "Relevant product artifacts and their cited evidence are the source of truth; lifecycle stage is derived routing metadata, never proof of completion.",
+    "persistence": "Do not create a second state store. Derive status from docs and user-confirmed context; label unavailable evidence unknown.",
+    "stages": [
+      "IDEA",
+      "DISCOVERY",
+      "ASSUMPTION_VALIDATION",
+      "SCOPE",
+      "DEFINITION",
+      "DELIVERY",
+      "ACCEPTANCE",
+      "RELEASE_READINESS",
+      "GTM_PREPARATION",
+      "LIVE_LEARNING",
+      "SUNSET_EXECUTION"
+    ],
+    "statuses": [
+      "not_started",
+      "in_progress",
+      "blocked",
+      "ready",
+      "verified",
+      "conditional",
+      "failed",
+      "unknown"
+    ],
+    "handoffFields": [
+      "current_stage",
+      "handled_scope",
+      "confirmed_inputs",
+      "outputs_and_status",
+      "open_gaps",
+      "next_action"
+    ],
+    "resolverRules": [
+      "Explicit user intent, direct skill requests, and scope restrictions take precedence over lifecycle suggestions.",
+      "Inspect only relevant artifacts; file existence alone never proves a stage is complete.",
+      "A blocking acceptance or release gate takes precedence over later planning artifacts.",
+      "Stages are not a mandatory waterfall: scoped work may enter directly, and compliance, risk, delivery, and GTM work can be parallel where applicable.",
+      "Use user-reported project state as attributed context, not as independently verified evidence.",
+      "Return one primary next action and at most two optional follow-ups; state the evidence gap each action addresses."
+    ],
+    "contracts": {
+      "pm-brainstorm": {
+        "stage": "IDEA",
+        "requires": [
+          "product_or_feature_intent"
+        ],
+        "produces": [
+          "selected_direction",
+          "problem_statement",
+          "brainstorm_artifact_if_requested"
+        ],
+        "next": {
+          "direction_selected": "pm-demand",
+          "decision_tradeoffs_requested": "pm-deep-talk"
+        }
+      },
+      "pm-demand": {
+        "stage": "DISCOVERY",
+        "requires": [
+          "product_or_feature_scope",
+          "target_user_or_problem"
+        ],
+        "produces": [
+          "demand_evidence_with_sources",
+          "demand_report_if_requested",
+          "open_questions"
+        ],
+        "next": {
+          "problem_evidence_recorded": "pm-assumption",
+          "firsthand_evidence_needed": "pm-interview"
+        }
+      },
+      "pm-assumption": {
+        "stage": "ASSUMPTION_VALIDATION",
+        "requires": [
+          "proposed_solution_or_direction",
+          "high_risk_assumptions"
+        ],
+        "produces": [
+          "assumption_map",
+          "experiment_plan",
+          "validation_results_when_run"
+        ],
+        "next": {
+          "assumptions_supported": "pm-priority",
+          "evidence_insufficient": "pm-interview"
+        }
+      },
+      "pm-mvp": {
+        "stage": "SCOPE",
+        "requires": [
+          "relevant_demand_or_validation_evidence",
+          "priority_decisions"
+        ],
+        "produces": [
+          "mvp_scope",
+          "explicit_exclusions",
+          "scope_decisions"
+        ],
+        "next": {
+          "scope_recorded": "pm-docs",
+          "decision_conflict": "pm-deep-talk"
+        }
+      },
+      "pm-docs": {
+        "stage": "DEFINITION",
+        "requires": [
+          "requirement_scope",
+          "relevant_problem_or_user_evidence"
+        ],
+        "produces": [
+          "prd_or_requested_spec",
+          "acceptance_criteria_when_applicable",
+          "traceable_requirements"
+        ],
+        "next": {
+          "draft_ready": "pm-prd-review",
+          "acceptance_criteria_missing": "pm-user-story"
+        }
+      },
+      "pm-acceptance": {
+        "stage": "ACCEPTANCE",
+        "requires": [
+          "requirement_scope",
+          "acceptance_criteria",
+          "target_build_or_test_environment_when_available"
+        ],
+        "produces": [
+          "acceptance_report",
+          "criterion_level_status_and_evidence",
+          "unresolved_items"
+        ],
+        "next": {
+          "core_criteria_verified": "pm-compliance",
+          "failure_or_requirement_change": "pm-change",
+          "runtime_evidence_missing": "pm-acceptance"
+        }
+      },
+      "pm-release": {
+        "stage": "RELEASE_READINESS",
+        "requires": [
+          "release_scope",
+          "acceptance_status_or_explicit_gap",
+          "rollback_conditions"
+        ],
+        "produces": [
+          "release_plan",
+          "release_checklist",
+          "release_decision_and_open_gates"
+        ],
+        "next": {
+          "technical_release_ready": "pm-gtm",
+          "blocking_risk": "pm-risk"
+        }
+      },
+      "pm-gtm": {
+        "stage": "GTM_PREPARATION",
+        "requires": [
+          "target_segment",
+          "positioning_or_value_proposition",
+          "launch_scope_or_timing"
+        ],
+        "produces": [
+          "gtm_plan",
+          "launch_message",
+          "channel_hypotheses_and_metrics"
+        ],
+        "next": {
+          "launch_started": "pm-aarrr",
+          "market_evidence_missing": "pm-market"
+        }
+      },
+      "pm-prd-review": {
+        "stage": "DEFINITION",
+        "requires": [
+          "prd_or_spec",
+          "review_scope"
+        ],
+        "produces": [
+          "review_findings",
+          "requirement_gaps",
+          "review_decision"
+        ],
+        "next": {
+          "ready": "pm-user-story",
+          "change_needed": "pm-change"
+        }
+      },
+      "pm-user-story": {
+        "stage": "DEFINITION",
+        "requires": [
+          "requirement_scope",
+          "user_or_system_behavior"
+        ],
+        "produces": [
+          "user_stories",
+          "acceptance_criteria"
+        ],
+        "next": {
+          "ready": "pm-acceptance"
+        }
+      },
+      "pm-risk": {
+        "stage": "RELEASE_READINESS",
+        "requires": [
+          "release_or_change_scope",
+          "known_constraints"
+        ],
+        "produces": [
+          "risk_register",
+          "mitigations",
+          "rollback_conditions"
+        ],
+        "next": {
+          "ready": "pm-release",
+          "unresolved": "pm-deep-talk"
+        }
+      },
+      "pm-compliance": {
+        "stage": "RELEASE_READINESS",
+        "requires": [
+          "jurisdiction",
+          "product_data_and_capability_scope",
+          "planned_launch_timing"
+        ],
+        "produces": [
+          "compliance_checklist",
+          "official_sources_and_access_dates",
+          "legal_questions_for_review"
+        ],
+        "next": {
+          "checked": "pm-release",
+          "unclear": "pm-compliance"
+        }
+      },
+      "pm-sunset": {
+        "stage": "SUNSET_EXECUTION",
+        "requires": [
+          "approved_sunset_decision",
+          "affected_users_and_dependencies"
+        ],
+        "produces": [
+          "sunset_plan",
+          "communication_plan",
+          "migration_data_and_payment_actions",
+          "rollback_conditions"
+        ],
+        "next": {
+          "ready": "pm-release",
+          "legal_or_contract_gap": "pm-risk"
+        }
+      }
+    }
   }
 }

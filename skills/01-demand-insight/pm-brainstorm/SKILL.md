@@ -20,6 +20,15 @@ allowed-tools:
   - mcp__exa__web_fetch_exa
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：产品或功能意图，已有相关资料按相关性复用。
+- 产出：选定方向、问题表述，以及用户要求时的创意方案库。
+- 下一步：方向选定后进入 `pm-demand`；用户要求比较取舍时进入 `pm-deep-talk`。
+- 讨论模式：不创建文件，并明确说明没有产生持久化产物。
+
 ## 输入与模式
 
 先判断用户要的是**简短讨论**还是正式创意方案库。只讨论时不写文件、不创建目录；已有相关且有效的资料可复用，**无需重复提问**。仅在正式生成方案库且确认目标位置后创建 `docs/01-需求调研/`。只问缺失的关键信息，用户随时可以停止或跳过某种思考方法；不要把跳过的探索说成完成。

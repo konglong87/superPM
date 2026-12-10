@@ -11,6 +11,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：发布范围、验收状态或明确缺口、风险信息和回滚条件。
+- 产出：上线方案、检查清单、发布决策和未关闭的上线闸门。
+- 下一步：技术发版准备完成后，市场侧上市进入 `pm-gtm`；阻塞风险进入 `pm-risk`；适用的合规事项交给 `pm-compliance`。
+- 技术发布完成不等于市场上市方案完成。
+
 ## Preamble
 
 ```bash

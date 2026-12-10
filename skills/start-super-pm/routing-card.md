@@ -9,6 +9,20 @@
 ### 跨 Agent 兜底
 如果当前环境不支持 AskUserQuestion，必须用普通聊天消息提出同样问题，然后 STOP and WAIT。
 
+### 生命周期解析
+
+完整阶段、状态和 skill 交接契约见 `skills/_shared/workflow-contract.md`，机器校验源见 `skills/_shared/workflow-contract.json`。
+
+每次自然语言请求按以下顺序处理：
+
+1. 先尊重用户明确的 skill、范围和跳过要求。
+2. 再确认产品或功能范围，读取与它相关的已有产物和证据。
+3. 根据内容推导当前阶段，文件存在本身不代表完成。
+4. 优先暴露阻塞项，再给一个主动作和最多两个可选动作。
+5. 核心 skill 结束时保留 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action` 六个交接字段。
+
+验收失败或运行证据缺失时继续停留在验收阻塞状态。技术发版由 `/pm-release` 负责，市场上市由 `/pm-gtm` 负责，适用的合规工作由 `/pm-compliance` 负责。它们可以在输入条件允许时并行处理。
+
 ### 常见误区 — STOP
 | 误区 | 正确做法 |
 |------|---------|

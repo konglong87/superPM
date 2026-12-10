@@ -11,6 +11,10 @@ allowed-tools:
   - Agent
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。输出用户故事与逐条验收标准；范围清楚且实现可供检查后交接给 `pm-acceptance`，缺失业务决策时先列为缺口，不擅自补定。
+
 ## Preamble (run first)
 
 ```bash

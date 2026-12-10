@@ -14,6 +14,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：方案方向、关键假设和已有证据。
+- 产出：假设地图、实验计划、预先写定的成功线和失败线，以及完成实验后的结果记录。
+- 下一步：假设获得支持时进入 `pm-priority`；证据不足时进入 `pm-interview` 或其他对应验证技能。
+- 没有实验结果时标记为待验证，不把计划写成已验证。
+
 ## Preamble (run first)
 
 ```bash

@@ -16,6 +16,15 @@ allowed-tools:
   - mcp__exa__web_fetch_exa
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：产品或功能范围、目标用户或待验证问题，以及可复用的相关资料。
+- 产出：带来源和日期的需求证据、需求报告（用户要求时）和开放问题。
+- 下一步：证据足够时进入 `pm-assumption`；需要一手证据时进入 `pm-interview`。
+- 不把目录或文件存在写成需求已验证。
+
 ## 输入与前置检查
 
 先理解本次范围：完整调研报告还是只讨论一个需求？**只讨论时不写文件**，不自动创建 `docs/`。若已有相关且有效的需求报告，读取并复用，**无需重复提问**；仅同名却与当前产品不相关的文件不能复用。

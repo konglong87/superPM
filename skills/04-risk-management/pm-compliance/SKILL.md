@@ -14,6 +14,15 @@ allowed-tools:
   - Bash
 ---
 
+## 生命周期交接契约
+
+本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+
+- 输入：适用地区、产品形态、数据与能力范围、计划上线时间。
+- 产出：逐项核实的合规清单、官方来源与访问日期、待法务确认的问题。
+- 下一步：清单已完成核实后进入 `pm-release`；仍不明确的事项回到本技能继续核实。
+- 清单不是法律意见，不把未核实事项写成已合规或无需办理。
+
 ## Preamble (run first)
 
 ```bash
