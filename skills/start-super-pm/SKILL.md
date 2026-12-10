@@ -89,7 +89,6 @@ allowed-tools:
 
 **显式 skill 命令优先**：用户直接输入 `/pm-demand`、`/pm-docs` 等时进入对应 skill，由该 skill 检查自身所需输入，不强制运行无关环节。
 
-
 ## 生命周期解析与下一步路由
 
 完整规则见 `skills/_shared/workflow-contract.md`，机器可校验契约见 `skills/_shared/workflow-contract.json`。它们定义阶段、状态、核心 skill 的输入输出和交接字段。不要创建第二份状态文件，也不要把目录或文件名当成完成证据。

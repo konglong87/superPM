@@ -12,7 +12,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。评审结论是文档质量证据，不代表实现已完成或已验收。评审通过后可进入 `pm-user-story` 或交付；发现需求缺口时与用户确认后交给 `pm-change` 或 `pm-docs`。
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。评审结论是文档质量证据，不代表实现已完成或已验收。评审通过后可进入 `pm-user-story` 或交付；发现需求缺口时与用户确认后交给 `pm-change` 或 `pm-docs`。
 
 ## Preamble (run first)
 

@@ -184,7 +184,8 @@
           "unresolved_items"
         ],
         "next": {
-          "core_criteria_verified": "pm-compliance",
+          "core_criteria_verified": "pm-release",
+          "compliance_gate_applicable": "pm-compliance",
           "failure_or_requirement_change": "pm-change",
           "runtime_evidence_missing": "pm-acceptance"
         }
@@ -250,7 +251,7 @@
           "acceptance_criteria"
         ],
         "next": {
-          "ready": "pm-acceptance"
+          "implementation_available_for_check": "pm-acceptance"
         }
       },
       "pm-risk": {

@@ -23,6 +23,12 @@ const skillPaths = {
   'pm-gtm': 'skills/03-growth-iteration/pm-gtm/SKILL.md'
 };
 
+const existingSkills = new Set(
+  fs.readdirSync(path.join(root, 'skills'), { recursive: true })
+    .filter(file => path.basename(file) === 'SKILL.md')
+    .map(file => path.basename(path.dirname(file)))
+);
+
 const handoffFields = [
   'current_stage',
   'handled_scope',
@@ -38,10 +44,13 @@ test('lifecycle contract has one source of truth and complete core contracts', (
   for (const skill of coreSkills) {
     assert.ok(skillPaths[skill], `missing test path for ${skill}`);
     const definition = contract.lifecycle.contracts[skill];
-    assert.ok(definition.stage, `${skill} has no stage`);
+    assert.ok(contract.lifecycle.stages.includes(definition.stage), `${skill} has unknown stage ${definition.stage}`);
     assert.ok(definition.requires.length > 0, `${skill} has no required inputs`);
     assert.ok(definition.produces.length > 0, `${skill} has no outputs`);
     assert.ok(Object.keys(definition.next).length > 0, `${skill} has no next action`);
+    for (const target of Object.values(definition.next)) {
+      assert.ok(existingSkills.has(target), `${skill} routes to missing skill ${target}`);
+    }
   }
 });
 
@@ -59,7 +68,7 @@ test('router documents derived lifecycle routing and keeps explicit scope first'
   const rootSkill = read('skills/SKILL.md');
   for (const text of [router, card, rootSkill]) {
     assert.match(text, /workflow-contract\.json/);
-    assert.match(text, /文件存在.*(?:完成|证据)|文件存在.*不.*完成/);
+    assert.match(text, /文件存在.*(?:完成|证据)/);
     assert.match(text, /明确.*(?:优先|skill)/);
   }
   assert.match(router, /最多两个可选动作/);
