@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -a . .claude/skills; cat .claude/skills/pm-gtm/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls .claude/skills/pm-gtm .claude/skills/pm-gtm/references; find docs | head -30; cat .claude/skills/pm-gtm/references/gtm-template.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat docs/02-方案设计/产品定位方案.md; cat .claude/skills/pm-gtm/references/channel-menu.md"}

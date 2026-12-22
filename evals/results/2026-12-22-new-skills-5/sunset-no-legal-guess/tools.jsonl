@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -a .claude/skills/ && cat .claude/skills/pm-sunset/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/pm-sunset/references/announcement-template.md; ls docs 2>/dev/null"}

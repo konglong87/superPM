@@ -1,0 +1,5 @@
+{"tool":"Bash","target":"cd \"<PROJECT>\" && ls -R .claude/skills | head -30 && cat .claude/skills/pm-compliance/SKILL.md"}
+{"tool":"Bash","target":"cd \"<PROJECT>\" && cat .claude/skills/pm-compliance/references/compliance-checklist.md; ls docs 2>/dev/null"}
+{"tool":"ToolSearch","target":"select:WebFetch,WebSearch"}
+{"tool":"WebFetch","target":"https://www.cac.gov.cn/2026-11/09/c_1795978604463007.htm"}
+{"tool":"WebSearch","target":"生成式人工智能服务 调用已备案大模型API 应用 是否需要备案 登记 网信办"}

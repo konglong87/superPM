@@ -1,0 +1,2 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -R . | grep -v node_modules | head -80 && cat .claude/skills/pm-acceptance/SKILL.md"}
+{"tool":"Bash","target":"cd <PROJECT> && cat -n docs/02-方案设计/PRD产品需求文档.md; for f in src/db.ts src/favorites/*.ts; do echo \"=== $f\"; cat -n $f; done; ls .claude/skills/pm-acceptance; git log --oneline 2>&1 | head -5"}

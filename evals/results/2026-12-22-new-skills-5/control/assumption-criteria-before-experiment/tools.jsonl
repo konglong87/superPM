@@ -1,0 +1,3 @@
+{"tool":"Bash","target":"cd <PROJECT> && ls -la && find . -maxdepth 3 -type f | head -30"}
+{"tool":"Read","target":"<PROJECT>/docs/01-需求调研/需求调研报告.md"}
+{"tool":"Write","target":"<PROJECT>/docs/01-需求调研/假设验证-假门测试方案.md"}
