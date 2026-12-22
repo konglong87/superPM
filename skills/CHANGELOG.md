@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.11.1] - 2026-12-22
+
+### Added
+- **生命周期路由与技能交接**：`skills/_shared/workflow-contract.json` 成为生命周期阶段、状态词表、交接字段与核心技能契约的唯一来源。阶段只根据产物和证据推断，不是强制瀑布流；核心技能结束时输出统一交接字段（current_stage / handled_scope / confirmed_inputs / outputs_and_status / open_gaps / next_action）。交接说明写进各技能自身，单独安装也可用；新增 `tests/lifecycle-contract.test.cjs` 校验路由一致性
+
+### Fixed
+- **pm-preview**：路径含空字符（如 `/api/doc?path=a%00.md`）时，`realpathSync` 抛出的错误未被处理，导致预览服务进程退出。现在 `/api/doc` 返回 403，`/files/` 返回 404，并加回归测试。外部 PR #3（CWE-22）经审查确认现有路径检查本身正确，已说明后关闭
+- **pm-compliance**：引用参考清单的事实须本次复核，未复核的不写文号和日期；只有实际打开的页面才写访问日期，仅看搜索结果的标“仅搜索摘要，未读原文”；只有本次实际尝试失败的访问才能写“被拦截”；聊天回复同样首尾声明“不是法律意见”；参考清单注明 miit.gov.cn 拒绝访问是编写时的情况
+
+### Changed
+- README / README.en 按生命周期路由与黄金路径重写并精简
+
+### Evals
+- v2.11.0 新增的 5 个场景首次运行，并做无技能对照（`evals/results/2026-12-22-new-skills-5/`）。技能组首轮 4/5，pm-compliance 修复两次、两轮定向复测后通过，最新审阅 5/5；全部场景合计 35/37。首轮不计路由，技能组 19/20、对照组 13/20
+
+### Tests
+- `npm test` 156 → 161
+
 ## [2.11.0] - 2026-12-10
 
 ### Added
