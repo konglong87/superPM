@@ -15,6 +15,7 @@ test('pm-risk adds a pre-mortem mode that never invents probabilities', () => {
   assert.match(text, /候选原因（待确认）/);
   assert.match(text, /纸老虎”必须写出为什么不用太担心的依据/);
   assert.match(text, /不点名指责个人/);
+  assert.match(text, /大象的描述只陈述用户说过或素材写明的事实；你的推断[^\n]*必须标“推断，待确认”/);
   assert.match(text, /真问题（Tigers）[\s\S]*纸老虎（Paper Tigers）[\s\S]*大象（Elephants）/);
   assert.ok(fs.existsSync(path.join(root, 'skills/04-risk-management/pm-risk/references/output-template.md')));
 });

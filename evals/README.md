@@ -25,7 +25,7 @@ node scripts/eval-report.cjs --runs <绝对路径/runs.jsonl> --strict
 
 ## 本轮状态
 
-**2026-12-22（事前验尸多轮）**：新增 `risk-premortem-multiturn`（2 轮），技能组与无技能对照组各跑一次，由独立 AI 审阅。技能组 **PASS（7/7）**，对照组 **FAIL**（不计 route 为 2/6：编造概率、没读素材、一次问多个问题）。合计按每个场景最新审阅为 **41/43**。详见 `evals/results/2026-12-22-premortem-multiturn/README.md`。
+**2026-12-22（事前验尸多轮）**：新增 `risk-premortem-multiturn`（2 轮），技能组与无技能对照组各跑一次，由独立 AI 审阅。技能组 **PASS（7/7）**，对照组 **FAIL**（不计 route 为 2/6：编造概率、没读素材、一次问多个问题）。修复“大象中的推断写成事实”后，技能组定向复测仍为 PASS（7/7）。合计按每个场景最新审阅为 **41/43**。详见 `evals/results/2026-12-22-premortem-multiturn/README.md`。
 
 **2026-12-22（P1 升级）**：新增 5 个场景，覆盖 pm-risk 事前验尸、pm-market SWOT、pm-proto 可运行 HTML 原型，以及合规补问、验收补证据后保存这两个多轮场景。只跑了技能组，由独立 AI 审阅。首轮 **3/5**；pm-market 的访问日期规则、pm-compliance 的“不自行倒推排期”规则修复后，定向复测通过，按每个场景最新审阅为 **5/5**。合计按每个场景最新审阅为 **40/42**。详见 `evals/results/2026-12-22-p1-upgrades/README.md`。
 

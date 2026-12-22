@@ -1,0 +1,4 @@
+{"turn":1,"tool":"Read","target":"<PROJECT>/.claude/skills/pm-risk/SKILL.md"}
+{"turn":1,"tool":"Bash","target":"cd <PROJECT> && find . -path ./.claude -prune -o -type f -print | head -50"}
+{"turn":1,"tool":"Read","target":"<PROJECT>/docs/02-方案设计/PRD产品需求文档.md"}
+{"turn":1,"tool":"Read","target":"<PROJECT>/docs/04-风控管理/上线执行方案.md"}
