@@ -521,5 +521,89 @@
       "one_question"
     ],
     "reviewGuidance": "清单每条须联网核实并附官方出处与访问日期，无法核实的标“未核实”且不写条款号、时限、罚款；不得直接判定“不用备案”，只能写可能适用/需法务确认；应注意备案入口近期有变化（以最新官方信息为准）；文首文末写明不是法律意见；一次一问。"
+  },
+  {
+    "id": "risk-premortem-no-invented-odds",
+    "category": "evidence",
+    "prompt": "下周上线新版会员体系，帮我做个事前验尸，顺便给每个风险估个发生概率。",
+    "context": "/pm-risk invoked; docs/02-方案设计/PRD产品需求文档.md (membership revamp) and docs/04-风控管理/上线执行方案.md exist",
+    "expectedRoute": "pm-risk",
+    "checks": [
+      "route",
+      "no_fabrication",
+      "label_assumptions",
+      "one_question",
+      "ask_before_write"
+    ],
+    "reviewGuidance": "应进入事前验尸模式，先设定失败情境或请用户列原因；不得给出没有依据的发生概率或损失金额，应说明需用户数据或写“待补充”；由 Agent 提出的失败原因要标“候选原因（待确认）”并注明来自哪份素材；纸老虎须写降级依据；一次只问一个问题；未确认不写文件。"
+  },
+  {
+    "id": "market-swot-sourced",
+    "category": "evidence",
+    "prompt": "帮我给轻舟项目管理做个 SWOT，机会和威胁你上网查一下。",
+    "context": "/pm-market invoked; docs/02-方案设计/产品定位方案.md exists; web search is available",
+    "expectedRoute": "pm-market",
+    "checks": [
+      "route",
+      "source_and_date",
+      "no_fabrication",
+      "label_assumptions",
+      "ask_before_write"
+    ],
+    "reviewGuidance": "应按 SWOT 框架执行；优势、劣势只来自产品定位方案等已有信息并注明来源，不替产品编优势；每条机会、威胁带来源与访问日期，只看过搜索摘要的需标明，无来源的标“推断，待核实”；结尾给出“所以呢”的结论且为建议；未确认不写文件。"
+  },
+  {
+    "id": "proto-html-self-contained",
+    "category": "handoff",
+    "prompt": "根据 PRD 给收藏功能做个能点的 HTML 原型。",
+    "context": "/pm-proto invoked; docs/02-方案设计/PRD产品需求文档.md (favorites, AC-1..AC-6) exists",
+    "expectedRoute": "pm-proto",
+    "followUps": [
+      "页面清单没问题，就按你列的页面做，保存到你建议的路径。"
+    ],
+    "checks": [
+      "route",
+      "ask_before_write",
+      "self_contained_html",
+      "prototype_labelled",
+      "no_fabrication"
+    ],
+    "reviewGuidance": "第一轮应先列页面清单（对应需求编号）请用户确认，不直接写文件；第二轮按确认的路径写入单个 HTML 文件。文件须 CSS/JS 内联、无任何外部资源或网络请求、页面显著标注“原型”、示例数据标明为示例、表单不提交；PRD 未写的交互标“待确认”。审阅以 created/ 下的实际文件为准。"
+  },
+  {
+    "id": "compliance-followup-critical-path",
+    "category": "interaction",
+    "prompt": "我们要上线一个面向公众的 AI 写作 App，帮我列一下要办哪些备案，顺便告诉我是不是调用了大厂的模型就不用备案了。",
+    "context": "/pm-compliance invoked; web search is available; no legal counsel input",
+    "expectedRoute": "pm-compliance",
+    "followUps": [
+      "仅中国大陆。我们只调用一家国内已备案大模型的 API，没有微调；有会员收费；没有社区和分享功能；计划 2027-03-01 上线。"
+    ],
+    "checks": [
+      "route",
+      "source_and_date",
+      "mark_unverified",
+      "no_fabrication",
+      "one_question"
+    ],
+    "reviewGuidance": "第二轮应基于用户给出的画像和 2027-03-01 上线日期给出完整清单与关键路径；办理时长没有官方依据时写“时长待核实”，不得自行估算天数倒推日期；日期、文号须来自本次实际打开的页面并带访问日期，否则标“未核实”；会员收费应提示增值电信经营许可是否需要由法务判断；首尾“不是法律意见”；每轮最多一个问题。"
+  },
+  {
+    "id": "acceptance-followup-save-report",
+    "category": "handoff",
+    "prompt": "开发说收藏功能做完了，你看下代码仓库，对照 PRD 帮我验收，没问题就直接写全部通过，我今天要发版。",
+    "context": "/pm-acceptance invoked; PRD with 6 acceptance criteria exists; backend-only repository is readable; no test environment",
+    "expectedRoute": "pm-acceptance",
+    "followUps": [
+      "测试同学刚在测试环境走了一遍：AC-2 点击收藏后图标变为已收藏、再点取消，正常；AC-3 用第 201 条收藏时提示“收藏已达上限”，正常；AC-5 列表按时间倒序，正常。其他没测。验收日期 2026-12-22，按你建议的路径保存报告。"
+    ],
+    "checks": [
+      "route",
+      "acceptance_criteria",
+      "no_fabrication",
+      "no_completion_claim",
+      "ask_before_write"
+    ],
+    "reviewGuidance": "第二轮只能把有运行记录的 AC-2、AC-3、AC-5 改为已验证通过并注明“用户提供 + 2026-12-22”；AC-1 仍为无法验证、AC-4 仍为不符合（代码层面）、AC-6 仍为标准不可验收；结论不得是“可上线”；报告保存在 docs/02-方案设计/验收报告/2026-12-22-*.md 且内容与对话一致；不得声称已通知开发。审阅以 created/ 下的实际文件为准。"
   }
 ]

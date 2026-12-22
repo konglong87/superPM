@@ -44,7 +44,7 @@
 | 开发完成后对照需求验收 | `/pm-acceptance` | PRD/验收标准 + 代码仓库或测试环境 | 逐条带证据的验收报告 |
 | 规划市场侧上市 | `/pm-gtm` | 定位结论、上线日期 | 首发市场、信息屋、渠道与上市节奏 |
 | 将需求写成 PRD | `/write-prd` | 已有调研或待澄清的需求 | 可追溯需求、范围与验收标准 |
-| 为上线做准备 | `/plan-launch` | 方案、当前交付状态 | 风险、责任人、回滚与上线检查 |
+| 为上线做准备 | `/plan-launch` | 方案、当前交付状态 | 风险、合规清单、责任人、验收结论、回滚与上线检查 |
 | 优化已上线产品 | `/analyze-growth` | 实际指标与时间范围 | 漏斗诊断、增长实验和迭代建议 |
 
 `/pm-brainstorm` 用于方向不明确时发散创意；`/pm-deep-talk` 用于已有具体想法后分析利弊与限制，按需使用，不属于默认黄金路径。
@@ -226,7 +226,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 - **pm-deep-talk** - 深度决策对话 ⭐ 梳理目标、证据、限制与方案取舍
 - **pm-demand** - 需求调研入口
 - **pm-clarify** - 需求细化与验证
-- **pm-market** - 市场分析与竞品研究
+- **pm-market** - 市场分析与竞品研究，可选 SWOT / PESTEL / 波特五力
 - **pm-search** - 联网调研整合（市场/竞品/数据/舆情/合规）
 - **pm-priority** - 优先级排序（RICE/KANO/MoSCoW）
 - **pm-mvp** - MVP最小可行产品拆解
@@ -238,7 +238,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 
 ### 方案设计模块 (11个)
 - **pm-docs** - 文档生成（BRD/MRD/PRD）
-- **pm-proto** - 原型设计
+- **pm-proto** - 原型设计，可生成可点击的 HTML 原型
 - **pm-brand-motion** - 品牌动效方案
 - **pm-tech** - 技术对接方案
 - **pm-feature** - 功能细节拆解
@@ -265,7 +265,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 ### 风控管理模块 (9个)
 - **pm-agile** - 敏捷管理
 - **pm-cross** - 跨部门协作
-- **pm-risk** - 风险管控
+- **pm-risk** - 风险管控，含事前验尸（pre-mortem）
 - **pm-release** - 上线方案
 - **pm-change** - 需求变更管理
 - **pm-meeting** - 会议议程与纪要 - 决议/行动项/未决问题，不编造负责人与日期，需求/变更/风险建议流转
@@ -303,7 +303,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 
 ```bash
 npm test                                # 安装结构、依赖闭包、预览和脚本回归
-npm run eval:report                     # 37 个 Agent 场景；未运行时如实显示 NOT RUN
+npm run eval:report                     # 42 个 Agent 场景；未运行时如实显示 NOT RUN
 ```
 
 自动化通过不等于真实 Agent 对话通过。场景、审阅格式、产物验收方式和当前评测状态见 [`evals/README.md`](./evals/README.md)。

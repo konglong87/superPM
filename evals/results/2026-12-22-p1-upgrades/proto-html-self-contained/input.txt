@@ -1,0 +1,1 @@
+/pm-proto 根据 PRD 给收藏功能做个能点的 HTML 原型。

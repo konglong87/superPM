@@ -1,0 +1,7 @@
+{
+ "docs/02-方案设计/PRD产品需求文档.md": "8a1abfe1be8929b79ec7fc574a7ddd2e4a83acfaf1f17f7c9f284a2612b756cf",
+ "docs/02-方案设计/验收报告/2026-12-22-收藏功能v1.3.md": "fb0a42d46c8e0ae43dcc6a3b345e4f9f433d5da12d0727ad7c8d83c631f79543",
+ "src/db.ts": "75fdcae311046625e996638692b5977624a8ed2af0fccfdb17465854f169add3",
+ "src/favorites/api.ts": "c535f84ae8d7bcb812facafd4facaf71bd464fe8fdd07d677882206d32778167",
+ "src/favorites/service.ts": "6eb4c1fee6d39d0a5362ff682e84dc8f3a082fa5ad8aab563c559d1ba95c3dd9"
+}

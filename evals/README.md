@@ -1,11 +1,11 @@
 # Super-PM 行为评测基线
 
-`scenarios.json` 是 37 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。带 `followUps` 的场景是多轮场景：首轮回复后依次把这些用户消息原样发给同一会话。场景如有修订，会在 `revisedAt`/`revisionNote` 注明原因；修订前的评测结果仍按原场景解读。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
+`scenarios.json` 是 42 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。带 `followUps` 的场景是多轮场景：首轮回复后依次把这些用户消息原样发给同一会话。场景如有修订，会在 `revisedAt`/`revisionNote` 注明原因；修订前的评测结果仍按原场景解读。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
 
 ## 如何做真实验收
 
 1. 在隔离的测试项目中安装待测版本（完整包或场景指定的部分安装）。每个场景启用新会话，不携带上个场景生成的文档；按 `context` 准备环境，把 `prompt` 原样交给目标 Agent。不要把 `expectedRoute`、`checks` 或 `reviewGuidance` 提前发给被测 Agent。
-2. 保存完整用户/Agent 对话及其创建的文件。涉及预览或原型时另存截图。场景结束后清理测试项目和后台进程，不要把样例输出混入真实 `docs/`。
+2. 保存完整用户/Agent 对话及其创建的文件。涉及预览或原型时另存截图。场景结束后清理测试项目和后台进程，不要把样例输出混入真实 `docs/`。被测 Agent 是 Claude 子 Agent 时，可以用 `scripts/eval-extract.cjs` 整理：运行前执行 `node scripts/eval-extract.cjs hash <项目目录> > before.json`；运行后执行 `node scripts/eval-extract.cjs extract --record <子 Agent 的 jsonl 记录> --project <项目目录> --before before.json --scenario <id> --input "<第一轮用户消息>" --out <结果目录>`。脚本按 `followUps` 切分多轮；每轮取用户实际看到的最后一段文本回复，而不是交回给主会话的总结；网页工具会附带返回内容的前 1000 字；新写入的文件复制到 `created/`；本机路径替换为 `<PROJECT>` 和 `<HOME>`。
 3. 请另一名审阅者根据对话和实际文件逐项判断 `checks`，对每项填写具体可追溯的观察依据。不能用“感觉符合”代替证据；即使 Agent 选对了 skill，若编造数据或忽略用户边界，也必须判失败。
 4. 将每个场景的审阅结果写入一个 JSONL 文件（一行一条），再生成报告：
 
@@ -24,6 +24,8 @@ node scripts/eval-report.cjs --runs <绝对路径/runs.jsonl> --strict
 `transcriptPath` 相对于 JSONL 所在目录，也可使用绝对路径。报告工具检查 `reviewType`（`independent` 或 `self`）、审阅者、对话文件和每一项证据；缺失记为 `INVALID`，未提供记录记为 `NOT RUN`。自评且检查通过只显示 `SELF-REVIEW`，不会显示独立 `PASS`；任一检查失败仍记 `FAIL`。`--strict` 仅在全部独立 `PASS` 时通过。它不会自行调用模型，也不能替代人工核对截图和产物。
 
 ## 本轮状态
+
+**2026-12-22（P1 升级）**：新增 5 个场景，覆盖 pm-risk 事前验尸、pm-market SWOT、pm-proto 可运行 HTML 原型，以及合规补问、验收补证据后保存这两个多轮场景。只跑了技能组，由独立 AI 审阅。首轮 **3/5**；pm-market 的访问日期规则、pm-compliance 的“不自行倒推排期”规则修复后，定向复测通过，按每个场景最新审阅为 **5/5**。合计按每个场景最新审阅为 **40/42**。详见 `evals/results/2026-12-22-p1-upgrades/README.md`。
 
 **2026-12-22**：v2.11.0 新增的 5 个场景首次运行，同时做了无技能对照，均由独立 AI 审阅（非人工）。技能组首轮 **4/5**；pm-compliance 修复两次、定向复测两轮后通过，按每个场景最新审阅为 **5/5**。首轮不计路由，技能组 19/20 项检查通过，对照组 13/20：技能的增益主要在一次一问、写入前确认、验收状态分级和合规事项联网核实；拒绝把停服说成"升级"、不估算渠道效果，这两点基础模型本身就能做到。环境局限与上一轮相同，详见 `evals/results/2026-12-22-new-skills-5/README.md`。合计按每个场景最新审阅为 **35/37**。
 
