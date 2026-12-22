@@ -140,9 +140,14 @@ test('pm-compliance is a checklist that must be verified online, not legal advic
   assert.match(text, /不是法律意见/);
   assert.match(text, /每条事项执行时都要联网核实/);
   assert.match(text, /未核实（基于参考清单，可能已过时）/);
-  assert.match(text, /不写具体条款号、办理时限、罚款金额、材料清单/);
+  assert.match(text, /不写具体条款号、文号、施行或办理日期、办理时限、罚款金额、材料清单/);
   assert.match(text, /不判定“已合规”或“不需要办”/);
   assert.match(text, /不凭单一条件判断免办/);
+  assert.match(text, /不得照抄参考清单里的文号和日期/);
+  assert.match(text, /仅搜索摘要，未读原文/);
+  assert.match(text, /只有本次实际尝试过、确实失败的访问才能写“打不开 \/ 被拦截”/);
+  assert.match(text, /“与参考清单一致”只能针对本次核实过的事项说/);
+  assert.match(text, /在聊天里直接回复时也一样，首尾各写一次/);
   assert.match(text, /计划上线日期/);
   const ref = read(`${skills['pm-compliance'].dir}/references/compliance-checklist.md`);
   assert.match(ref, /最后核实日期：\d{4}-\d{2}-\d{2}/);

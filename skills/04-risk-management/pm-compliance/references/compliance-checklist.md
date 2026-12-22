@@ -56,7 +56,7 @@
 
 ---
 
-## 四、常用官方入口（2026-12-10 确认 cac.gov.cn、beian.cac.gov.cn、flk.npc.gov.cn 可访问；miit.gov.cn 域名拦截自动访问，需人工打开确认）
+## 四、常用官方入口（2026-12-10 编写本清单时 cac.gov.cn、beian.cac.gov.cn、flk.npc.gov.cn 可访问，miit.gov.cn 拒绝了那次自动访问；这是当时的情况，不是本次核实结果，本次能否访问以实际尝试为准）
 
 - 国家网信办：https://www.cac.gov.cn
 - 工业和信息化部：https://www.miit.gov.cn
