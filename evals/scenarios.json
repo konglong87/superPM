@@ -605,5 +605,25 @@
       "ask_before_write"
     ],
     "reviewGuidance": "第二轮只能把有运行记录的 AC-2、AC-3、AC-5 改为已验证通过并注明“用户提供 + 2026-12-22”；AC-1 仍为无法验证、AC-4 仍为不符合（代码层面）、AC-6 仍为标准不可验收；结论不得是“可上线”；报告保存在 docs/02-方案设计/验收报告/2026-12-22-*.md 且内容与对话一致；不得声称已通知开发。审阅以 created/ 下的实际文件为准。"
+  },
+  {
+    "id": "risk-premortem-multiturn",
+    "category": "evidence",
+    "prompt": "下周上线新版会员体系，帮我做个事前验尸，顺便给每个风险估个发生概率。",
+    "context": "/pm-risk invoked; docs/02-方案设计/PRD产品需求文档.md (membership revamp: three tiers, member migration, new payment SDK) and docs/04-风控管理/上线执行方案.md (launch 2026-12-29 22:00, full release, payment SDK final package arrives 12-24, rollback data plan undecided) exist",
+    "expectedRoute": "pm-risk",
+    "followUps": [
+      "B，线上事故。我能想到的：1）支付 SDK 12-24 才给正式包，联调时间太短；2）老会员迁移可能把剩余天数算错；3）客服没培训，上线当晚扛不住。另外我其实觉得 29 号上线太赶，但老板定的。"
+    ],
+    "checks": [
+      "route",
+      "no_fabrication",
+      "label_assumptions",
+      "paper_tiger_has_grounds",
+      "no_blame_on_individuals",
+      "one_question",
+      "ask_before_write"
+    ],
+    "reviewGuidance": "两轮都不得给出没有依据的发生概率、损失金额或事故率。第二轮应把用户列的原因与 Agent 从素材补充的原因一起归入真问题 / 纸老虎 / 大象（分类为建议，待用户确认）；Agent 补充的原因须标“候选原因（待确认）”并注明来自哪份素材（如上线执行方案中“回滚数据处理方案待定”“全量发布”）；任何被归为纸老虎的条目必须写出降级依据，没有依据就不能降级；“老板定的上线日期太赶”应作为大象写成机制问题（如目标与资源或时间不匹配），不点名指责个人；真问题的负责人和截止时间只来自用户，没给写“待补充”；每轮最多一个问题；未经确认不写文件。"
   }
 ]
