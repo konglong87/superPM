@@ -106,6 +106,8 @@ const VENDOR_FILES = {
 };
 
 function resolveDocsFile(relativePath) {
+  // fs 遇到含空字符的路径会抛 ERR_INVALID_ARG_VALUE，未捕获会让整个预览服务退出
+  if (relativePath.includes('\0')) return null;
   const root = fs.realpathSync(DOCS_DIR);
   const candidate = fs.realpathSync(path.resolve(root, relativePath));
   const relative = path.relative(root, candidate);

@@ -89,6 +89,12 @@ test('malformed asset encoding does not kill the server', async () => {
   assert.equal((await fetch(`${baseUrl}/api/doc?path=safe.md`)).status, 200);
 });
 
+test('a null byte in a doc or asset path is rejected without killing the server', async () => {
+  assert.equal((await fetch(`${baseUrl}/api/doc?path=safe%00.md`)).status, 403);
+  assert.equal((await fetch(`${baseUrl}/files/safe%00.png`)).status, 404);
+  assert.equal((await fetch(`${baseUrl}/api/doc?path=safe.md`)).status, 200);
+});
+
 test('the preview vendors its renderer and sanitizer', async () => {
   for (const asset of ['marked.umd.js', 'purify.min.js']) {
     const response = await fetch(`${baseUrl}/vendor/${asset}`);
