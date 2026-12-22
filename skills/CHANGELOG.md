@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.12.0] - 2026-12-22
+
+### Added
+- **pm-risk 事前验尸（模式 B）**：设定失败情境 → 用户列原因 + 素材中的候选原因 → 真问题 / 纸老虎 / 大象三类归位 → 真问题分级并配行动。不编造概率与金额，候选原因注明依据，纸老虎须写降级依据，大象不点名个人
+- **pm-market 战略框架**：SWOT / PESTEL / 波特五力（`references/strategy-frameworks.md`）。外部因素各自写出处与访问日期，优势劣势只来自用户信息，结尾给出“所以呢”
+- **pm-proto 可运行 HTML 原型（步骤 6b）**：先确认页面清单，再生成单文件自包含 HTML（`references/html-prototype.md`），标注“原型”、示例数据、表单不提交、页面对应需求编号
+- **scripts/eval-extract.cjs**：评测记录整理脚本（运行前哈希、多轮切分、只取用户可见回复、网页工具 1000 字预览、`created/`、路径脱敏），附 `tests/eval-extract.test.cjs`
+
+### Changed
+- **plan-launch**：风险 → 合规 → 协作 → 敏捷交付 → 验收 → 上线；合规按适用性执行，未通过或未验证的核心验收标准是上线阻塞项；依赖预检同步为 6 个技能
+- **瘦身**：22 个超过 300 行的 SKILL.md 把模板、话术、示例原文搬进 `references/`，规则留在主文件；删除 v1/v2 宣传对比表。脚本核对删除行均可在 references 找到，主文件引用的 178 个 references 文件全部存在
+- **pm-selfcheck**：超长阈值 600 → 300 行，与 CLAUDE.md 一致
+- 路由（根入口、start-super-pm、routing-card）、INDEX、README、llms.txt 同步三项新能力与新的上线链路
+
+### Fixed
+- **pm-market**：访问日期不能用发布日期代替，不写“同上”，仅看搜索摘要的需标注
+- **pm-compliance**：不用官方时限自行换算剩余工作日、倒推能否赶上上线
+
+### Evals
+- 新增 5 个场景（事前验尸、SWOT、HTML 原型 2 轮、合规补问 2 轮、验收补证据 2 轮），场景 37 → 42。首轮 3/5，修复后定向复测通过，最新审阅 5/5；合计 40/42（`evals/results/2026-12-22-p1-upgrades/`）
+
+### Tests
+- `npm test` 161 → 171（新增 `skill-upgrades`、`eval-extract`）
+
 ## [2.11.1] - 2026-12-22
 
 ### Added
