@@ -1,7 +1,8 @@
 ---
 name: pm-market
 description: |
-  Use when: 需要了解市场格局与竞争态势、收集行业数据、分析竞品优劣势、评估市场机会
+  触发词：市场分析、市场格局、行业数据、竞品优劣势、市场机会、SWOT、PESTEL、宏观环境分析、波特五力、五力模型、行业竞争结构。
+  Use when: 需要了解市场格局与竞争态势、收集行业数据、分析竞品优劣势、评估市场机会，或用 SWOT / PESTEL / 波特五力做结构化分析
   Do NOT use when: 市场已有充分内部调研数据、仅需简单规模估算无需深度分析
 allowed-tools:
   - Read
@@ -50,7 +51,6 @@ fi
 
 ## 执行流程
 
-
 ### 步骤 1: 读取前置数据（主 agent）
 
 **如果有需求调研报告**：
@@ -80,8 +80,18 @@ fi
 > C) 用户需求与行为
 > D) 行业政策与风险
 > E) 全部分析（推荐但耗时较长）
+> F) 战略框架分析（SWOT / PESTEL / 波特五力，可多选）
+> G) 其他（请手动输入）
 
-用户选择后，记录到变量 `MARKET_FOCUS`
+用户选择后，记录到变量 `MARKET_FOCUS`。用户一开始就点名了框架（如“做个 SWOT”）时，直接按 F 处理，不再问这一题。
+
+**选 F（战略框架）时**：读取 `references/strategy-frameworks.md`，按其中的模板和规则执行，并遵守：
+
+1. 每条外部因素（机会、威胁、政策、经济、技术、五力中的各方力量）都要**各自**写出处链接和**访问日期**（本次实际打开过的页面才写访问日期；只看过搜索结果的标“仅搜索摘要，未读原文”）；文章发布日期另写“发布于”，不能代替访问日期；不得写“同上”“同上几篇”。没有来源的写“推断，待核实”，不得当作事实。
+2. 优势、劣势只来自用户提供的信息或已有产物（注明来源），不替用户的产品编优势。
+3. 政策与法规类因素必须联网核实现行状态；核实不了的只写方向，不写条款号和日期。
+4. 框架只是整理工具：结尾必须写出“所以呢”——对本产品最重要的 2-3 条结论和对应的下一步，结论是建议，由用户决定。
+5. 只做用户选的框架，不一次把三个都做满；三个都选时，先做对当前决策最有用的一个，再问是否继续。
 
 ---
 
@@ -94,111 +104,7 @@ fi
 
 ---
 
-#### 3.1 构建搜索任务清单
-
-根据用户选择，构建任务清单：
-
-**如果选择"市场规模"**：
-```json
-[
-  {
-    "task_id": "market_size",
-    "keywords": ["{行业赛道} 市场规模 2025", "{行业赛道} 增长趋势"],
-    "domains": ["iresearch.cn", "analysys.cn", "iimedia.cn"]
-  }
-]
-```
-
-**如果选择"竞品分析"**：
-```json
-[
-  {
-    "task_id": "competitor_analysis",
-    "keywords": ["{行业赛道} 竞品分析", "{行业赛道} 主要玩家"],
-    "domains": ["36kr.com", "huxiu.com", "qimai.cn"]
-  }
-]
-```
-
-**如果选择"全部"**：
-```json
-[
-  {
-    "task_id": "market_size",
-    "keywords": ["{行业赛道} 市场规模"],
-    "domains": ["iresearch.cn", "analysys.cn"]
-  },
-  {
-    "task_id": "competitor_analysis",
-    "keywords": ["{行业赛道} 竞品"],
-    "domains": ["36kr.com", "huxiu.com"]
-  },
-  {
-    "task_id": "user_behavior",
-    "keywords": ["{目标用户} 消费行为"],
-    "domains": ["questmobile.com.cn"]
-  }
-]
-```
-
----
-
-#### 3.2 使用 Agent 工具派发 subagent
-
-**单个任务**：
-
-使用 Agent 工具：
-
-```
-Tool: Agent
-Parameters:
-  subagent_type: "general-purpose"
-  description: "市场调研-{task_id}"
-  prompt: |
-    你是一个市场调研专家。请执行以下任务：
-
-    **任务 ID**: {task_id}
-    **产品名称**: {产品名称}
-    **行业赛道**: {行业赛道}
-    **搜索关键词**: {keywords}
-    **目标数据源**: {domains}
-
-    **要求**：
-    1. 搜索工具优先级：首选 AnySearch（Bash 调用 `anysearch_cli.py（先定位：检查 ~/.claude/skills/anysearch/scripts/ ~/.opencode/skills/anysearch/scripts/ ~/.openclaw/skills/anysearch/scripts/ ~/.cursor/skills/anysearch/scripts/ ~/.anysearch/scripts/ 或 which anysearch_cli.py，找到后 python3 <路径>）`search "查询词" --max_results 5 --domain finance --sub_domain finance.cn_stock），失败降级到 Exa MCP（mcp__exa__web_search_exa），最后才用 WebSearch。使用 WebSearch 时标注「⚠️ 降级模式」
-    2. 搜索每个关键词
-    3. 优先搜索目标数据源
-    4. 提取关键数据（市场规模、增长率、主要玩家等）
-    5. 返回结构化的 JSON 结果
-
-    **输出格式**：
-    ```json
-    {
-      "task_id": "{task_id}",
-      "findings": [
-        {
-          "title": "数据标题",
-          "source": "数据来源",
-          "value": "数据值",
-          "date": "数据日期"
-        }
-      ],
-      "summary": "关键发现总结"
-    }
-    ```
-```
-
-**多个任务（并行优化）**：
-
-同时派发多个 subagent：
-
-```
-# 并行派发 3 个 subagent
-Agent 1: 市场规模调研
-Agent 2: 竞品分析
-Agent 3: 用户行为分析
-```
-
-**主 agent 等待所有 subagent 完成**，然后收集结果。
+进入本步骤时读取 `references/subagent-tasks.md`：按用户在步骤 2 的选择构建任务清单，再用 Agent 工具派发 subagent（任务 JSON 与派发提示词都在其中）。每个 subagent 返回的事实都要带来源和日期。
 
 ---
 
@@ -250,59 +156,6 @@ Agent 3: 用户行为分析
 
 ---
 
-## 对比：优化前 vs 优化后
-
-### 优化前（pm-market v1）
-
-```
-主 agent 执行流程：
-1. 询问用户（10 tokens）
-2. 执行搜索1（500 tokens 结果）
-3. 执行搜索2（500 tokens 结果）
-4. 执行搜索3（500 tokens 结果）
-5. 整理结果（200 tokens）
-6. 生成报告（100 tokens）
-
-总计：1810 tokens
-耗时：串行执行，约 3-5 分钟
-```
-
-### 优化后（pm-market-v2）
-
-```
-主 agent 执行流程：
-1. 询问用户（10 tokens）
-2. 派发 subagent（20 tokens）
-   └─ Subagent 执行搜索（不占用主 agent 上下文）
-3. 接收结果（100 tokens 结构化数据）
-4. 整合报告（100 tokens）
-
-总计：230 tokens
-耗时：并行执行，约 1-2 分钟
-效率提升：87% token 节省，2.5x 速度提升
-```
-
----
-
-## 关键优化点
-
-### 1. 上下文节省
-- ✅ 搜索结果不占用主 agent 上下文
-- ✅ 主 agent 只处理结构化结果
-- ✅ Token 使用减少 70-90%
-
-### 2. 执行效率
-- ✅ 多个搜索任务并行执行
-- ✅ 总耗时减少 50-70%
-- ✅ 用户体验显著提升
-
-### 3. 可维护性
-- ✅ 主 agent 逻辑清晰，聚焦决策
-- ✅ Subagent 职责单一，易于测试
-- ✅ 代码结构更清晰
-
----
-
 ## 注意事项
 
 ### 何时使用 subagent
@@ -327,34 +180,7 @@ Agent 3: 用户行为分析
 
 ---
 
-## 版本说明
-
-**v2.0.0** - Subagent 架构重构
-- 新增 Agent 工具支持
-- 搜索任务并行化
-- 主 agent 上下文优化
-- 效率提升 2.5x
-
-**v1.0.0** - 初始版本
-- 基础市场调研功能
-
----
-
-## 输出质量对比
-
-**✅ Good 示例**：
-```
-- 有数据引用：「根据 Q4 数据，留存率从 35% 降至 28%」
-- 有验证来源：「数据来源：Google Analytics, 2025-12-01」
-- 有明确建议：「建议将新手引导步骤从 5 步减少至 3 步」
-```
-
-**❌ Bad 示例**：
-```
-- 模糊结论：「数据表明留存率有所下降」
-- 无来源：「根据经验，这个功能很重要」
-- 没有行动建议：「留存是个问题」
-```
+版本对比、版本说明与输出好坏示例见 `references/history-and-examples.md`。
 
 ---
 

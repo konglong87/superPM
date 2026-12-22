@@ -30,8 +30,10 @@
     ],
     "plan-launch": [
       "pm-risk",
+      "pm-compliance",
       "pm-cross",
       "pm-agile",
+      "pm-acceptance",
       "pm-release"
     ],
     "validate-idea": [

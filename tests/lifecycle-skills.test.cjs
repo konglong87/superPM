@@ -147,6 +147,7 @@ test('pm-compliance is a checklist that must be verified online, not legal advic
   assert.match(text, /仅搜索摘要，未读原文/);
   assert.match(text, /只有本次实际尝试过、确实失败的访问才能写“打不开 \/ 被拦截”/);
   assert.match(text, /“与参考清单一致”只能针对本次核实过的事项说/);
+  assert.match(text, /不要用官方时限自行换算剩余工作日、倒推“来不来得及”/);
   assert.match(text, /在聊天里直接回复时也一样，首尾各写一次/);
   assert.match(text, /计划上线日期/);
   const ref = read(`${skills['pm-compliance'].dir}/references/compliance-checklist.md`);

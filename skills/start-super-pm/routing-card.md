@@ -42,7 +42,7 @@
 | 竞品监控/竞品月报/竞品情报 | /pm-competitor | 持续追踪竞品动态与异动 |
 | 用户访谈/访谈提纲 | /pm-interview | 一手定性研究设计与执行 |
 | 行业数据/市场规模 | /pm-search --type=data | |
-| 市场/行业综合分析 | /pm-market | |
+| 市场/行业综合分析、SWOT/PESTEL/波特五力 | /pm-market | 框架分析每条外部因素带来源和日期 |
 | 审核报告结论的数据来源、日期与支持关系 | /pm-evidence-audit | 区别于 /pm-prd-review 的文档完整性评审 |
 | 需求细化/明确边界 | /pm-clarify | |
 | 最危险的假设/低成本验证/假门测试 | /pm-assumption | 开发前；需求调研本身走 /pm-demand，上线后对照实验走 /pm-abtest |
@@ -53,7 +53,7 @@
 | 写PRD/需求文档 | /pm-docs | 需前置：头脑风暴方案或需求调研报告 |
 | AI/大模型功能的 PRD、评测集、幻觉与上线门槛 | /pm-ai-prd | 仅限 AI/LLM 功能；普通（非 AI）功能 PRD 仍走 /pm-docs；无真实评测数据时阈值只写“建议值，待基线测试校准” |
 | 写BRD/商业需求文档 | /pm-docs | 需前置：需求调研报告或市场分析报告 |
-| 原型设计 | /pm-proto | 需前置：PRD |
+| 原型设计、可点击 HTML 原型 | /pm-proto | 需前置：PRD；HTML 原型为自包含单文件、标注“原型” |
 | 品牌动效/动画/logo动画/splash/loading动画/hover动效/微交互 | /pm-brand-motion | |
 | 技术对接 | /pm-tech | 需前置：PRD |
 | 功能拆解 | /pm-feature | |
@@ -74,7 +74,7 @@
 | 上市策略/GTM/首发市场/渠道策略 | /pm-gtm | 市场侧上市；技术发版走 /pm-release |
 | 敏捷管理 | /pm-agile | |
 | 跨部门协作 | /pm-cross | 部门间职责与流程；与上级/特定干系人的沟通与汇报走 /pm-stakeholder |
-| 风险管控 | /pm-risk | |
+| 风险管控、事前验尸/pre-mortem | /pm-risk | 事前验尸不编造概率，候选原因注明依据 |
 | 上线方案 | /pm-release | 技术发版；市场侧上市走 /pm-gtm |
 | 需求变更 | /pm-change | |
 | 会议纪要/整理会议记录/会议行动项/会议议程 | /pm-meeting | 设计长期会议机制与 RACI 仍走 /pm-cross；纪要里的新需求/变更/风险只建议交给 /pm-pool、/pm-change、/pm-risk；缺失的负责人与截止时间写“待确认” |

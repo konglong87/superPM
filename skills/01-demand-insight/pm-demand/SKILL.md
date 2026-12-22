@@ -63,62 +63,8 @@ allowed-tools:
 
 ---
 
-**问题 1: 产品名称**
+进入步骤 1 时读取 `references/step-prompts.md`，按其中话术一次一问：产品名称（`PRODUCT_NAME`）、目标用户（`TARGET_USER`）、核心业务目标（`BUSINESS_GOAL`）、核心痛点（关键验证，问题 4）、行业赛道（`INDUSTRY`）。已提供的信息不重复问。问题 4 用户回答后，立即按下方痛点验证逻辑判断：
 
-使用 AskUserQuestion 询问：
-
-> 请问您的产品名称是什么？
->
-> 💡 提示：例如"每日优鲜"、"小红书"、"微信"
-
-用户输入后，记录到变量 `PRODUCT_NAME`
-
----
-
-**问题 2: 目标用户**
-
-> 目标用户是谁？
->
-> A) C端用户（个人消费者）
-> B) B端用户（企业客户）
-> C) 双边市场（平台模式）
-> D) 其他（请手动输入）
->
-> 💡 提示：选择后请进一步细化，如"25-35岁一线城市女性"、"中小型餐饮老板"
-
-用户回答后，记录到变量 `TARGET_USER`
-
----
-
-**问题 3: 核心业务目标**
-
-> 您希望达成的核心业务目标是什么？
->
-> A) 提升收入（如GMV、付费转化）
-> B) 提升用户规模（如DAU、MAU）
-> C) 提升用户留存（如复购率、日活）
-> D) 降低成本（如人力、运营成本）
-> E) 其他（请手动输入）
->
-> 💡 提示：目标应该可量化，如"3个月内GMV达到100万"
-
-用户回答后，记录到变量 `BUSINESS_GOAL`
-
----
-
-**问题 4: 核心痛点（关键验证）**
-
-> **关键问题**：用户现在面临的最大痛点是什么？
->
-> A) 效率低下（耗时太长、步骤太多）
-> B) 体验糟糕（难用、不友好）
-> C) 成本过高（太贵、负担重）
-> D) 无法解决（现有方案无法满足需求）
-> E) 其他（请手动输入）
->
-> 💡 提示：思考"用户为什么需要这个产品，而不是用竞品或维持现状？"
-
-用户回答后，AI 立即进行痛点强度判断：
 
 **痛点验证逻辑**：
 
@@ -147,19 +93,7 @@ C) 暂停，我需要更多信息
 
 ---
 
-**问题 5: 行业赛道**
-
-> 您的产品属于哪个行业赛道？
->
-> A) 电商零售（生鲜、服装、综合电商等）
-> B) 社交娱乐（社交、游戏、内容社区等）
-> C) 企业服务（SaaS、工具、B2B服务等）
-> D) 金融科技（支付、理财、保险等）
-> E) 其他（请手动输入）
->
-> 💡 提示：明确的赛道有助于后续市场分析
-
-记录到变量 `INDUSTRY`
+问题 5（行业赛道）话术见 `references/step-prompts.md`，用户回答后记录到变量 `INDUSTRY`。
 
 ---
 
@@ -204,38 +138,10 @@ AI 对每个需求提问：
 
 仅当用户要求联网/市场验证、当前环境支持且有明确可验证的问题时，才考虑并行验证。轻量讨论、禁止联网或资料已足够时跳过本节，并标注未做外部验证；不要为每个需求无条件派发 agent。
 
-使用 Agent 工具并行派发：
+使用 Agent 工具并行派发三个 subagent（竞品验证、用户声音验证、市场规模验证）；派发前读取 `references/subagent-prompts.md`，按其中的提示词模板填入变量。
 
-**Subagent 1 - 竞品验证**：
-```json
-{
-  "type": "general-purpose",
-  "prompt": "你是一个市场调研专家。请验证以下产品需求的竞品情况。\n\n产品名称: {PRODUCT_NAME}\n行业赛道: {INDUSTRY}\n核心痛点: {USER_PAIN_POINT}\n需求清单: {VERIFIED_REQUIREMENTS}\n\n搜索工具优先级（必须遵守）：\n1. 首选 AnySearch：先定位 anysearch_cli.py（检查 ~/.claude/skills/anysearch/scripts/ ~/.opencode/skills/anysearch/scripts/ ~/.openclaw/skills/anysearch/scripts/ ~/.cursor/skills/anysearch/scripts/ ~/.anysearch/scripts/ 或 which anysearch_cli.py），找到后 Bash 调用 python3 <路径> search \"查询词\" --max_results 5\n2. AnySearch 不可用 → 降级到 mcp__exa__web_search_exa\n3. Exa 不可用 → 降级到 WebSearch，并在输出中标注「⚠️ 降级模式」\n4. 使用 WebSearch 时在报告中标注「⚠️ 降级模式」\n\n搜索要求：\n1. 搜索该产品领域的竞品信息\n2. 搜索哪些竞品已经解决了类似痛点\n3. 提取竞品关键功能、用户规模、市场表现\n\n输出 JSON 格式：\n{\"dimension\":\"竞品验证\",\"findings\":[{\"competitor\":\"竞品名\",\"features\":\"功能描述\",\"market_position\":\"市场表现\"}]}"
-}
-```
-
-**Subagent 2 - 用户声音验证**：
-```json
-{
-  "type": "general-purpose",
-  "prompt": "你是一个用户研究员。请验证以下产品需求在用户侧的真实性。\n\n产品名称: {PRODUCT_NAME}\n目标用户: {TARGET_USER}\n核心痛点: {USER_PAIN_POINT}\n\n搜索工具优先级（必须遵守）：\n1. 首选 AnySearch：先定位 anysearch_cli.py（检查 ~/.claude/skills/anysearch/scripts/ ~/.opencode/skills/anysearch/scripts/ ~/.openclaw/skills/anysearch/scripts/ ~/.cursor/skills/anysearch/scripts/ ~/.anysearch/scripts/ 或 which anysearch_cli.py），找到后 Bash 调用 python3 <路径> search \"查询词\" --max_results 5\n2. AnySearch 不可用 → 降级到 mcp__exa__web_search_exa\n3. Exa 不可用 → 降级到 WebSearch，并在输出中标注「⚠️ 降级模式」\n4. 使用 WebSearch 时在报告中标注「⚠️ 降级模式」\n\n搜索要求：\n1. 搜索目标用户群体对相关痛点的讨论\n2. 搜索：site:zhihu.com OR site:xiaohongshu.com {核心痛点}\n3. 分析用户真实反馈，验证痛点真实性\n\n输出 JSON 格式：\n{\"dimension\":\"用户声音\",\"findings\":[{\"source\":\"来源\",\"quote\":\"用户原话\",\"pain_point\":\"对应痛点\"}]}"
-}
-```
-
-**Subagent 3 - 市场规模验证**：
-```json
-{
-  "type": "general-purpose",
-  "prompt": "你是一个行业分析师。请评估以下产品的市场机会。\n\n产品名称: {PRODUCT_NAME}\n行业赛道: {INDUSTRY}\n\n搜索工具优先级（必须遵守）：\n1. 首选 AnySearch：先定位 anysearch_cli.py（检查 ~/.claude/skills/anysearch/scripts/ ~/.opencode/skills/anysearch/scripts/ ~/.openclaw/skills/anysearch/scripts/ ~/.cursor/skills/anysearch/scripts/ ~/.anysearch/scripts/ 或 which anysearch_cli.py），找到后 Bash 调用 python3 <路径> search \"查询词\" --max_results 5 --domain finance --sub_domain finance.cn_stock\n2. AnySearch 不可用 → 降级到 mcp__exa__web_search_exa\n3. Exa 不可用 → 降级到 WebSearch，并在输出中标注「⚠️ 降级模式」\n4. 使用 WebSearch 时在报告中标注「⚠️ 降级模式」\n\n搜索要求：\n1. 搜索该行业市场规模数据\n2. 搜索：{INDUSTRY} 市场规模 2026\n3. 分析市场增长潜力\n\n输出 JSON 格式：\n{\"dimension\":\"市场规模\",\"findings\":[{\"metric\":\"指标\",\"value\":\"数据值\",\"source\":\"来源\"}]}"
-}
-```
 
 **等待所有 subagent 完成**，将结构化结果整合到需求调研报告中。
-
-**优化说明**：
-- 优化前（v1）：主 agent 串行搜索，搜索结果占用上下文
-- 优化后（v2）：subagent 并行搜索，主 agent 只处理结构化结果
-- 效率提升：搜索耗时从 ~3 分钟降至 ~1 分钟，Token 节省约 70%
 
 ---
 
@@ -243,57 +149,7 @@ AI 对每个需求提问：
 
 用户只要讨论时，在聊天中说明结论与未验证假设，跳过写入。正式报告需确认产出路径；已有文件需先确认覆盖/追加。确认后才创建 `docs/01-需求调研/`，使用 Write 工具创建 `docs/01-需求调研/需求调研报告.md`：
 
-```markdown
-# 需求调研报告
-
-## 一、产品基础信息
-
-- **产品名称**: {PRODUCT_NAME}
-- **目标用户**: {TARGET_USER}
-- **核心目标**: {BUSINESS_GOAL}
-- **行业赛道**: {INDUSTRY}
-- **生成时间**: {当前时间}
-- **调研工具**: super-pm
-
----
-
-## 二、核心痛点
-
-**用户痛点**: {USER_PAIN_POINT}
-
-**痛点强度**: {PAIN_INTENSITY} 星级
-
-**验证状态**: ✅ 已验证真实需求
-
-**验证理由**: 用户有明确痛点，愿意为解决方案付费/花时间
-
----
-
-## 三、初步需求清单
-
-| 序号 | 需求名称 | 验证状态 | 备注 |
-|------|----------|----------|------|
-| 1 | {需求1} | ✅ 真需求 | - |
-| 2 | {需求2} | ✅ 真需求 | - |
-| 3 | {需求3} | ⚠️ 需验证 | {原因} |
-| ... | ... | ... | ... |
-
----
-
-## 四、下一步建议
-
-建议执行：
-
-1. **/pm-brainstorm** - 头脑风暴，探索更多可能性（推荐）
-2. **/pm-clarify** - 需求细化，明确每个需求的细节
-3. **/pm-market** - 市场分析，了解行业与竞品
-
----
-
-**项目状态**: 需求调研完成
-**生成时间**: {时间戳}
-**生成工具**: super-pm
-```
+生成前读取 `references/output-template.md`，按其中模板写入（产品基础信息、核心痛点、初步需求清单、下一步建议）。
 
 ---
 

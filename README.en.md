@@ -138,7 +138,7 @@ Six chain commands guide multi-step PM processes. Existing relevant artifacts ma
 |---------|-------------|-------|
 | `/discover` | Product discovery | Market → Competitor → Demand → Priority |
 | `/write-prd` | Write PRD | Demand → Clarify → Priority → MVP → Docs |
-| `/plan-launch` | Launch planning | Risk → Cross-team → Agile → Release |
+| `/plan-launch` | Launch planning | Risk → Compliance → Cross-team → Agile → Acceptance → Release |
 | `/analyze-growth` | Growth analysis | AARRR → Report → Growth → Iteration |
 | `/define-strategy` | Product strategy | Position → Business Model → OKR → Roadmap |
 | `/validate-idea` | Idea validation | Brainstorm gate → Demand → Market → Priority → MVP |
@@ -188,7 +188,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | `/pm-deep-talk` | Deep decision dialogue — review goals, evidence, constraints, and trade-offs |
 | `/pm-demand` | Demand validation — systematic pain point analysis |
 | `/pm-clarify` | Requirement clarification — define details and edge cases |
-| `/pm-market` | Market analysis — competitive and industry research |
+| `/pm-market` | Market analysis — competitive and industry research, optional SWOT / PESTEL / Five Forces |
 | `/pm-search` | Online research — market/competitor/data/sentiment/compliance |
 | `/pm-priority` | Prioritization — RICE/KANO/MoSCoW models |
 | `/pm-mvp` | MVP scoping — minimum viable product definition |
@@ -203,7 +203,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | Skill | Description |
 |-------|-------------|
 | `/pm-docs` | Document generation (BRD/MRD/PRD) |
-| `/pm-proto` | Prototyping guidance |
+| `/pm-proto` | Prototyping guidance, plus a clickable self-contained HTML prototype |
 | `/pm-brand-motion` | Brand motion design with demo HTML |
 | `/pm-tech` | Technical feasibility analysis |
 | `/pm-feature` | Feature detail breakdown |
@@ -236,7 +236,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 |-------|-------------|
 | `/pm-agile` | Agile management |
 | `/pm-cross` | Cross-team collaboration |
-| `/pm-risk` | Risk management |
+| `/pm-risk` | Risk management, including a pre-mortem mode |
 | `/pm-release` | Launch execution plan |
 | `/pm-change` | Requirement change management |
 | `/pm-meeting` | Meeting agenda and minutes — decisions, action items, open questions; routes new needs, changes and risks onward |

@@ -21,6 +21,6 @@ bash "<当前 pm-selfcheck skill 的绝对目录>/scripts/selfcheck.sh"
 - 完整 Git 仓库/软链接：扫描包内技能和版本。
 - `npx skills add --copy` 扁平安装：仅检查该包预期技能名；缺少任一技能时以非零状态报告 `MISSING`，不会把单独安装当作全包健康。
 
-检查元数据（name、description、allowed-tools）和超长技能（>600 行）。把实际输出解释给用户；`MISSING` 和 `BAD_METADATA` 不能汇报为通过。单独复制此 skill 时提示安装完整技能包。不要在没有实际运行命令的情况下生成“健康报告”，也不要自动联网或改动业务项目。
+检查元数据（name、description、allowed-tools）和超长技能（>300 行，与 CLAUDE.md 的技能体量规范一致）。把实际输出解释给用户；`MISSING` 和 `BAD_METADATA` 不能汇报为通过。单独复制此 skill 时提示安装完整技能包。不要在没有实际运行命令的情况下生成“健康报告”，也不要自动联网或改动业务项目。
 
 需要升级时请另行调用 `/super-pm-upgrade`；本 skill 只读。

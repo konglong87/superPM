@@ -49,7 +49,7 @@ while IFS= read -r name; do
     BAD_META=$((BAD_META + 1))
   fi
   lines=$(wc -l < "$file" | tr -d ' ')
-  if (( lines > 600 )); then
+  if (( lines > 300 )); then
     printf 'OVERSIZED %s %s lines\n' "$name" "$lines"
     OVERSIZED=$((OVERSIZED + 1))
   fi
