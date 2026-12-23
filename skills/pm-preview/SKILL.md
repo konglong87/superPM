@@ -55,6 +55,13 @@ fi
 bash "<当前 pm-preview skill 所在目录>/scripts/start-preview.sh" --project-dir .
 ```
 
+**电脑上没有 Node.js 时会自动装好**：启动脚本会下载一份官方版本，放在 `~/.super-pm/` 里只给 super-pm 用，不需要管理员密码，也不改电脑设置。用户多半不懂技术，所以：
+
+- 启动前先看一眼：`command -v node` 没有结果时，先告诉用户一句“第一次用，我先自动准备一下，大概几分钟，只有这一次”，然后直接执行，不要让用户自己去装 Node.js，也不要讲 Node.js 是什么。
+- 首次启动把命令超时放宽到 10 分钟。
+- 输出 `node-setup-failed` 时，用大白话转述脚本给出的原因和办法（多半是网络问题，换个网络再试），并先把用户要看的文档内容直接在聊天里展示，不要让用户卡住。
+- 用户说不想装，就不启动预览，直接在聊天里展示文档。
+
 **说明**：
 - 服务器在随机高端口启动（49152-65535）
 - 使用 `--project-dir .` 将 session 持久化到 `.superpm/preview/`，服务器停止后文件保留；验收完毕后应删除不再需要的 session
@@ -111,7 +118,7 @@ bash "<当前 pm-preview skill 所在目录>/scripts/stop-preview.sh" .superpm/p
 | 侧边栏导航 | 按目录分组展示所有文档，支持折叠/展开 |
 | Markdown 渲染 | 浏览器端渲染，支持表格、代码块、流程图 |
 | 亮/暗主题 | 跟随操作系统主题自动切换 |
-| 零依赖 | 仅使用 Node.js 内置模块，无需 npm install |
+| 不用自己装东西 | 缺少 Node.js 时自动准备好，无需 npm install |
 | 自动清理 | 30 分钟无活动自动停止，/tmp 下临时文件自动删除 |
 
 ---
@@ -120,7 +127,7 @@ bash "<当前 pm-preview skill 所在目录>/scripts/stop-preview.sh" .superpm/p
 
 1. **首次使用**：确保 `docs/` 目录下有至少一个 .md 文件
 2. **浏览器兼容**：需要支持 WebSocket 的现代浏览器（Chrome/Firefox/Safari/Edge）
-3. **网络要求**：Markdown 渲染和 HTML 清理库随 skill 本地提供，预览不依赖 CDN；需要本地 Node.js
+3. **网络要求**：Markdown 渲染和 HTML 清理库随 skill 本地提供，预览不依赖 CDN；只有首次自动准备 Node.js 时需要联网
 4. **端口冲突**：如果随机端口被占用，服务器会自动使用其他端口
 5. **多会话**：每次启动创建独立 session，可同时运行多个预览实例
 

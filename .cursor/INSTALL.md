@@ -231,7 +231,7 @@ Cursor discovers skills from these locations:
 
 ## Skill Catalog
 
-Super-PM has 50 functional/tool skills plus six installable workflow skills (56 discoverable entries). See [`skills/INDEX.md`](../skills/INDEX.md) for the maintained catalog. The core uses Markdown; optional `/pm-preview` needs local Node.js but no CDN or `npm install`.
+Super-PM has 60 functional/tool skills plus six installable workflow skills (66 discoverable entries). See [`skills/INDEX.md`](../skills/INDEX.md) for the maintained catalog. The core uses Markdown; optional `/pm-preview` sets up its own Node.js on first use if none is found, and needs no CDN or `npm install`.
 
 ## Typical Workflow
 

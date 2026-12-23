@@ -106,3 +106,66 @@ test('the preview vendors its renderer and sanitizer', async () => {
   assert.match(html, /vendor\/purify\.min\.js/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net/);
 });
+
+// 自动准备 Node：不联网测试。用假的 curl 冒充下载，把最低版本改成不可能满足，模拟没装 Node 的电脑
+const { spawnSync } = require('node:child_process');
+const ensureScript = path.resolve(__dirname, '../skills/pm-preview/scripts/ensure-node.sh');
+
+function withoutNode(run) {
+  const box = fs.mkdtempSync(path.join(os.tmpdir(), 'ensure-node-'));
+  try {
+    const dir = path.join(box, 'scripts');
+    fs.cpSync(path.dirname(ensureScript), dir, { recursive: true });
+    const copy = path.join(dir, 'ensure-node.sh');
+    fs.writeFileSync(copy, fs.readFileSync(copy, 'utf8').replace('min=18', 'min=999').replace('min=20', 'min=999'));
+    fs.mkdirSync(path.join(box, 'bin'));
+    fs.mkdirSync(path.join(box, 'home'));
+    fs.writeFileSync(path.join(box, 'bin/curl'), '#!/bin/bash\necho "$@" >> "$HOME/../calls"\nwhile [ $# -gt 0 ]; do [ "$1" = -o ] && echo tampered > "$2"; shift; done\n', { mode: 0o755 });
+    const env = { ...process.env, HOME: path.join(box, 'home'), PATH: `${path.join(box, 'bin')}:${process.env.PATH}` };
+    run({ box, dir, copy, env, calls: () => (fs.existsSync(path.join(box, 'calls')) ? fs.readFileSync(path.join(box, 'calls'), 'utf8') : '') });
+  } finally {
+    fs.rmSync(box, { recursive: true, force: true });
+  }
+}
+
+test('an existing Node is used as is, without downloading', () => {
+  withoutNode(({ env, calls }) => {
+    const run = spawnSync('bash', [ensureScript], { env, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout.trim(), /node$/);
+    assert.equal(calls(), '');
+  });
+});
+
+test('a download that fails the pinned checksum is never installed', () => {
+  withoutNode(({ copy, env, box, calls }) => {
+    const run = spawnSync('bash', [copy], { env, encoding: 'utf8' });
+    assert.notEqual(run.status, 0);
+    assert.equal(run.stdout, '');
+    assert.match(run.stderr, /核对不上，已丢弃/);
+    assert.match(calls(), /nodejs\.org[\s\S]*npmmirror\.com/, 'official site first, then the mirror');
+    assert.deepEqual(fs.readdirSync(path.join(box, 'home/.super-pm')), [], 'nothing may be left behind');
+  });
+});
+
+test('the launcher explains a failed setup instead of a vague timeout', () => {
+  withoutNode(({ dir, env, box }) => {
+    const run = spawnSync('bash', [path.join(dir, 'start-preview.sh'), '--project-dir', box], { env, encoding: 'utf8' });
+    assert.equal(run.status, 1);
+    assert.equal(JSON.parse(run.stdout).error, 'node-setup-failed');
+    assert.match(run.stderr, /换个网络再试/);
+  });
+});
+
+test('every supported platform pins a full SHA-256', () => {
+  const pins = [...fs.readFileSync(ensureScript, 'utf8').matchAll(/file="([^"]+)";\s+sha="([0-9a-f]{64})"/g)];
+  assert.equal(new Set(pins.map(p => p[1])).size, 6);
+  assert.equal(new Set(pins.map(p => p[2])).size, 6);
+});
+
+test('variables next to Chinese text are braced, or macOS bash 3.2 drops them', () => {
+  const dir = path.dirname(ensureScript);
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.sh'))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, file), 'utf8'), /\$\w+[^\x00-\x7f]/, file);
+  }
+});

@@ -2,6 +2,7 @@
 # Start the preview server and output connection info
 # Usage: start-preview.sh [--project-dir <path>] [--host <bind-host>] [--url-host <display-host>] [--foreground] [--background]
 #
+# Installs a private copy of Node.js on first use if none is found (see ensure-node.sh).
 # Starts a zero-dependency HTTP + WebSocket server on a random high port.
 # Monitors the docs/ directory for .md file changes and pushes live reloads
 # to connected browsers via WebSocket.
@@ -75,6 +76,12 @@ if [[ "$FOREGROUND" != "true" && "$FORCE_BACKGROUND" != "true" ]]; then
   fi
 fi
 
+# Find Node.js, or install a private copy so users never have to
+if ! NODE_BIN="$(bash "$SCRIPT_DIR/ensure-node.sh")"; then
+  echo '{"error": "node-setup-failed", "message": "预览需要的运行环境没装成功，原因见上面的提示"}'
+  exit 1
+fi
+
 # Generate unique session directory
 SESSION_ID="$$-$(date +%s)"
 
@@ -114,12 +121,12 @@ fi
 # Foreground mode for environments that reap detached/background processes.
 if [[ "$FOREGROUND" == "true" ]]; then
   echo "$$" > "$PID_FILE"
-  env PREVIEW_DIR="$SESSION_DIR" PREVIEW_DOCS_DIR="$DOCS_DIR" PREVIEW_HOST="$BIND_HOST" PREVIEW_URL_HOST="$URL_HOST" PREVIEW_OWNER_PID="$OWNER_PID" node preview-server.cjs
+  env PREVIEW_DIR="$SESSION_DIR" PREVIEW_DOCS_DIR="$DOCS_DIR" PREVIEW_HOST="$BIND_HOST" PREVIEW_URL_HOST="$URL_HOST" PREVIEW_OWNER_PID="$OWNER_PID" "$NODE_BIN" preview-server.cjs
   exit $?
 fi
 
 # Start server in background, capturing output to log file
-nohup env PREVIEW_DIR="$SESSION_DIR" PREVIEW_DOCS_DIR="$DOCS_DIR" PREVIEW_HOST="$BIND_HOST" PREVIEW_URL_HOST="$URL_HOST" PREVIEW_OWNER_PID="$OWNER_PID" node preview-server.cjs > "$LOG_FILE" 2>&1 &
+nohup env PREVIEW_DIR="$SESSION_DIR" PREVIEW_DOCS_DIR="$DOCS_DIR" PREVIEW_HOST="$BIND_HOST" PREVIEW_URL_HOST="$URL_HOST" PREVIEW_OWNER_PID="$OWNER_PID" "$NODE_BIN" preview-server.cjs > "$LOG_FILE" 2>&1 &
 SERVER_PID=$!
 disown "$SERVER_PID" 2>/dev/null
 echo "$SERVER_PID" > "$PID_FILE"
