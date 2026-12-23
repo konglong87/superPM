@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.0] - 2026-12-23
+
+### Added
+- **pm-preview 自动准备 Node.js**（`scripts/ensure-node.sh`）：优先用电脑上已有的（18 以上，Linux 20 以上），没有才下载官方 v24.24.0 到 `~/.super-pm/`。固定 6 个平台的官方 SHA-256，nodejs.org 不通时换 npmmirror.com，不需要管理员权限，不改 PATH。失败时输出 `node-setup-failed` 和中文原因
+
+### Changed
+- **README 中英文重写**：按模块折叠，重要部分默认展开；新增四个模块的真实产出截图和实时预览动图
+- **pm-preview**：首次使用先用一句话告知再自动准备；装不上时在聊天里直接展示文档
+
+### Fixed
+- Codex、Cursor、OpenCode 安装指南中过期的预览说明和技能数量
+
+### Tests
+- `npm test` 179 → 187（自动准备 Node、README 技能清单与链接、折叠结构）
+
 ## [2.13.0] - 2026-12-23
 
 ### Added
