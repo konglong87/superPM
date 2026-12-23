@@ -75,7 +75,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME}" \
-            --generate-notes \
-            "${{ steps.meta.outputs.name }}.zip"
+          ZIP="${{ steps.meta.outputs.name }}.zip"
+          NOTES="releases/${GITHUB_REF_NAME}.md"
+          # Release 可能已被手动创建：此时只补传 zip，不报“已存在”
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$ZIP" --clobber
+          elif [ -f "$NOTES" ]; then
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file "$NOTES" "$ZIP"
+          else
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --generate-notes "$ZIP"
+          fi
