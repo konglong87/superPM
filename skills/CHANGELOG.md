@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.13.0] - 2026-12-23
+
+### Added
+- **pm-proto 评审版原型（步骤 6c）**：单文件原型 + 可收起的需求说明（`references/html-prototype-review.md`）。标注绑定 PRD 编号、出处与已确认 / 待确认；状态切换在原型外；批注可复制回对话；生成前先列出 PRD 已写 / 未写的状态。与用户测试版分开
+- `workflow-contract.json` 新增 `handoffLabels`（交接字段的中文说法）
+
+### Changed
+- 交接字段名只在内部使用，回复用户改用中文说法（13 个核心技能、根入口、start-super-pm、routing-card）
+- 91 处选择题补上“其他（请手动输入）”，固定等级与数据列表除外
+- **pm-acceptance**：可按评审版标注的编号查规则，但以 PRD 为准，“待确认”的标注不能当验收标准
+
+### Fixed
+- **发版 CI**：Release 已存在时补传 zip，不再因重名失败；新建时使用 `releases/<tag>.md`。已补传 v2.11.0、v2.11.1、v2.12.0 的 zip
+- **pm-risk 事前验尸**：大象中的推断必须标“推断，待确认”
+- pm-agile、pm-user-story、pm-growth 中 4 个文件未闭合的代码块
+
+### Evals
+- 新增 `risk-premortem-multiturn`（技能组 7/7，对照组不计路由 2/6，修复后复测 7/7）与 `proto-review-annotated`（8/8），场景 42 → 44，合计 42/44
+
+### Tests
+- `npm test` 171 → 179（新增 `proto-review`）
+
 ## [2.12.0] - 2026-12-22
 
 ### Added
