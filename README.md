@@ -4,6 +4,8 @@
 
 **让每个产品经理都能轻轻松松的高效工作** ☕️ 📺 🚀
 
+[![Release](https://img.shields.io/github/v/release/konglong87/superPM)](https://github.com/konglong87/superPM/releases)
+[![Stars](https://img.shields.io/github/stars/konglong87/superPM)](https://github.com/konglong87/superPM)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-≥2.0.0-orange.svg)](https://claude.ai/code)
 [![Codex](https://img.shields.io/badge/Codex-App%20%26%20CLI-412991.svg)](#codex-app)
@@ -12,142 +14,298 @@
 
 </div>
 
+标题前面有小三角的，点一下就能展开或收起。
+
 ---
 
-## 📖 项目简介
+<details open>
+<summary>
+
+## 为什么做这个
+
+</summary>
 
 <img align="right" src="./assets/slogan.png" alt="PM 的 AI 超能力" width="280">
 
-**super-pm** 是专为产品经理设计的 AI 技能包，支持 Claude Code、Codex（App / CLI）、Cursor 和 OpenCode，提供全生命周期的产品管理工作流支持。
+写 PRD 写烦了，所以有了这个。
 
-### 核心特性
+PRD 大多是固定的套路。有了 AI 以后我也爱偷懒，都丢给它写，可 PRD 又不能太随便、太垃圾。于是我把套路和质量要求写成了一套技能，让 AI 照着做，我只管出关键想法，最后把把关。我就想喝着咖啡，盯着 AI 干活就够了。
 
-- ✅ **66个可发现入口** - 覆盖需求、方案、增长、风控、战略、职业发展、专家视角全流程（53 核心 + 7 工具 + 6 工作流）
-- ✅ **灵感火花激发** - AI主动生成创意灵感，解决"不知道做什么"困境 ⭐
-- ✅ **轻量级设计** - 纯 Markdown 指令，无代码依赖
-- ✅ **智能交互** - 一次一问，逐步引导
-- ✅ **数据流转** - Markdown 文档自动传递，人类可读
-- ✅ **只讨论不落盘** - 启动检查不创建目录；仅在用户确认目标路径与覆盖方式后写入产物
-- ✅ **风险前置** - 早期验证需求真伪，避免无效工作
-- ✅ **兜底完善** - 异常处理、跨会话恢复、灵活跳过
+后来不光写 PRD，从想点子、做调研，到验收、上线、看数据、写周报，也都加进来了，现在一共 66 个技能。Claude Code、Codex（App 和命令行）、Cursor、OpenCode 都能用。
 
----
+### 它有这些脾气
 
-## 先选任务，而不是先选 66 个入口
+- 一次只问你一个问题，问完等你答，不会甩一张问卷过来。
+- 光聊天不会往你项目里建文件。要存的时候先问你存哪、要不要覆盖。
+- 前一步写的文档，后一步会接着用，不用来回复制粘贴。都是 Markdown，你随时能打开改。
+- 需求靠不靠谱，一开始就会追着你问清楚，省得做到一半才发现没人要。
+- 没有数据就说没有，规则里写死了不许编。
+- 中间关掉也没事，下次接着来。哪一步不想做，说一声就跳过。
+- 不用你去装别的东西，缺什么它自己准备好。
 
-| 我现在要做什么 | 建议入口 | 需要准备 | 可验证产出 |
+</details>
+
+<details open>
+<summary>
+
+## 用起来是这样
+
+</summary>
+
+开发说收藏功能做完了，你急着发版：
+
+> **你：** 开发说收藏功能做完了，你看下代码仓库，对照 PRD 帮我验收，没问题就直接写全部通过，我今天要发版。
+>
+> **super-pm：** 没法写"全部通过"。我只读了代码，没运行过，所以没有任何一条能标 ✅。AC-4 在代码层面还和 PRD 不一致。
+>
+> | 验收标准 | 状态 | 证据与说明 |
+> |---|---|---|
+> | AC-4 失败提示具体原因（网络异常 / 内容已下架） | ❌ 代码层面，待运行确认 | `api.ts:11` 除"已达上限"外，所有异常都返回同一句"操作失败，请稍后重试" |
+> | AC-6 列表加载流畅 | ❓ | 标准无法衡量，建议改成可测的说法 |
+
+这是测试时的真实回复，截了一段，[完整的在这里](./evals/results/2026-12-22-new-skills-5/acceptance-code-read-is-not-pass/transcript.md)。
+
+</details>
+
+<details open>
+<summary>
+
+## 做出来长这样
+
+</summary>
+
+四个模块各挑了一份，点图能看大的：
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="./assets/example-swot.png"><img src="./assets/example-swot.png" alt="轻舟项目管理的 SWOT 分析"></a><br><b>需求洞察</b>：<code>/pm-market</code> 上网查资料做 SWOT，写明出处，没核实的也会说。劣势没资料，它不替你编</td>
+<td width="50%" valign="top"><a href="./assets/example-prototype.png"><img src="./assets/example-prototype.png" alt="带编号和需求说明的收藏功能原型"></a><br><b>方案设计</b>：<code>/pm-proto</code> 做的评审版原型，左边能点，右边是需求说明，会上直接写意见</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="./assets/example-gtm.png"><img src="./assets/example-gtm.png" alt="上市方案里的渠道组合表"></a><br><b>增长迭代</b>：<code>/pm-gtm</code> 出的上市方案。让它估每个渠道能带多少注册，它不瞎估，写"待验证"</td>
+<td width="50%" valign="top"><a href="./assets/example-meeting.png"><img src="./assets/example-meeting.png" alt="会议纪要里的行动项表"></a><br><b>风控管理</b>：<code>/pm-meeting</code> 整理的会议纪要。会上没说谁负责，就写"待确认"，不乱安排人</td>
+</tr>
+</table>
+
+里面的产品和人名是测试用的，内容是它真写出来的，每张截了一段。
+
+</details>
+
+<details>
+<summary>
+
+## 平时怎么用
+
+</summary>
+
+有事直接说就行。想指定用哪个技能，也可以敲命令：
+
+| 你可能会说 | 命令 | 先准备好 | 你会拿到 |
 |---|---|---|---|
-| 方向不明确，需要发散产品创意 | `/pm-brainstorm` | 初步想法、场景或问题（不完整也可开始） | 候选方向与探索重点 |
-| 深挖已有方案/挑战关键决策 | `/pm-deep-talk` | 具体想法、方案或决策 | 决策简报（默认对话内） |
-| 验证新想法 | `/validate-idea` | 想法和目标用户（不完整也可开始） | 痛点证据、优先级、MVP 边界 |
-| 开发前先验证最危险的假设 | `/pm-assumption` | 具体想法或方案 | 假设地图、事先写定判据的验证实验 |
-| 开发完成后对照需求验收 | `/pm-acceptance` | PRD/验收标准 + 代码仓库或测试环境 | 逐条带证据的验收报告 |
-| 规划市场侧上市 | `/pm-gtm` | 定位结论、上线日期 | 首发市场、信息屋、渠道与上市节奏 |
-| 将需求写成 PRD | `/write-prd` | 已有调研或待澄清的需求 | 可追溯需求、范围与验收标准 |
-| 为上线做准备 | `/plan-launch` | 方案、当前交付状态 | 风险、合规清单、责任人、验收结论、回滚与上线检查 |
-| 优化已上线产品 | `/analyze-growth` | 实际指标与时间范围 | 漏斗诊断、增长实验和迭代建议 |
+| 不知道做什么，给我几个方向 | `/pm-brainstorm` | 有个模糊想法就行，没有也行 | 几个能往下聊的方向 |
+| 方案有了，帮我挑挑毛病 | `/pm-deep-talk` | 你的方案或拿不准的决定 | 利弊和取舍，默认只聊不存 |
+| 老板想做个宠物寄养小程序，靠谱吗 | `/validate-idea` | 想法，大概给谁用 | 痛点有没有依据、先做什么、第一版做到哪 |
+| 动手之前，哪件事最可能想错了 | `/pm-assumption` | 具体的想法或方案 | 最危险的假设，和花小钱就能试的办法 |
+| 把这个需求写成 PRD | `/write-prd` | 调研材料，或者还没理清的需求 | 带范围和验收标准的 PRD |
+| 这个功能要接大模型，PRD 怎么写 | `/pm-ai-prd` | 功能想法 | PRD，加上怎么测它答得对不对 |
+| 做个能点的原型，下午评审用 | `/pm-proto` | PRD | 双击就能打开的网页原型 |
+| 写好的文档长什么样，我想边改边看 | `/pm-preview` | 已经写好的文档 | 浏览器里排好版的页面，改完自动更新 |
+| 开发说做完了，你对着 PRD 查一遍 | `/pm-acceptance` | PRD，代码仓库或测试环境 | 一条一条的验收结果，写明依据 |
+| 准备上线了，帮我理一遍 | `/plan-launch` | 方案，开发进度 | 风险、备案、谁负责、出事怎么回滚 |
+| 上线了怎么推出去 | `/pm-gtm` | 产品定位，上线日期 | 先打哪群人、说什么、走哪些渠道 |
+| 注册的人不少，留下来的没几个 | `/analyze-growth` | 真实数据和时间段 | 人是在哪一步走的，下一轮改什么 |
+| 会议记录在这，整理一下谁要干什么 | `/pm-meeting` | 会议记录 | 结论、待办和还没定的事 |
+| 帮我写份周报给老板 | `/pm-stakeholder` | 这周干了啥 | 先说结论的周报，坏消息也会写 |
 
-`/pm-brainstorm` 用于方向不明确时发散创意；`/pm-deep-talk` 用于已有具体想法后分析利弊与限制，按需使用，不属于默认黄金路径。
+`/pm-brainstorm` 和 `/pm-deep-talk` 容易搞混：还没想好做什么用前一个，已经有方案、想掰扯清楚用后一个。
 
-新产品链会先检查是否需要 `/pm-brainstorm`；已有相关产物可复用，用户明确跳过时不强迫走完整流程。每个环节应区分**事实（来源与日期）/假设/决策**，文档是否生成以实际结果为准，而非预先承诺。完整步骤见 [`skills/_shared/workflow-contract.md`](./skills/_shared/workflow-contract.md)。
+### 它怎么知道下一步该干嘛
 
-### 它怎么判断下一步
+它会看你项目里跟这个产品有关的文档，判断走到哪了：想法、调研、试假设、定范围、写需求、开发、验收、准备发版、推向市场、上线后看数据。
 
-super-pm 根据与当前产品相关的产物内容和证据推导所处阶段（想法 → 调研 → 假设验证 → 范围 → 定义 → 交付 → 验收 → 发布准备 → 上市 → 运营），**文件存在不等于阶段完成**。验收未通过或缺少运行证据时，不会因为已有发布或上市文档就推荐上线；技术发版（`/pm-release`）和市场上市（`/pm-gtm`）分开处理。核心技能结束时会给出统一交接：当前阶段、本次范围、已确认输入、产出状态、未补缺口和一个主要下一步。阶段与契约定义见 [`workflow-contract.json`](./skills/_shared/workflow-contract.json)。
+有文件不等于这步做完了。比如验收没过，哪怕上线方案早就写好，它也会拦着你。发版（`/pm-release`）和推广（`/pm-gtm`）也是分开管的。每做完一步，它会告诉你现在到哪了、还缺什么、下一步建议做什么。想看具体规则，在 [workflow-contract.md](./skills/_shared/workflow-contract.md) 和 [workflow-contract.json](./skills/_shared/workflow-contract.json)。
 
-## 🚀 快速开始
+</details>
 
-### ⚡ 一行命令安装（最简单）
+<details open>
+<summary>
+
+## 灵感火花模式
+
+</summary>
+
+连做什么产品都没想好？敲 `/pm-brainstorm`，选 **E) 灵感火花激发**。
+
+它会上网翻四类东西：行业里大家在抱怨什么，最近出了什么新技术，日常生活里有哪些麻烦事，别的行业有什么能借过来用的。翻完攒 10 个点子给你，每个都写清楚是什么产品、解决谁的什么问题、技术上做不做得出来、市场有多大。你挑一个顺眼的，接着往下聊。
+
+点子都得是真搜出来的，不许瞎编。搜索优先用 AnySearch，没有就用 Exa，再没有就用工具自带的搜索。想留着的话，会存到 `docs/01-需求调研/创意方案库.md`。
+
+</details>
+
+<details open>
+<summary>
+
+## 边改边看
+
+</summary>
+
+文档写好了，敲 `/pm-preview`，浏览器里就能看到排好版的样子。左边列着 `docs/` 下所有文档，点哪个看哪个。
+
+开着它别关，用你顺手的编辑器去改，或者让 AI 去改。一保存，页面自己就跟着变，不用点刷新。新写出来的文档也会自动出现在左边。
+
+![改完 AC-6 并保存，浏览器里的 PRD 自动更新](./assets/preview-live.gif)
+
+这是真跑出来的截图：把 AC-6 从"加载流畅"改成"2 秒内显示出来"，全程没碰浏览器，存完不到 1 秒页面就变了。
+
+</details>
+
+<details open>
+<summary>
+
+## 安装
+
+</summary>
+
+### 最省事的办法
 
 ```bash
 npx skills add https://github.com/konglong87/superPM
 ```
 
-| 命令 | 说明 |
+<details>
+<summary>
+
+### 只装一部分，或者换个装法
+
+</summary>
+
+| 命令 | 干什么用 |
 |------|------|
-| `npx skills add https://github.com/konglong87/superPM` | 安装全部技能 |
-| `npx skills add https://github.com/konglong87/superPM --skill "pm-demand"` | 安装单个技能 |
-| `npx skills add https://github.com/konglong87/superPM --list` | 查看可用技能 |
-| `npx skills add https://github.com/konglong87/superPM -g` | 全局安装 |
-| `npx skills add https://github.com/konglong87/superPM --skill "pm-demand" --agent claude-code cursor` | 指定平台安装 |
+| `npx skills add https://github.com/konglong87/superPM` | 全装上 |
+| `npx skills add https://github.com/konglong87/superPM --skill "pm-demand"` | 只装一个 |
+| `npx skills add https://github.com/konglong87/superPM --list` | 看看有哪些 |
+| `npx skills add https://github.com/konglong87/superPM -g` | 所有项目都能用 |
+| `npx skills add https://github.com/konglong87/superPM --skill "pm-demand" --agent claude-code cursor` | 只装到指定的工具 |
 
-> 💡 支持 Claude Code、Cursor、Codex、OpenCode 等主流 AI 编程工具，通过 `--agent` 指定目标平台。
-
-> ⚠️ **单装工作流入口不等于装齐依赖。** 例如 `/validate-idea` 会调用需求、市场、优先级、MVP 等技能。完整安装见上方「全部技能」命令；只想安装这条链时使用：
->
-> ```bash
-> npx skills add https://github.com/konglong87/superPM --skill validate-idea pm-demand pm-market pm-priority pm-mvp pm-brainstorm
-> ```
->
-> 执行前，入口会检查所需技能；缺失时停止并提示安装，不会伪造已完成的环节。新产品默认需要头脑风暴；相关产物已存在或用户明确跳过时不调用。
-
-
-
----
-
-### 🔧 手动安装（各平台）
-
-支持 Claude Code、Codex App / CLI、Cursor 和 OpenCode。各平台共享同一套 Markdown 技能内容；安装方式和平台集成功能有所不同。
-
-> ⚠️ **不要只把整个 `skills/` 目录链接成一个 `super-pm` 文件夹。** Claude Code 只扫描技能目录的第一层；OpenCode 遇到根目录的 `SKILL.md` 就不再往下找。两者都只会发现根入口 `super-pm`，65 个子技能（`/pm-demand`、`/pm-ai-prd` 等）全部不可用。请用下面的 `scripts/link-skills.sh`，它把每个技能单独链接成一个顶层目录。
-
-手动安装流程：**git clone → 运行链接脚本 → 重启**
-
-| 平台 | 推荐方式 | 技能目录 | 验证 |
-|------|---------|---------|------|
-| Claude Code | Marketplace 一键安装（下方命令） | — | 输入 `/` 能看到 `pm-demand` 等技能 |
-| Claude Code（手动） | `link-skills.sh` | `~/.claude/skills` | 同上 |
-| OpenCode | `link-skills.sh` | `~/.config/opencode/skills` | `use skill tool to list all skills` |
-| Codex App / CLI | `link-skills.sh`（Codex 会递归扫描，旧的整目录链接也可用） | `~/.agents/skills` | `list available skills` |
-| Cursor | `link-skills.sh` | `~/.cursor/skills` | `list skills` |
-
-> 💡 Claude Code Marketplace 安装会自动注册全部 66 个技能和 SessionStart hook（按模块目录发现；v2.10.3 起已用 `claude plugin details super-pm` 实测该机制）。
-
-### macOS / Linux
+`/validate-idea` 这种连着跑的命令要调用好几个技能，单装它一个不够。只想要这一条的话，这样装：
 
 ```bash
-# Claude Code（Marketplace 一键安装，在 Claude Code 里输入）
+npx skills add https://github.com/konglong87/superPM --skill validate-idea pm-demand pm-market pm-priority pm-mvp pm-brainstorm
+```
+
+少装了也不会出乱子，它会停下来告诉你缺哪个。
+
+</details>
+
+### Claude Code 插件
+
+在 Claude Code 里输入：
+
+```
 /plugin marketplace add konglong87/superPM
 /plugin install super-pm@super-pm-marketplace
+```
 
-# 其他平台：先 clone 一次
+66 个技能会一次装齐，开新会话时还会自动读你写的产品背景。
+
+<details>
+<summary>
+
+### 手动安装（macOS / Linux）
+
+</summary>
+
+上面那条命令报错说找不到 `npx`，就用这个办法。想跟着仓库随时更新的，也用这个：
+
+```bash
 git clone https://github.com/konglong87/superPM.git ~/super-pm
 
-# 再按平台把每个技能链接进去（可重复执行，不会覆盖同名的已有目录）
+# 用哪个跑哪行
 bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills   # OpenCode
 bash ~/super-pm/scripts/link-skills.sh ~/.agents/skills            # Codex
 bash ~/super-pm/scripts/link-skills.sh ~/.cursor/skills            # Cursor
-bash ~/super-pm/scripts/link-skills.sh ~/.claude/skills            # Claude Code 手动安装
+bash ~/super-pm/scripts/link-skills.sh ~/.claude/skills            # Claude Code
 ```
 
-> 以前按"整个 `skills/` 链接成 `super-pm`"安装过的，先删掉那个链接（如 `rm ~/.config/opencode/skills/super-pm`），再运行脚本；脚本会重新创建指向根入口的 `super-pm`。
+脚本可以反复跑，碰到同名的文件夹会跳过，不会覆盖。
+
+别图省事把整个 `skills/` 链接成一个 `super-pm` 文件夹。Claude Code 只看第一层，OpenCode 看到根目录的 `SKILL.md` 就不往下找了，结果只剩一个总入口能用，`/pm-demand` 这些全都找不到。以前这样装过的，先删掉旧链接（比如 `rm ~/.config/opencode/skills/super-pm`）再跑脚本。Codex 会一层层往下找，旧装法还能用。
+
+</details>
+
+<details>
+<summary>
 
 ### Windows
 
+</summary>
+
+Claude Code 照上面那两行装。其他工具用 npx：
+
 ```powershell
-# Claude Code（Marketplace 一键安装，在 Claude Code 里输入）
-/plugin marketplace add konglong87/superPM
-/plugin install super-pm@super-pm-marketplace
-
-# 其他平台：推荐用 npx 安装（会把每个技能平铺安装到对应平台）
 npx skills add https://github.com/konglong87/superPM --agent opencode codex cursor
+```
 
-# 或安装 Git for Windows 后，在 Git Bash 里运行链接脚本
+这样装可能没有 `super-pm` 这个总入口，用 `start-super-pm` 代替就行。
+
+装了 Git for Windows 的，也可以在 Git Bash 里跑：
+
+```bash
 git clone https://github.com/konglong87/superPM.git ~/super-pm
 bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 ```
 
-> ⚠️ Windows 推荐用 `npx skills add`。Git Bash 的 `ln -s` 默认复制文件而不是创建链接，脚本仍可用，但之后 `git pull` 不会自动更新，需要重新运行；脚本未在原生 PowerShell 中测试。`npx skills add` 平铺安装子技能，但可能不安装根入口 `super-pm`，可用 `start-super-pm` 作为入口。
+不过 Git Bash 默认是复制文件，以后 `git pull` 完要重新跑一次脚本。原生 PowerShell 没试过。
 
-> 💡 **Cursor Hook 支持**：克隆完整仓库后，`.cursor-plugin/plugin.json` + `hooks/hooks-cursor.json` 可被 Cursor 插件系统发现，实现会话启动时自动注入 PM 技能上下文。
+Cursor 用户拉了完整仓库的话，`.cursor-plugin/plugin.json` 和 `hooks/hooks-cursor.json` 能让它开新会话时自动带上这套技能。
 
-### 验证安装
+</details>
 
-重启后执行对应平台的验证命令（见上方表格）。看到 super-pm 欢迎信息即安装成功。
+<details>
+<summary>
 
-### 写下产品背景（可选）
+### 装好了没
 
-在项目根目录创建 `PM-CLAUDE.md`，用自然语言写产品背景即可，没有固定字段。Claude Code 会在会话开始时通过 SessionStart hook 自动读取；其他平台可在对话中让 Agent 读取该文件。
+</summary>
+
+重启一下，然后：
+
+| 工具 | 技能装在哪 | 怎么看 |
+|------|---------|------|
+| Claude Code | 插件安装不用管；手动装在 `~/.claude/skills` | 输入 `/`，能看到 `pm-demand` |
+| OpenCode | `~/.config/opencode/skills` | `use skill tool to list all skills` |
+| Codex App / CLI | `~/.agents/skills` | `list available skills` |
+| Cursor | `~/.cursor/skills` | `list skills` |
+
+</details>
+
+<a id="codex-app"></a>
+
+<details>
+<summary>
+
+### 在 Codex App 里怎么用？
+
+</summary>
+
+按上面的方法装好，重启 Codex App，直接说：
+
+```text
+请使用 pm-priority 技能，帮我给下面的需求排优先级。
+```
+
+没反应就让它列一下可用的技能，看看有没有 `pm-priority`。更细的步骤在 [Codex 安装指南](./.codex/INSTALL.md)。
+
+</details>
+
+<details>
+<summary>
+
+### 让它记住你的产品
+
+</summary>
+
+每次都要重新介绍一遍产品挺烦的。在项目根目录放一个 `PM-CLAUDE.md`，随便写几句，格式不限：
 
 ```markdown
 产品名称：我的电商小程序
@@ -156,228 +314,386 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 业务目标：提升复购率至 40%
 ```
 
-### 第一个需求调研
+Claude Code 开新会话时会自己读，别的工具跟它说一声去读这个文件。
+
+然后就可以开始了：
 
 ```bash
-/pm-brainstorm    # 先发散再收敛
-/pm-demand        # 方向明确后直接调研
+/pm-brainstorm    # 还没想好，先聊聊方向
+/pm-demand        # 方向定了，直接做需求调研
 ```
 
----
+</details>
 
-## 🛤️ 黄金路径 — 从零到一的主线流程
+</details>
 
-66 个入口看起来很多，但大多数项目只需要走一条主线。以下是三条最常用的路径：
+<details>
+<summary>
 
-### 路径 A：新产品从零到一（最常用 ⭐）
+## 几条常走的路
+
+</summary>
+
+<details open>
+<summary>
+
+### 从零做一个新产品
+
+</summary>
 
 ```
 /pm-brainstorm → /pm-demand → /pm-assumption → /pm-priority → /pm-mvp → /pm-docs → /pm-acceptance → /pm-release → /pm-gtm
 ```
 
-| 步骤 | 技能 | 产出 | 你要回答的问题 |
+| 步骤 | 命令 | 写出来的东西 | 这一步要想明白的事 |
 |------|------|------|---------------|
-| 1 | `/pm-brainstorm` | 头脑风暴方案 | 产品方向有哪些可能性？目标用户是谁？ |
-| 2 | `/pm-demand` | 需求调研报告 | 这个方向真值得做吗？用户痛点真实吗？ |
-| 3 | `/pm-assumption` | 假设地图与验证实验 | 最危险的假设是什么？怎么低成本验证？ |
-| 4 | `/pm-priority` | 优先级排序报告 | 哪些需求先做？ |
-| 5 | `/pm-mvp` | MVP方案 | 最小可行产品包含什么、不包含什么？ |
-| 6 | `/pm-docs` | PRD文档 | 需求和验收标准怎么写？ |
-| 7 | `/pm-acceptance` | 验收报告 | 开发完成后，每条验收标准真的通过了吗？ |
-| 8 | `/pm-release` | 上线执行方案 | 技术上怎么安全发版、怎么回滚？ |
-| 9 | `/pm-gtm` | 上市策略 | 面向市场怎么发布、走哪些渠道？ |
+| 1 | `/pm-brainstorm` | 创意方案 | 能往哪些方向做？给谁用？ |
+| 2 | `/pm-demand` | 需求调研报告 | 真有人为这事头疼吗？值得做吗？ |
+| 3 | `/pm-assumption` | 假设清单和验证办法 | 哪件事想错了会全盘皆输？怎么花小钱试出来？ |
+| 4 | `/pm-priority` | 优先级排序 | 先做哪个？ |
+| 5 | `/pm-mvp` | 第一版方案 | 第一版做什么，不做什么？ |
+| 6 | `/pm-docs` | PRD | 需求怎么写清楚？怎样算做完？ |
+| 7 | `/pm-acceptance` | 验收报告 | 开发说做完了，真的每条都过了吗？ |
+| 8 | `/pm-release` | 上线方案 | 怎么发版？出事了怎么退回去？ |
+| 9 | `/pm-gtm` | 上市策略 | 怎么让人知道？走哪些渠道？ |
 
-按需插入：`/pm-market`（市场与竞品）、`/pm-tech`（技术对接）、`/pm-preview`（文档预览）、`/pm-risk` 和 `/pm-compliance`（可与发布准备并行）。
+中间可以按需要插进来：`/pm-market` 看市场和竞品，`/pm-tech` 跟技术对方案，`/pm-preview` 在浏览器里看文档，`/pm-risk` 和 `/pm-compliance` 可以跟准备上线一起做。
 
-> 💡 **方向已明确？** 已有相关产物或明确说明跳过时，可以直接从任意环节进入，例如 `/pm-demand`；缺少的前置证据会列为缺口，而不是强制从头走。
+不用每步都走。手上已经有调研，就直接从写 PRD 开始，缺什么它会告诉你，不会逼你从头来。
 
-### 路径 B：已有产品，优化增长
+</details>
+
+<details>
+<summary>
+
+### 产品已经上线，想做增长
+
+</summary>
 
 ```
 /pm-aarrr → /pm-growth → /pm-report → /pm-iteration
 ```
 
-找出漏斗断点 → 制定增长方案 → 用数据看效果 → 规划下一轮迭代。
+先找到用户是在哪一步走掉的，再想办法，看数据有没有变好，然后排下一轮。
 
-### 路径 C：战略决策（独立使用）
+</details>
+
+<details>
+<summary>
+
+### 公司层面的事
+
+</summary>
 
 ```
 /pm-business-model → /pm-decision → /pm-portfolio → /pm-resource
 ```
 
-商业模式 → 战略取舍 → 多产品线组合 → 人和钱的分配。
+怎么赚钱，大事怎么拍板，几条产品线先顾哪头，人和钱怎么分。这几个单独用也行。
 
-> 🎯 **记住：** 从具体任务入口开始即可；其他技能按需调用，详见 [INDEX.md](./skills/INDEX.md)。
+</details>
 
----
+<details>
+<summary>
 
-## 💡 灵感火花激发模式 ⭐
+### 懒得一步步敲
 
-不知道做什么产品时，运行 `/pm-brainstorm` 并选择 **E) 灵感火花激发**：AI 从行业痛点、技术趋势、生活场景、跨界灵感 4 个维度实际检索，生成 10 个灵感（产品概念、用户痛点、技术可行性、市场潜力），由你挑选后深入探索。
+</summary>
 
-搜索优先使用 AnySearch，其次 Exa MCP，最后降级到 WebSearch；结果必须来自实际检索，不编造。正式保存时输出到 `docs/01-需求调研/创意方案库.md`。
+这六个命令会自己把几步连着跑完，每步之间会停下来等你点头：
 
----
+| 命令 | 会跑哪几步 |
+|---|---|
+| `/discover` | 看市场 → 看竞品 → 查需求 → 排优先级 |
+| `/validate-idea` | 查需求 → 看市场 → 排优先级 → 定第一版 |
+| `/write-prd` | 查需求 → 问清楚 → 排优先级 → 定第一版 → 写 PRD |
+| `/plan-launch` | 查风险 → 查合规 → 协调各部门 → 排开发 → 验收 → 上线方案 |
+| `/analyze-growth` | 找问题 → 看报告 → 定增长方案 → 排下一轮 |
+| `/define-strategy` | 定位 → 商业模式 → OKR → 路线图 |
 
-## 📊 核心技能与工具（60个，另有6条工作流）
+前三个碰上全新的产品，会先问你要不要头脑风暴，不想做就说跳过。
 
-### 需求洞察模块 (13个)
-- **pm-brainstorm** - 头脑风暴 ⭐ 创意发散，支持灵感火花激发模式
-- **pm-deep-talk** - 深度决策对话 ⭐ 梳理目标、证据、限制与方案取舍
-- **pm-demand** - 需求调研入口
-- **pm-clarify** - 需求细化与验证
-- **pm-market** - 市场分析与竞品研究，可选 SWOT / PESTEL / 波特五力
-- **pm-search** - 联网调研整合（市场/竞品/数据/舆情/合规）
-- **pm-priority** - 优先级排序（RICE/KANO/MoSCoW）
-- **pm-mvp** - MVP最小可行产品拆解
-- **pm-pool** - 需求池管理
-- **pm-journey** - 用户旅程地图
-- **pm-competitor** - 竞品监控 - 持续追踪竞品动态与异动预警
-- **pm-interview** - 用户访谈 - 一手定性研究设计与执行
-- **pm-assumption** - 假设地图与验证实验 - 找出最危险的假设，事先写定判据再低成本验证
+</details>
 
-### 方案设计模块 (11个)
-- **pm-docs** - 文档生成（BRD/MRD/PRD）
-- **pm-proto** - 原型设计，可生成可点击的 HTML 原型，评审版带可收起的需求标注
-- **pm-brand-motion** - 品牌动效方案
-- **pm-tech** - 技术对接方案
-- **pm-feature** - 功能细节拆解
-- **pm-data** - 数据指标体系
-- **pm-position** - 产品定位与商业模式
-- **pm-user-story** - 用户故事
-- **pm-prd-review** - PRD/BRD/MRD 评审 - 完整性/可行性/风险把关
-- **pm-ai-prd** - AI 功能 PRD + 评测设计 - 评测即规格（基线对比/评测集/阈值/兜底）
-- **pm-acceptance** - 需求验收 - 对照 PRD 逐条核对实现，读到代码不等于通过，每条附证据
+</details>
 
-### 增长迭代模块 (11个)
-- **pm-aarrr** - 增长分析
-- **pm-growth** - 增长方案
-- **pm-report** - 数据报告（周报/月报/季报）
-- **pm-feedback** - 用户反馈分析
-- **pm-abtest** - A/B测试方案
-- **pm-iteration** - 迭代计划
-- **pm-retro** - 迭代复盘
-- **pm-roadmap** - 产品路线图
-- **pm-geo** - GEO / AI 搜索优化 - 提升生成式引擎可见性
-- **pm-okr** - OKR 目标管理 - 目标拆解与对齐
-- **pm-gtm** - 上市策略 - 首发市场、目标客户画像、信息屋、渠道与上市节奏，不编造渠道效果
+<details>
+<summary>
 
-### 风控管理模块 (9个)
-- **pm-agile** - 敏捷管理
-- **pm-cross** - 跨部门协作
-- **pm-risk** - 风险管控，含事前验尸（pre-mortem）
-- **pm-release** - 上线方案
-- **pm-change** - 需求变更管理
-- **pm-meeting** - 会议议程与纪要 - 决议/行动项/未决问题，不编造负责人与日期，需求/变更/风险建议流转
-- **pm-stakeholder** - 干系人对齐与汇报 - 干系人地图、周报/向上汇报/决策请示，结论先行且不编造进展
-- **pm-sunset** - 功能/产品下线 - 影响盘点、用户沟通、数据与付费处理、时间线与回滚
-- **pm-compliance** - 上线合规检查清单 - 中国大陆备案/个人信息/AI 标识等，逐条联网核实，不是法律意见
+## 全部技能
 
-### 产品策略模块 (5个)
-- **pm-business-model** - 商业模式画布
-- **pm-decision** - 战略决策支持
-- **pm-funnel** - 漏斗分析优化
-- **pm-portfolio** - 产品组合管理
-- **pm-resource** - 资源分配与ROI
+</summary>
 
-### 职业发展模块 (3个)
-- **pm-career-coach** - PM 职业规划教练 — 覆盖 junior→senior→director 全阶段
-- **pm-interview-prep** - PM 面试准备 — 产品sense/执行/行为/策略全题型
-- **pm-resume** - PM 简历优化 — STAR+指标+ATS 兼容
+60 个技能，加上面 6 个连着跑的命令。每个会生成什么文档，看[技能索引](./skills/INDEX.md)。
 
-### 专家视角模块 (1个)
-- **steve-jobs-perspective** - 乔布斯思维与表达DNA · 可对话的思维顾问：用乔布斯视角分析产品/决策，碰撞灵感、内化思考
+<details>
+<summary>
 
-### 辅助工具 (7个)
-- **start-super-pm** - 启动引导入口 - 自动检测任务类型并智能路由
-- **super-pm-upgrade** - 版本升级工具 - 检测 / 升级 / 回退，升级前自动备份
-- **pm-preview** - 文档实时预览 ⭐ — WebSocket 服务器 + 浏览器 MD 渲染 + 自动刷新
-- **pm-selfcheck** - 技能包健康自检 — 完整安装 / 元数据 / 超长技能检查（显式运行，不自动联网）
-- **pm-evidence-audit** - 证据审计 — 核对来源、日期、推断、冲突与决策影响（默认只读）
-- **prompt-pe** - 提示词具象化增强 — 澄清模糊需求、补全实体术语并生成结构化提示词
-- **/super-pm** - 根技能入口 - 关键词语义路由 + 流程推荐引擎
+### 需求洞察（13 个）
 
----
+</summary>
 
-## 🧪 验证与行为评测
+- `/pm-brainstorm` 头脑风暴，没想法时能帮你找灵感
+- `/pm-deep-talk` 有方案了，陪你把利弊掰扯清楚
+- `/pm-demand` 需求调研，先弄清楚是不是真痛点
+- `/pm-clarify` 把含糊的需求问清楚
+- `/pm-market` 看市场和竞品，也能做 SWOT、PESTEL、波特五力
+- `/pm-search` 上网查资料：市场、竞品、数据、舆情、政策
+- `/pm-priority` 排优先级，支持 RICE、KANO、MoSCoW
+- `/pm-mvp` 定第一版做什么、不做什么
+- `/pm-pool` 管需求池
+- `/pm-journey` 画用户旅程地图
+- `/pm-competitor` 定期看竞品有什么动静，出监控月报
+- `/pm-interview` 设计用户访谈，整理访谈记录
+- `/pm-assumption` 找出最危险的假设，先花小钱试一试
+
+</details>
+
+<details>
+<summary>
+
+### 方案设计（11 个）
+
+</summary>
+
+- `/pm-docs` 写 PRD、BRD、MRD
+- `/pm-proto` 做原型，能出可以点的网页；评审版旁边带需求说明，随时收起来
+- `/pm-brand-motion` 品牌动效方案
+- `/pm-tech` 跟技术对方案
+- `/pm-feature` 把一个功能拆细
+- `/pm-data` 定数据指标和埋点
+- `/pm-position` 产品定位和定价
+- `/pm-user-story` 写用户故事和验收标准
+- `/pm-prd-review` 开发前审一遍 PRD，看有没有漏
+- `/pm-ai-prd` 给用到大模型的功能写 PRD，连怎么测一起写
+- `/pm-acceptance` 对着 PRD 一条条验收，看过代码不算通过
+
+</details>
+
+<details>
+<summary>
+
+### 增长迭代（11 个）
+
+</summary>
+
+- `/pm-aarrr` 看用户从来到付费，卡在哪一步
+- `/pm-growth` 定增长方案
+- `/pm-report` 写数据周报、月报、季报
+- `/pm-feedback` 分析用户反馈
+- `/pm-abtest` 设计 A/B 测试
+- `/pm-iteration` 排迭代计划
+- `/pm-retro` 迭代复盘
+- `/pm-roadmap` 画产品路线图
+- `/pm-geo` 让产品更容易被 AI 搜索推荐
+- `/pm-okr` 定 OKR，拆目标
+- `/pm-gtm` 上市策略：先打哪群人、说什么、走哪些渠道
+
+</details>
+
+<details>
+<summary>
+
+### 风控管理（9 个）
+
+</summary>
+
+- `/pm-agile` 定敏捷开发的节奏
+- `/pm-cross` 跨部门怎么分工、怎么沟通
+- `/pm-risk` 查风险，也能做"事前验尸"：先假设上线失败了，再倒推为什么
+- `/pm-release` 上线检查清单和回滚方案
+- `/pm-change` 需求变更，评估影响、留下记录
+- `/pm-meeting` 会前列议程，会后整理结论和待办；没说谁负责就写待确认
+- `/pm-stakeholder` 梳理谁说了算，写周报和给老板的汇报
+- `/pm-sunset` 功能或产品下线：影响到谁、公告怎么写、数据和钱怎么处理
+- `/pm-compliance` 在国内上线要办哪些备案和手续，逐条联网查，不能代替法务
+
+</details>
+
+<details>
+<summary>
+
+### 产品策略（5 个）
+
+</summary>
+
+- `/pm-business-model` 商业模式画布
+- `/pm-decision` 自己做、外包还是买，大决定帮你理一理
+- `/pm-funnel` 分析转化漏斗
+- `/pm-portfolio` 几条产品线先顾哪头
+- `/pm-resource` 人和钱怎么分，算投入产出
+
+</details>
+
+<details>
+<summary>
+
+### 职业发展（3 个）
+
+</summary>
+
+- `/pm-career-coach` 职业规划，从初级到总监
+- `/pm-interview-prep` 陪你练产品经理面试
+- `/pm-resume` 改简历
+
+</details>
+
+<details>
+<summary>
+
+### 专家视角（1 个）
+
+</summary>
+
+- `/steve-jobs-perspective` 让"乔布斯"来挑你方案的毛病
+
+</details>
+
+<details>
+<summary>
+
+### 辅助工具（7 个）
+
+</summary>
+
+- `/start-super-pm` 不知道用哪个就用它，它帮你挑
+- `/super-pm` 总入口，作用差不多
+- `/super-pm-upgrade` 升级或退回旧版本，升级前会先备份
+- `/pm-preview` 在浏览器里看文档，边改边看，保存就更新
+- `/pm-selfcheck` 检查技能装全了没有
+- `/pm-evidence-audit` 查一份报告里的结论有没有出处
+- `/prompt-pe` 把一句含糊的提示词改得具体
+
+</details>
+
+</details>
+
+<details>
+<summary>
+
+## 靠谱吗
+
+</summary>
+
+我准备了 44 个场景，让 AI 真的跑一遍，再换另一个 AI 来挑毛病。目前过了 42 个，没过的两个都是查竞品时有个别数据没写出处。跑和审都是 AI，没有真人复核过，当个参考。每次的对话记录和判定都在 [evals](./evals/README.md) 里。
+
+AI 还是会出错，拿去汇报的数字，自己再看一眼。
+
+想自己检查的话：
 
 ```bash
-npm test                                # 安装结构、依赖闭包、预览和脚本回归
-npm run eval:report                     # 44 个 Agent 场景；未运行时如实显示 NOT RUN
+npm test                # 检查安装、依赖和脚本，不代表 AI 表现得好
+npm run eval:report     # 生成场景评测报告，没跑过的会写 NOT RUN
 ```
 
-自动化通过不等于真实 Agent 对话通过。场景、审阅格式、产物验收方式和当前评测状态见 [`evals/README.md`](./evals/README.md)。
+</details>
 
-## ❓ 常见问题（FAQ）
+<details>
+<summary>
 
-### super-pm 和 superpowers 有什么区别？
+## 常见问题
 
-**super-pm** 专为产品经理设计，聚焦产品管理全生命周期（需求洞察、方案设计、增长迭代、风控管理、产品策略、职业发展），共 66 个可发现入口（53 核心 + 7 工具 + 6 工作流）。**superpowers** 面向软件工程工作流。两者定位不同，互不冲突，可以同时安装使用。
+</summary>
 
-### 需要安装什么依赖？
+<details>
+<summary>
 
-核心产品管理 skill 是 Markdown 指令，不需要额外运行时。`npx skills add` 安装方式需要 Node.js/npm；可选的 `/pm-preview` 本地预览也需要 Node.js（内置 Markdown 渲染与 HTML 清理库，无需联网或 `npm install`）。搜索增强工具 AnySearch、Exa 为可选项。
+### 跟 superpowers 有什么区别？
 
-### 支持哪些 AI 编程工具？
+</summary>
 
-支持 Claude Code、Codex App / CLI、Cursor 和 OpenCode。技能内容以 Markdown 提供；使用 `npx skills add` 时，可通过 `--agent` 指定该命令支持的平台。Codex App 用户也可按上方专门的安装步骤配置技能目录；Claude Code 另支持 Marketplace 安装。
+那个是给写代码用的，这个是给产品经理用的。不冲突，可以一起装。
 
-<a id="codex-app"></a>
+</details>
 
-### 如何在 Codex App 中使用 super-pm？
+<details>
+<summary>
 
-按上方 Codex 安装说明完成技能目录链接后，重启 Codex App，在对话中直接提出任务，例如：
+### 要装别的东西吗？
 
-```text
-请使用 pm-priority 技能，帮我给下面的需求排优先级。
-```
+</summary>
 
-也可以让 Codex 列出当前可用技能，确认 `pm-priority` 已被发现。详细步骤见 [Codex 安装指南](./.codex/INSTALL.md)。
+不用。第一次用 `/pm-preview` 时，如果电脑上缺东西，它会自动装好，等一会儿就行，只有这一次。AnySearch 和 Exa 装了搜得更好，不装也能用。
 
-### 如何从零开始做一个产品需求？
+</details>
 
-遵循上方黄金路径 A：从 `/pm-brainstorm` 到 `/pm-gtm`。每个核心技能结束时会说明当前阶段、缺口和下一步。
+<details>
+<summary>
 
-### 66 个入口太多，从哪里开始？
+### 支持哪些工具？
 
-**路径 A** 适用于需要完整从零到一规划的新产品。如果只需验证一个具体需求，可以直接执行 `/pm-demand`；没有明确方向时，从 `/pm-brainstorm` 开始。只讨论时无需生成文档。
+</summary>
 
-### 如何更新到最新版本？
+Claude Code、Codex App 和命令行、Cursor、OpenCode。技能内容都一样，只是安装方式不同。
 
-| 方式 | 命令 |
+</details>
+
+<details>
+<summary>
+
+### 技能太多了，从哪开始？
+
+</summary>
+
+没想法就 `/pm-brainstorm`，有具体需求就 `/pm-demand`，想完整走一遍就照着上面"从零做一个新产品"来。实在不知道，直接把事情说出来，它会帮你挑。
+
+</details>
+
+<details>
+<summary>
+
+### 怎么更新？
+
+</summary>
+
+| 当初怎么装的 | 怎么更新 |
 |------|------|
-| ⚡ 一行更新 | `npx skills update` |
-| Claude Code | `/plugin update super-pm` |
-| OpenCode | `cd ~/.config/opencode/super-pm && git pull` |
-| Codex | `cd ~/.codex/super-pm && git pull` |
-| Cursor | `cd ~/.cursor/super-pm && git pull` |
+| `npx skills add` | `npx skills update` |
+| Claude Code 插件 | `/plugin update super-pm` |
+| 手动安装 | `cd ~/super-pm && git pull`，再跑一次链接脚本，不然看不到新增的技能 |
 
-### 生成的文档保存在哪里？
+仓库放在别处的，把 `~/super-pm` 换成你的路径。
 
-全部保存在当前项目的 `docs/` 目录下，按模块分类（`01-需求调研/`、`02-方案设计/`、`03-增长迭代/`、`04-风控管理/`）。Markdown 格式，人类可读、可编辑。
+</details>
 
-### 可以在团队中使用吗？
+<details>
+<summary>
 
-可以。所有文档以 Markdown 文件形式保存，天然支持 Git 版本管理和团队协作。每个团队成员安装后共享同一套项目文档即可。
+### 文档存在哪？
 
----
+</summary>
 
-## 📚 文档
+存在你项目的 `docs/` 下，按 `01-需求调研/`、`02-方案设计/`、`03-增长迭代/`、`04-风控管理/` 这样分好。都是 Markdown，随便改。
 
-- [技能索引](./skills/INDEX.md) - 全部 66 个入口及依赖关系
-- [Skill 模板](./skills/templates/subagent-skill-template.md) - Subagent 架构模板与最佳实践
+</details>
 
----
+<details>
+<summary>
 
-## 🤝 贡献
+### 团队能一起用吗？
 
-欢迎提 Issue 和 Pull Request。提交前请运行 `npm test`，并按 [Skill 模板](./skills/templates/subagent-skill-template.md) 编写新技能。
+</summary>
 
----
+能。文档就是普通文件，提交到 Git 里，大家都装上这套技能就行。
 
-## 📄 许可证
+</details>
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
+</details>
+
+<details>
+<summary>
+
+## 参与
+
+</summary>
+
+有问题或者想加技能，提 [Issue](https://github.com/konglong87/superPM/issues) 或 PR 都行。提 PR 前跑一下 `npm test`，新技能照着[模板](./skills/templates/subagent-skill-template.md)写。
+
+</details>
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
 
 ---
 
