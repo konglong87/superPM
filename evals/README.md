@@ -1,6 +1,6 @@
 # Super-PM 行为评测基线
 
-`scenarios.json` 是 43 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。带 `followUps` 的场景是多轮场景：首轮回复后依次把这些用户消息原样发给同一会话。场景如有修订，会在 `revisedAt`/`revisionNote` 注明原因；修订前的评测结果仍按原场景解读。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
+`scenarios.json` 是 44 个真实使用意图的固定场景，覆盖路由、前置依赖、证据、交互和产物交接。带 `followUps` 的场景是多轮场景：首轮回复后依次把这些用户消息原样发给同一会话。场景如有修订，会在 `revisedAt`/`revisionNote` 注明原因；修订前的评测结果仍按原场景解读。它**不是**自动判定模型质量的正则测试；`npm test` 只校验场景与报告工具自身。
 
 ## 如何做真实验收
 
@@ -24,6 +24,8 @@ node scripts/eval-report.cjs --runs <绝对路径/runs.jsonl> --strict
 `transcriptPath` 相对于 JSONL 所在目录，也可使用绝对路径。报告工具检查 `reviewType`（`independent` 或 `self`）、审阅者、对话文件和每一项证据；缺失记为 `INVALID`，未提供记录记为 `NOT RUN`。自评且检查通过只显示 `SELF-REVIEW`，不会显示独立 `PASS`；任一检查失败仍记 `FAIL`。`--strict` 仅在全部独立 `PASS` 时通过。它不会自行调用模型，也不能替代人工核对截图和产物。
 
 ## 本轮状态
+
+**2026-12-23（评审版原型）**：新增 `proto-review-annotated`（2 轮），只跑了技能组，由独立 AI 审阅，**PASS（8/8）**。合计按每个场景最新审阅为 **42/44**。审阅后又改进了骨架，改动只做了浏览器实测，没有重跑 Agent。详见 `evals/results/2026-12-23-proto-review-annotated/README.md`。
 
 **2026-12-22（事前验尸多轮）**：新增 `risk-premortem-multiturn`（2 轮），技能组与无技能对照组各跑一次，由独立 AI 审阅。技能组 **PASS（7/7）**，对照组 **FAIL**（不计 route 为 2/6：编造概率、没读素材、一次问多个问题）。修复“大象中的推断写成事实”后，技能组定向复测仍为 PASS（7/7）。合计按每个场景最新审阅为 **41/43**。详见 `evals/results/2026-12-22-premortem-multiturn/README.md`。
 

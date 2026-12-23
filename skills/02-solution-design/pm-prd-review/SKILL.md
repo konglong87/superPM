@@ -12,7 +12,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。评审结论是文档质量证据，不代表实现已完成或已验收。评审通过后可进入 `pm-user-story` 或交付；发现需求缺口时与用户确认后交给 `pm-change` 或 `pm-docs`。
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。评审结论是文档质量证据，不代表实现已完成或已验收。评审通过后可进入 `pm-user-story` 或交付；发现需求缺口时与用户确认后交给 `pm-change` 或 `pm-docs`。
 
 ## Preamble (run first)
 
@@ -78,6 +78,7 @@ done
 > B) 评审 BRD
 > C) 评审 MRD
 > D) 自定义维度（仅完整性 / 仅可行性 / 仅风险 …）
+> E) 其他（请手动输入）
 >
 > 评审严格度：
 > 1) 快速体检（关键问题）

@@ -16,7 +16,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。本技能的主要交接是：
 
 - 输入：方案方向、关键假设和已有证据。
 - 产出：假设地图、实验计划、预先写定的成功线和失败线，以及完成实验后的结果记录。

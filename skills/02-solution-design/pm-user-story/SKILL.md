@@ -13,7 +13,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。输出用户故事与逐条验收标准；范围清楚且实现可供检查后交接给 `pm-acceptance`，缺失业务决策时先列为缺口，不擅自补定。
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。输出用户故事与逐条验收标准；范围清楚且实现可供检查后交接给 `pm-acceptance`，缺失业务决策时先列为缺口，不擅自补定。
 
 ## Preamble (run first)
 

@@ -16,7 +16,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。本技能的主要交接是：
 
 - 输入：已确认的需求范围、问题证据和范围决策。
 - 产出：用户要求的 PRD、BRD 或 MRD，适用时包含逐条可验收标准和需求追溯关系。
@@ -99,6 +99,7 @@ fi
 > C) 仅 MRD - 市场需求文档
 > D) PRD + BRD + MRD（全套文档，推荐）
 > E) 让我推荐（根据项目状态自动选择）
+> F) 其他（请手动输入）
 >
 > 💡 提示：选择"D"可并行生成全套文档，效率提升 3x
 

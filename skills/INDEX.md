@@ -42,7 +42,7 @@
 | Skill | 说明 | 输出文档 |
 |-------|------|---------|
 | `/pm-docs` | PRD/BRD/MRD 文档生成 | PRD/BRD/MRD文档 |
-| `/pm-proto` | 原型设计指导，可生成可运行的 HTML 原型 | 原型设计方案、HTML 原型 |
+| `/pm-proto` | 原型设计指导，可生成可运行的 HTML 原型（测试版 / 带需求标注的评审版） | 原型设计方案、HTML 原型 |
 | `/pm-brand-motion` | 品牌动效方案 + 方向性 demo | 品牌动效方案 + demo HTML |
 | `/pm-tech` | 技术对接与可行性分析 | 技术对接方案 |
 | `/pm-feature` | 功能细节拆解 | 功能细节拆解 |

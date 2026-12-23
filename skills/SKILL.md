@@ -19,7 +19,7 @@ allowed-tools:
 
 生命周期阶段、状态词汇、核心 skill 的输入输出和交接字段统一定义在 `skills/_shared/workflow-contract.json`，行为规则见 `skills/_shared/workflow-contract.md`。路由从相关产物和证据推导阶段，不创建第二份状态存储，也不把文件存在当成完成证据。
 
-用户明确的单步请求优先。缺少证据时保留缺口并给出下一步 owner skill。核心 skill 的交接字段为 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。
+用户明确的单步请求优先。缺少证据时保留缺口并给出下一步 owner skill。核心 skill 的交接字段为 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`；这些只在内部使用，回复用户时改用中文说法。
 
 ## 启动原则
 

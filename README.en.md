@@ -203,7 +203,7 @@ Run `npm test` for installation, workflow-dependency, preview, and script checks
 | Skill | Description |
 |-------|-------------|
 | `/pm-docs` | Document generation (BRD/MRD/PRD) |
-| `/pm-proto` | Prototyping guidance, plus a clickable self-contained HTML prototype |
+| `/pm-proto` | Prototyping guidance, plus a clickable self-contained HTML prototype; the review version adds collapsible requirement notes |
 | `/pm-brand-motion` | Brand motion design with demo HTML |
 | `/pm-tech` | Technical feasibility analysis |
 | `/pm-feature` | Feature detail breakdown |

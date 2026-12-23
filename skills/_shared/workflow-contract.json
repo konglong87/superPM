@@ -85,6 +85,14 @@
       "open_gaps",
       "next_action"
     ],
+    "handoffLabels": {
+      "current_stage": "当前阶段",
+      "handled_scope": "本次处理范围",
+      "confirmed_inputs": "已确认的信息",
+      "outputs_and_status": "产出与状态",
+      "open_gaps": "待解决的问题",
+      "next_action": "下一步"
+    },
     "resolverRules": [
       "Explicit user intent, direct skill requests, and scope restrictions take precedence over lifecycle suggestions.",
       "Inspect only relevant artifacts; file existence alone never proves a stage is complete.",

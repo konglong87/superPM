@@ -53,4 +53,6 @@ open_gaps: <missing, failed, stale, or unverified evidence>
 next_action: <one primary action with owner skill; up to two optional follow-ups>
 ```
 
+The field names and stage codes above are internal. In replies to the user, write them as plain Chinese labels (`handoffLabels` in the JSON: 当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步) and never print the English names. When there is little to report, 待解决的问题 and 下一步 are enough.
+
 Standalone installs must keep these essential handoff instructions in their own skill file and must not require this shared contract to operate.

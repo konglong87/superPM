@@ -238,7 +238,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 
 ### 方案设计模块 (11个)
 - **pm-docs** - 文档生成（BRD/MRD/PRD）
-- **pm-proto** - 原型设计，可生成可点击的 HTML 原型
+- **pm-proto** - 原型设计，可生成可点击的 HTML 原型，评审版带可收起的需求标注
 - **pm-brand-motion** - 品牌动效方案
 - **pm-tech** - 技术对接方案
 - **pm-feature** - 功能细节拆解
@@ -303,7 +303,7 @@ bash ~/super-pm/scripts/link-skills.sh ~/.config/opencode/skills
 
 ```bash
 npm test                                # 安装结构、依赖闭包、预览和脚本回归
-npm run eval:report                     # 43 个 Agent 场景；未运行时如实显示 NOT RUN
+npm run eval:report                     # 44 个 Agent 场景；未运行时如实显示 NOT RUN
 ```
 
 自动化通过不等于真实 Agent 对话通过。场景、审阅格式、产物验收方式和当前评测状态见 [`evals/README.md`](./evals/README.md)。

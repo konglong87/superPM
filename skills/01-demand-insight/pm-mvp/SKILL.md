@@ -12,7 +12,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。本技能的主要交接是：
 
 - 输入：需求证据、优先级决策和资源约束。
 - 产出：MVP 范围、明确排除项和范围决策。
@@ -76,6 +76,7 @@ fi
 > B) 标准MVP - 核心功能+基础体验（1-2月）
 > C) 全链路MVP - 完整用户流程（2-3月）
 > D) 自定义MVP - 我来选择功能
+> E) 其他（请手动输入）
 
 ---
 
@@ -139,6 +140,7 @@ AI评估MVP方案的风险：
 > B) 执行 /pm-proto - 原型设计
 > C) 执行 /pm-tech - 技术对接方案
 > D) 查看MVP方案
+> E) 其他（请手动输入）
 
 ---
 

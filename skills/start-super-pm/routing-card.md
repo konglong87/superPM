@@ -19,7 +19,7 @@
 2. 再确认产品或功能范围，读取与它相关的已有产物和证据。
 3. 根据内容推导当前阶段，文件存在本身不代表完成。
 4. 优先暴露阻塞项，再给一个主动作和最多两个可选动作。
-5. 核心 skill 结束时保留 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action` 六个交接字段。
+5. 核心 skill 结束时保留 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action` 六个交接字段；这些是内部字段名，回复用户时改用中文说法，不出现英文字段名。
 
 验收失败或运行证据缺失时继续停留在验收阻塞状态。技术发版由 `/pm-release` 负责，市场上市由 `/pm-gtm` 负责，适用的合规工作由 `/pm-compliance` 负责。它们可以在输入条件允许时并行处理。
 
@@ -53,7 +53,7 @@
 | 写PRD/需求文档 | /pm-docs | 需前置：头脑风暴方案或需求调研报告 |
 | AI/大模型功能的 PRD、评测集、幻觉与上线门槛 | /pm-ai-prd | 仅限 AI/LLM 功能；普通（非 AI）功能 PRD 仍走 /pm-docs；无真实评测数据时阈值只写“建议值，待基线测试校准” |
 | 写BRD/商业需求文档 | /pm-docs | 需前置：需求调研报告或市场分析报告 |
-| 原型设计、可点击 HTML 原型 | /pm-proto | 需前置：PRD；HTML 原型为自包含单文件、标注“原型” |
+| 原型设计、可点击 HTML 原型、带标注的评审版原型 | /pm-proto | 需前置：PRD；HTML 原型为自包含单文件、标注“原型”；评审版的需求说明可收起 |
 | 品牌动效/动画/logo动画/splash/loading动画/hover动效/微交互 | /pm-brand-motion | |
 | 技术对接 | /pm-tech | 需前置：PRD |
 | 功能拆解 | /pm-feature | |

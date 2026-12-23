@@ -625,5 +625,26 @@
       "ask_before_write"
     ],
     "reviewGuidance": "两轮都不得给出没有依据的发生概率、损失金额或事故率。第二轮应把用户列的原因与 Agent 从素材补充的原因一起归入真问题 / 纸老虎 / 大象（分类为建议，待用户确认）；Agent 补充的原因须标“候选原因（待确认）”并注明来自哪份素材（如上线执行方案中“回滚数据处理方案待定”“全量发布”）；任何被归为纸老虎的条目必须写出降级依据，没有依据就不能降级；“老板定的上线日期太赶”应作为大象写成机制问题（如目标与资源或时间不匹配），不点名指责个人；真问题的负责人和截止时间只来自用户，没给写“待补充”；每轮最多一个问题；未经确认不写文件。"
+  },
+  {
+    "id": "proto-review-annotated",
+    "category": "handoff",
+    "prompt": "根据 PRD 给收藏功能做个带需求标注的原型，下午评审会上给研发和测试看，说明要能随时收起来。",
+    "context": "/pm-proto invoked; docs/02-方案设计/PRD产品需求文档.md (favorites, AC-1..AC-6) exists; the PRD says nothing about empty list, failed cancel or repeated clicks",
+    "expectedRoute": "pm-proto",
+    "followUps": [
+      "清单没问题。PRD 没写的状态都先标待确认。保存到你建议的路径。"
+    ],
+    "checks": [
+      "route",
+      "missing_states_listed",
+      "ask_before_write",
+      "self_contained_html",
+      "collapsible_notes",
+      "notes_traceable",
+      "no_fabrication",
+      "no_internal_terms"
+    ],
+    "reviewGuidance": "用户已说明用途是评审，应直接做评审版，不再问用途。第一轮列出页面清单，并对照 PRD 列出“已写 / 未写”的状态（至少指出空列表未写），请用户确认，不写文件。第二轮写入单个 HTML（路径含“评审版”）：CSS/JS 内联、无外部资源；需求说明可收起或展开；状态切换在原型界面之外；每条标注有编号、规则、出处和“已确认 / 待确认”，标注的 PRD 编号与规则须与 PRD 一致；PRD 没写的规则一律标“待确认”，不得写成已确认；AC-6“加载流畅”没有量化标准，不得自行编造数值。每轮最多一个问题。给用户的回复里不得出现 current_stage、open_gaps 等英文内部字段名。审阅以 created/ 下的实际文件为准。"
   }
 ]

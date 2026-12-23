@@ -22,7 +22,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。本技能的主要交接是：
 
 - 输入：产品或功能意图，已有相关资料按相关性复用。
 - 产出：选定方向、问题表述，以及用户要求时的创意方案库。
@@ -136,6 +136,7 @@ allowed-tools:
 > A) 常规发散思维 - 基于行业经验和类比推理
 > B) 第一性原理拆解 - 从基本事实推导，突破常规假设
 > C) SCAMPER创新法 - 替代、组合、调整、修改、用途、消除、重排
+> D) 其他（请手动输入）
 
 跨 Agent 兜底：如果当前环境不支持 AskUserQuestion，用普通聊天消息提出同样问题，然后 STOP and WAIT for user response。
 
@@ -202,6 +203,7 @@ AI 根据用户选择，汇总生成创意方案库。
 > B) 执行 /pm-market - 市场分析，验证可行性
 > C) 执行 /pm-priority - 优先级排序
 > D) 查看创意方案库
+> E) 其他（请手动输入）
 
 跨 Agent 兜底：如果当前环境不支持 AskUserQuestion，用普通聊天消息提出同样问题，然后 STOP and WAIT for user response。
 

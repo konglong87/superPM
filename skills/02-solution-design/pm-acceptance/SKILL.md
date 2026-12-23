@@ -17,7 +17,7 @@ allowed-tools:
 
 ## 生命周期交接契约
 
-本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。本技能的主要交接是：
+本技能遵循 `skills/_shared/workflow-contract.md`（完整安装时可参见），单独安装本 skill 也按本段执行。本次结束时报告 `current_stage`、`handled_scope`、`confirmed_inputs`、`outputs_and_status`、`open_gaps`、`next_action`。这些是内部字段名：回复用户时不出现英文字段名和阶段代号，改用中文写成“当前阶段、本次处理范围、已确认的信息、产出与状态、待解决的问题、下一步”；内容少时只写“待解决的问题”和“下一步”。本技能的主要交接是：
 
 - 输入：本次验收范围、需求和验收标准、目标构建或测试环境证据。
 - 产出：逐条验收状态、证据位置、未决项和上线建议。
@@ -98,7 +98,7 @@ if [ -d "docs/02-方案设计/验收报告" ]; then echo "✅ 已有历史验收
 
 ### 步骤 1：确定验收依据
 
-读取 PRD、用户故事清单、功能细节拆解；有 PRD 评审报告时先看其中已知问题。都不存在时提示：
+读取 PRD、用户故事清单、功能细节拆解；有 PRD 评审报告时先看其中已知问题；有评审版原型（`docs/02-方案设计/原型/*-评审版.html`）时，可按标注里的需求编号查规则，但以 PRD 为准，“待确认”的标注不能当作验收标准。都不存在时提示：
 
 > ⚠️ 未找到 PRD 或用户故事
 >
