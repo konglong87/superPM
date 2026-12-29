@@ -116,7 +116,7 @@ bash "<当前 pm-preview skill 所在目录>/scripts/stop-preview.sh" .superpm/p
 |------|------|
 | 实时刷新 | 文档更新时通过 WebSocket 自动推送刷新 |
 | 侧边栏导航 | 按目录分组展示所有文档，支持折叠/展开 |
-| Markdown 渲染 | 浏览器端渲染，支持表格、代码块、流程图 |
+| Markdown 渲染 | 浏览器端渲染，支持表格、代码块、流程图（Mermaid，写在 ` ```mermaid ` 代码块里） |
 | 亮/暗主题 | 跟随操作系统主题自动切换 |
 | 不用自己装东西 | 缺少 Node.js 时自动准备好，无需 npm install |
 | 自动清理 | 30 分钟无活动自动停止，/tmp 下临时文件自动删除 |

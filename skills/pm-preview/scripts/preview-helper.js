@@ -4,6 +4,9 @@
   let eventQueue = [];
   let currentDoc = null;
   let docTree = [];
+  let renderTurn = 0;
+  let diagramId = 0;
+  let mermaidReady = null;
 
   // ========== WebSocket ==========
 
@@ -128,15 +131,16 @@
       const doc = await resp.json();
 
       // Render Markdown
-      renderDoc(doc, scrollToTop);
+      await renderDoc(doc, scrollToTop);
     } catch (e) {
       document.getElementById('content-area').innerHTML =
         '<div class="welcome"><h2>Failed to load document</h2><p>' + escapeHtml(e.message) + '</p></div>';
     }
   }
 
-  function renderDoc(doc, scrollToTop) {
+  async function renderDoc(doc, scrollToTop) {
     currentDoc = doc.path;
+    const turn = ++renderTurn;
 
     // Update sidebar active state
     document.querySelectorAll('.doc-item.active').forEach(el => el.classList.remove('active'));
@@ -150,11 +154,63 @@
       area.textContent = doc.content;
       return;
     }
-    const html = DOMPurify.sanitize(marked.parse(doc.content));
-    area.innerHTML = '<div class="rendered-markdown">' + html + '</div>';
+    const page = document.createElement('div');
+    page.className = 'rendered-markdown';
+    page.innerHTML = DOMPurify.sanitize(marked.parse(doc.content));
+    // Draw diagrams before swapping the page in, so a live reload neither flickers nor jumps.
+    await renderDiagrams(page);
+    if (turn !== renderTurn) return; // a newer document or save has taken over
+    area.replaceChildren(page);
 
     if (scrollToTop) {
       document.querySelector('.main').scrollTop = 0;
+    }
+  }
+
+  // ========== Diagrams ==========
+
+  // Mermaid is large, so it is only loaded for documents that contain a diagram.
+  function loadMermaid() {
+    if (!mermaidReady) {
+      mermaidReady = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/vendor/mermaid.min.js';
+        script.onload = () => resolve(window.mermaid);
+        script.onerror = () => reject(new Error('mermaid failed to load'));
+        document.head.appendChild(script);
+      });
+      mermaidReady.catch(() => { mermaidReady = null; });
+    }
+    return mermaidReady;
+  }
+
+  async function renderDiagrams(page) {
+    const blocks = page.querySelectorAll('pre > code.language-mermaid');
+    if (blocks.length === 0) return;
+    let mermaid;
+    try {
+      mermaid = await loadMermaid();
+    } catch {
+      return; // the diagram source stays readable as a code block
+    }
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict', // documents are untrusted: no scripts or click handlers in diagrams
+      suppressErrorRendering: true,
+      theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
+    });
+    for (const code of blocks) {
+      const box = document.createElement('div');
+      try {
+        const { svg } = await mermaid.render('diagram-' + (++diagramId), code.textContent);
+        box.className = 'diagram';
+        box.innerHTML = svg;
+        code.parentElement.replaceWith(box);
+      } catch {
+        box.className = 'diagram-error';
+        box.textContent = '这张流程图的写法有误，画不出来，先显示原文：';
+        code.parentElement.before(box);
+      }
     }
   }
 

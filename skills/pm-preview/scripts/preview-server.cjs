@@ -102,7 +102,8 @@ const helperScript = fs.readFileSync(path.join(__dirname, 'preview-helper.js'), 
 const helperInjection = '<script>\n' + helperScript + '\n</script>';
 const VENDOR_FILES = {
   '/vendor/marked.umd.js': 'marked.umd.js',
-  '/vendor/purify.min.js': 'purify.min.js'
+  '/vendor/purify.min.js': 'purify.min.js',
+  '/vendor/mermaid.min.js': 'mermaid.min.js'
 };
 
 function resolveDocsFile(relativePath) {

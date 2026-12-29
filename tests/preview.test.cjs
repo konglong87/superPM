@@ -96,7 +96,7 @@ test('a null byte in a doc or asset path is rejected without killing the server'
 });
 
 test('the preview vendors its renderer and sanitizer', async () => {
-  for (const asset of ['marked.umd.js', 'purify.min.js']) {
+  for (const asset of ['marked.umd.js', 'purify.min.js', 'mermaid.min.js']) {
     const response = await fetch(`${baseUrl}/vendor/${asset}`);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /javascript/);
@@ -105,6 +105,13 @@ test('the preview vendors its renderer and sanitizer', async () => {
   const html = await (await fetch(baseUrl)).text();
   assert.match(html, /vendor\/purify\.min\.js/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net/);
+});
+
+test('diagrams are drawn locally in strict mode, and only loaded when a document has one', async () => {
+  const html = await (await fetch(baseUrl)).text();
+  assert.doesNotMatch(html, /<script src="[^"]*mermaid/, 'the 2.7 MB library must not load for every document');
+  assert.match(html, /language-mermaid/);
+  assert.match(html, /securityLevel: 'strict'/);
 });
 
 // 自动准备 Node：不联网测试。用假的 curl 冒充下载，把最低版本改成不可能满足，模拟没装 Node 的电脑
