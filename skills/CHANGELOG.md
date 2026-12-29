@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.15.0] - 2026-12-29
+
+### Added
+- **pm-preview 画图**：`mermaid` 代码块直接渲染（mermaid 13.0.0 随技能提供，严格安全模式，仅在文档有图时加载）；语法有误时显示原文
+- **CI `preview-install.yml`**：在没有 Node.js 的 Windows、Linux、Mac（各含 x64 与 ARM）上实测自动安装、访问和自动刷新
+
+### Fixed
+- **pm-preview 自动准备 Node.js**：Windows 上刚下载的文件被短暂占用时重试，不再直接失败
+
+### Tests
+- `npm test` 187 → 189（按需加载与严格模式、文件占用重试）
+
 ## [2.14.0] - 2026-12-23
 
 ### Added
