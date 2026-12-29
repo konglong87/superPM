@@ -71,7 +71,14 @@ fi || { say "解压没成功，可能是磁盘空间不够。"; exit 1; }
 chmod +x "$tmp/out/$exe"
 if ! usable "$tmp/out/$exe"; then say "装好了但在这台电脑上跑不起来，可能是系统版本太旧。"; exit 1; fi
 
-# 两个窗口同时安装时，后完成的直接用先装好的那份
-if [[ -x "$dir/$exe" ]] && usable "$dir/$exe"; then :; else rm -rf "$dir"; mv "$tmp/out" "$dir" || { say "没法写入 ${dir}。"; exit 1; }; fi
+# 两个窗口同时安装时，后完成的直接用先装好的那份。
+# Windows 的杀毒软件会短暂占用刚下载的程序，这时搬不动，等一等再试
+placed=""
+for _ in {1..30}; do
+  if [[ -x "$dir/$exe" ]] && usable "$dir/$exe"; then placed=1; break; fi
+  if rm -rf "$dir" 2>/dev/null && mv "$tmp/out" "$dir" 2>/dev/null; then placed=1; break; fi
+  sleep 1
+done
+if [[ -z "$placed" ]]; then say "没法写入 ${dir}，可能被杀毒软件拦住了，过一会儿再试一次。"; exit 1; fi
 say "准备好了。"
 echo "$dir/$exe"

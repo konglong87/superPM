@@ -176,3 +176,21 @@ test('variables next to Chinese text are braced, or macOS bash 3.2 drops them', 
     assert.doesNotMatch(fs.readFileSync(path.join(dir, file), 'utf8'), /\$\w+[^\x00-\x7f]/, file);
   }
 });
+
+test('installing survives a folder that is briefly locked, as Windows antivirus does', () => {
+  withoutNode(({ box, dir, env }) => {
+    // 假的 node 能通过版本检查；假的 mv 头两次搬最终目录时失败
+    const pack = path.join(box, 'pack');
+    fs.writeFileSync(path.join(box, 'bin/uname'), '#!/bin/bash\n[ "$1" = -m ] && echo x86_64 || echo MINGW64_NT\n', { mode: 0o755 });
+    fs.writeFileSync(pack, '#!/bin/bash\necho 999\n');
+    fs.writeFileSync(path.join(box, 'bin/curl'), `#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -o ] && cp "${pack}" "$2"; shift; done\n`, { mode: 0o755 });
+    fs.writeFileSync(path.join(box, 'bin/mv'), `#!/bin/bash\nif [[ "$1" == */out ]]; then echo x >> "${box}/tries"; [ "$(wc -l < "${box}/tries")" -lt 3 ] && exit 1; fi\nexec /bin/mv "$@"\n`, { mode: 0o755 });
+    const copy = path.join(dir, 'ensure-node.sh');
+    const sha = require('node:crypto').createHash('sha256').update(fs.readFileSync(pack)).digest('hex');
+    fs.writeFileSync(copy, fs.readFileSync(copy, 'utf8').replace(/(win-x64\/node\.exe";\s+sha=")[0-9a-f]{64}/, `$1${sha}`));
+    const run = spawnSync('bash', [copy], { env, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout.trim(), /node\.exe$/);
+    assert.equal(fs.readFileSync(path.join(box, 'tries'), 'utf8').trim().split('\n').length, 3);
+  });
+});
