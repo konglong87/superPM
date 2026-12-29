@@ -1,0 +1,89 @@
+name: Preview install on every platform
+
+# 在没有 Node.js 的电脑上跑 /pm-preview：自动装好 -> 打开页面 -> 改文档后自动刷新
+# 只在预览相关文件变动时跑，也可以手动触发
+on:
+  push:
+    paths:
+      - 'skills/pm-preview/**'
+      - '.github/workflows/preview-install.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm, ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hide every preinstalled Node.js
+        run: |
+          SUDO=""; [ "$RUNNER_OS" = Windows ] || SUDO=sudo
+          for i in 1 2 3 4 5 6 7 8; do
+            node="$(command -v node || true)"
+            for known in /opt/homebrew/bin/node /usr/local/bin/node "$HOME/.volta/bin/node" "$HOME"/.nvm/versions/node/*/bin/node; do
+              if [ -z "$node" ] && [ -x "$known" ]; then node="$known"; fi
+            done
+            [ -n "$node" ] || break
+            [ -f "$node.exe" ] && node="$node.exe"
+            echo "hiding $node"; $SUDO mv "$node" "$node.hidden"; hash -r
+          done
+          ! command -v node
+
+      - name: First run installs Node.js by itself, then serves and live-reloads
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo/docs/02-方案设计"
+          printf '# 收藏功能\n' > "$RUNNER_TEMP/demo/docs/02-方案设计/PRD.md"
+          bash skills/pm-preview/scripts/start-preview.sh --project-dir "$RUNNER_TEMP/demo" > out.log 2>&1 &
+          for i in $(seq 1 600); do grep -qE 'server-started|"error"' out.log && break; sleep 1; done
+          cat out.log
+          grep -q server-started out.log
+          node="$(ls "$HOME"/.super-pm/node-*/node "$HOME"/.super-pm/node-*/node.exe 2>/dev/null | head -1)"
+          test -n "$node"
+          "$node" -p 'process.version + " " + process.platform + " " + process.arch'
+          cat > check.mjs <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const log = fs.readFileSync('out.log', 'utf8').split('\n').find(l => l.includes('server-started'));
+          const base = `http://127.0.0.1:${JSON.parse(log).port}`;
+          const [dir] = await (await fetch(`${base}/api/docs`)).json();
+          const file = dir.children[0].path;
+          const read = async () => (await (await fetch(`${base}/api/doc?path=${encodeURIComponent(file)}`)).json()).content;
+          if (!(await read()).includes('收藏功能')) throw new Error('document not served');
+          for (const asset of ['', 'vendor/mermaid.min.js']) if ((await fetch(`${base}/${asset}`)).status !== 200) throw new Error(`missing /${asset}`);
+          const socket = new WebSocket(base.replace('http', 'ws'));
+          await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+          const reloaded = new Promise((resolve, reject) => { socket.onmessage = resolve; setTimeout(() => reject(new Error('no reload after saving')), 15000); });
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'demo/docs', file), '# 改过了\n');
+          await reloaded;
+          if (!(await read()).includes('改过了')) throw new Error('stale content');
+          console.log('serves and live-reloads', file);
+          process.exit(0);
+          EOF
+          "$node" check.mjs
+
+      - name: Second run reuses it without downloading
+        run: |
+          bash skills/pm-preview/scripts/ensure-node.sh > path.txt 2> err.txt
+          cat path.txt err.txt
+          grep -q '\.super-pm' path.txt
+          test ! -s err.txt
+
+      - name: Falls back to the mirror when nodejs.org is unreachable
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          echo '127.0.0.1 nodejs.org' | sudo tee -a /etc/hosts
+          HOME="$RUNNER_TEMP/mirror-home"; mkdir -p "$HOME"
+          bash skills/pm-preview/scripts/ensure-node.sh
