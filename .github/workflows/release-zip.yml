@@ -50,6 +50,8 @@ jobs:
       - name: Verify archive installation layout
         run: |
           unzip -t "${{ steps.meta.outputs.name }}.zip"
+          # macOS 自带的 unzip 解不开中文文件名，安装包里一律不能有
+          python3 -c "import sys, zipfile; bad = [n for n in zipfile.ZipFile(sys.argv[1]).namelist() if not n.isascii()]; sys.exit('zip contains non-ASCII file names: %s' % bad if bad else 0)" "${{ steps.meta.outputs.name }}.zip"
           mkdir -p "$RUNNER_TEMP/super-pm-install"
           unzip -q "${{ steps.meta.outputs.name }}.zip" -d "$RUNNER_TEMP/super-pm-install"
           test -f "$RUNNER_TEMP/super-pm-install/super-pm/skills/pm-preview/scripts/vendor/purify.min.js"
