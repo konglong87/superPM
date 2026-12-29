@@ -49,7 +49,7 @@ jobs:
           for i in $(seq 1 600); do grep -qE 'server-started|"error"' out.log && break; sleep 1; done
           cat out.log
           grep -q server-started out.log
-          node="$(ls "$HOME"/.super-pm/node-*/node "$HOME"/.super-pm/node-*/node.exe 2>/dev/null | head -1)"
+          node="$(find "$HOME/.super-pm" -type f \( -name node -o -name node.exe \))"
           test -n "$node"
           "$node" -p 'process.version + " " + process.platform + " " + process.arch'
           cat > check.mjs <<'EOF'
