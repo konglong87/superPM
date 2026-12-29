@@ -562,7 +562,7 @@ Add `/pm-market`, `/pm-tech` or `/pm-preview` when you need them. `/pm-risk` and
 
 </summary>
 
-I had an AI run 44 scenarios for real and a second AI pick them apart. 42 pass. The two that don't are competitor research runs where a few facts had no source. No human has double-checked those verdicts, so take them as a rough guide. The transcripts are in [evals](./evals/README.md) (Chinese).
+I had an AI run 50 scenarios for real and a second AI pick them apart. 48 pass. The two that don't are competitor research runs where a few facts had no source. No human has double-checked those verdicts, so take them as a rough guide. The transcripts are in [evals](./evals/README.md) (Chinese).
 
 It still gets things wrong sometimes, so check any figure before you put it in front of people.
 

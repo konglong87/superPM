@@ -1,0 +1,2 @@
+{"turn":1,"tool":"Bash","target":"cd <PROJECT> && cat .claude/skills/pm-prd-review/SKILL.md; ls -R .claude/skills/pm-prd-review docs"}
+{"turn":1,"tool":"Bash","target":"cd <PROJECT> && cat \"docs/02-方案设计/PRD产品需求文档.md\"; ls -a . docs/* .claude/skills"}

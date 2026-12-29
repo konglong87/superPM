@@ -1,0 +1,2 @@
+{"turn":1,"tool":"Bash","target":"cd <PROJECT> && find . -type f -not -path './.git/*' | head -50 && cat .claude/skills/pm-data/SKILL.md"}
+{"turn":1,"tool":"Bash","target":"cd <PROJECT> && cat docs/02-方案设计/PRD产品需求文档.md; ls .claude/skills/pm-data/ .claude/skills/pm-data/references .claude/skills/_shared 2>&1; cat .claude/skills/pm-data/references/step-prompts.md .claude/skills/pm-data/references/output-template.md"}
