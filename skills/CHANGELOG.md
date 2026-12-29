@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.15.2] - 2026-12-29
+
+### Fixed
+- **安装包**：不再包含中文文件名的评测产出（`.gitattributes` export-ignore），修复 macOS `unzip` 解压 v2.15.1 时报错
+- **发版 CI**：安装包中出现非 ASCII 文件名时停止发布
+
 ## [2.15.1] - 2026-12-29
 
 ### Fixed
